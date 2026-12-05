@@ -332,11 +332,13 @@ fun LibraryScreen(
             },
         contentPadding = PaddingValues(start = NuvioTheme.spacing.xxxl, end = NuvioTheme.spacing.xxxl, top = NuvioTheme.spacing.xl, bottom = NuvioTheme.spacing.xxl),
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
-        verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
+        // Saved titles stand as spines 3dp apart (design board 3); every other row keeps the usual gap.
+        verticalArrangement = Arrangement.spacedBy(if (viewMode == LibraryViewMode.Saved) 3.dp else NuvioTheme.spacing.lg)
     ) {
+        val headerGap = if (viewMode == LibraryViewMode.Saved) NuvioTheme.spacing.lg else 0.dp
         item(span = { GridItemSpan(maxLineSpan) }) {
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().padding(bottom = headerGap),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
             ) {
@@ -366,7 +368,7 @@ fun LibraryScreen(
         }
 
         item(span = { GridItemSpan(maxLineSpan) }) {
-            LibraryViewModeRow(
+            Box(Modifier.padding(bottom = headerGap)) { LibraryViewModeRow(
                 modes = viewModes,
                 selectedMode = viewMode,
                 primaryFocusRequester = primaryFocusRequester,
@@ -397,12 +399,12 @@ fun LibraryScreen(
                 } else {
                     null
                 }
-            )
+            ) }
         }
 
         if (viewMode == LibraryViewMode.Saved) {
             item(span = { GridItemSpan(maxLineSpan) }) {
-                LibrarySelectorsRow(
+                Box(Modifier.padding(bottom = headerGap)) { LibrarySelectorsRow(
                     sourceMode = uiState.sourceMode,
                     listTabs = uiState.listTabs,
                     typeTabs = uiState.availableTypeTabs,
@@ -445,18 +447,18 @@ fun LibraryScreen(
                         viewModel.onSelectWatchedFilter(filter)
                         expandedPicker = null
                     }
-                )
+                ) }
             }
 
             if (uiState.listManagement != null && uiState.isTrackingAuthenticated) {
                 item(span = { GridItemSpan(maxLineSpan) }) {
-                    LibraryActionsRow(
+                    Box(Modifier.padding(bottom = headerGap)) { LibraryActionsRow(
                         pending = uiState.pendingOperation,
                         isSyncing = uiState.isSyncing,
                         showManageLists = uiState.listManagement != null,
                         onManageLists = viewModel::onOpenManageLists,
                         onRefresh = viewModel::onRefresh
-                    )
+                    ) }
                 }
             }
 
@@ -484,18 +486,14 @@ fun LibraryScreen(
                 }
             }
 
-            items(uiState.visibleItems, key = { "${it.type}:${it.id}" }) { item ->
+            items(uiState.visibleItems, key = { "${it.type}:${it.id}" }, span = { GridItemSpan(maxLineSpan) }) { item ->
                 val focusKey = "${item.type}:${item.id}"
-                val isSeries = item.type.equals("series", ignoreCase = true) || item.type.equals("tv", ignoreCase = true)
                 val previewForLongPress = remember(item) {
                     item.toMetaPreview().copy(posterShape = PosterShape.POSTER)
                 }
-                GridContentCard(
-                    item = previewForLongPress,
-                    posterCardStyle = posterCardStyle,
-                    isWatched = if (isSeries) item.id in watchedSeriesIds else item.id in watchedMovieIds,
+                LibrarySpine(
+                    item = item,
                     focusRequester = posterFocusRequesters[focusKey],
-                    showLabel = true,
                     onFocused = {
                         lastFocusedPosterKey = focusKey
                         viewModel.prefetchMetaOnFocus(item.id, item.type)
