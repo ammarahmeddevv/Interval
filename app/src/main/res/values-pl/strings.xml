@@ -3654,4 +3654,13 @@
     <string name="cd_emoji_option">Emoji %1$s</string>
     <string name="cd_trailer_controls">Sterowanie zwiastunem</string>
     <string name="cd_seek_bar">Pasek przewijania</string>
+    <string name="interval_start_now_ends_at">Zacznij teraz, a skończy się o %1$s</string>
+    <string name="interval_left_ends_at">%1$s, koniec o %2$s</string>
+    <string name="interval_row_movies">Filmy: %1$s</string>
+    <string name="interval_row_shows">Seriale: %1$s</string>
+    <string name="interval_created_by">Twórca: %1$s</string>
+    <string name="interval_cached_on">w pamięci podręcznej %1$s</string>
+    <string name="interval_try_next_source">Wypróbuj następne źródło</string>
+    <string name="interval_back_to_sources">Wróć do źródeł</string>
+    <string name="interval_added_on">Dodano %1$s</string>
 </resources>

@@ -2824,4 +2824,13 @@
     <string name="stream_test_video_bitrate">Průměrný datový tok videa: %1$s</string>
     <string name="stream_test_error_connection">Připojení selhalo. Platnost posledního přehraného odkazu na stream mohla vypršet, nebo je nedostupný. Přehrajte prosím video znovu a zkuste to opět.</string>
 
+    <string name="interval_start_now_ends_at">Když začnete teď, skončí v %1$s</string>
+    <string name="interval_left_ends_at">%1$s, konec v %2$s</string>
+    <string name="interval_row_movies">Filmy: %1$s</string>
+    <string name="interval_row_shows">Seriály: %1$s</string>
+    <string name="interval_created_by">Tvůrce: %1$s</string>
+    <string name="interval_cached_on">v mezipaměti na %1$s</string>
+    <string name="interval_try_next_source">Zkusit další zdroj</string>
+    <string name="interval_back_to_sources">Zpět na zdroje</string>
+    <string name="interval_added_on">Přidáno %1$s</string>
 </resources>

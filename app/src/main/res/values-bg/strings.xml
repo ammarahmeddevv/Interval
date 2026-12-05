@@ -3392,4 +3392,13 @@
     <string name="autosync_label_synced">Автоматично синхронизирано</string>
     <string name="stream_resume_from_time">Възобновяване от %1$s</string>
     <string name="stream_resume_from_percent">Възобновяване от %1$d%%</string>
+    <string name="interval_start_now_ends_at">Започнете сега и свършва в %1$s</string>
+    <string name="interval_left_ends_at">%1$s, свършва в %2$s</string>
+    <string name="interval_row_movies">%1$s филма</string>
+    <string name="interval_row_shows">%1$s сериала</string>
+    <string name="interval_created_by">Създаден от %1$s</string>
+    <string name="interval_cached_on">кеширано в %1$s</string>
+    <string name="interval_try_next_source">Опитай следващия източник</string>
+    <string name="interval_back_to_sources">Обратно към източниците</string>
+    <string name="interval_added_on">Добавено на %1$s</string>
 </resources>

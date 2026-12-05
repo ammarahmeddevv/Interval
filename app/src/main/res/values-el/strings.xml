@@ -3483,4 +3483,13 @@
     <item quantity="one">%d κλιπ</item>
     <item quantity="other">%d κλιπ</item>
   </plurals>
+    <string name="interval_start_now_ends_at">Ξεκινήστε τώρα και τελειώνει στις %1$s</string>
+    <string name="interval_left_ends_at">%1$s, τελειώνει στις %2$s</string>
+    <string name="interval_row_movies">%1$s ταινίες</string>
+    <string name="interval_row_shows">%1$s σειρές</string>
+    <string name="interval_created_by">Δημιουργός: %1$s</string>
+    <string name="interval_cached_on">στην κρυφή μνήμη του %1$s</string>
+    <string name="interval_try_next_source">Δοκιμή επόμενης πηγής</string>
+    <string name="interval_back_to_sources">Πίσω στις πηγές</string>
+    <string name="interval_added_on">Προστέθηκε %1$s</string>
 </resources>

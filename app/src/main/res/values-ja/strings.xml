@@ -3421,4 +3421,13 @@
     <string name="autosync_label_synced">自動同期済み</string>
     <string name="stream_resume_from_time">%1$s から再開</string>
     <string name="stream_resume_from_percent">%1$d%% から再開</string>
+    <string name="interval_start_now_ends_at">今から観ると%1$sに終わります</string>
+    <string name="interval_left_ends_at">%1$s、%2$sに終了</string>
+    <string name="interval_row_movies">映画 %1$s本</string>
+    <string name="interval_row_shows">番組 %1$s本</string>
+    <string name="interval_created_by">制作: %1$s</string>
+    <string name="interval_cached_on">%1$sにキャッシュ済み</string>
+    <string name="interval_try_next_source">次のソースを試す</string>
+    <string name="interval_back_to_sources">ソースに戻る</string>
+    <string name="interval_added_on">%1$sに追加</string>
 </resources>

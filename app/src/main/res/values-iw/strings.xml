@@ -3580,4 +3580,13 @@
         <item quantity="two">שני קטעים</item>
         <item quantity="other">%d קטעים</item>
     </plurals>
+    <string name="interval_start_now_ends_at">התחילו עכשיו והוא יסתיים ב-%1$s</string>
+    <string name="interval_left_ends_at">%1$s, מסתיים ב-%2$s</string>
+    <string name="interval_row_movies">%1$s סרטים</string>
+    <string name="interval_row_shows">%1$s סדרות</string>
+    <string name="interval_created_by">נוצרה על ידי %1$s</string>
+    <string name="interval_cached_on">שמור במטמון ב-%1$s</string>
+    <string name="interval_try_next_source">נסה את המקור הבא</string>
+    <string name="interval_back_to_sources">חזרה למקורות</string>
+    <string name="interval_added_on">נוסף ב-%1$s</string>
 </resources>

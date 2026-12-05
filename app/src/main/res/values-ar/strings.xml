@@ -3635,4 +3635,13 @@
     <string name="web_stream_badge_imported">استُورد رابط الشارة.</string>
     <string name="web_stream_badge_importing">جارٍ الاستيراد\u2026</string>
     <string name="web_stream_badge_load_error">تعذر تحميل إعدادات شارات البث</string>
+    <string name="interval_start_now_ends_at">ابدأ الآن وسينتهي في %1$s</string>
+    <string name="interval_left_ends_at">%1$s، ينتهي %2$s</string>
+    <string name="interval_row_movies">%1$s أفلام</string>
+    <string name="interval_row_shows">%1$s مسلسلات</string>
+    <string name="interval_created_by">من إنشاء %1$s</string>
+    <string name="interval_cached_on">مخزَّن على %1$s</string>
+    <string name="interval_try_next_source">جرّب المصدر التالي</string>
+    <string name="interval_back_to_sources">العودة إلى المصادر</string>
+    <string name="interval_added_on">أُضيف %1$s</string>
 </resources>

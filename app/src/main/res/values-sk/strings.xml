@@ -3600,4 +3600,13 @@
     <string name="layout_modern_poster_labels_sub">Zobrazovať názov a rok pod plagátmi v riadkoch domovskej obrazovky.</string>
     <string name="settings_p2p_cache_memory_only">Len v pamäti</string>
     <string name="settings_p2p_cache_memory_only_description">Údaje torrentu zostávajú v pamäti RAM a nikdy sa nezapisujú do úložiska. Pri posunutí späť sa stiahnu znova.</string>
+    <string name="interval_start_now_ends_at">Ak začnete teraz, skončí o %1$s</string>
+    <string name="interval_left_ends_at">%1$s, koniec o %2$s</string>
+    <string name="interval_row_movies">Filmy: %1$s</string>
+    <string name="interval_row_shows">Seriály: %1$s</string>
+    <string name="interval_created_by">Tvorca: %1$s</string>
+    <string name="interval_cached_on">vo vyrovnávacej pamäti na %1$s</string>
+    <string name="interval_try_next_source">Skúsiť ďalší zdroj</string>
+    <string name="interval_back_to_sources">Späť na zdroje</string>
+    <string name="interval_added_on">Pridané %1$s</string>
 </resources>

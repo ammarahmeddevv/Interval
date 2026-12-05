@@ -2163,4 +2163,13 @@
     <string name="trakt_comments_error_request_failed">Zahteva za komentarje Trakt ni uspela</string>
     <string name="trakt_library_error_fetch_list_items">Pridobivanje elementov seznama ni uspelo</string>
 
+    <string name="interval_start_now_ends_at">Začnite zdaj in konča se ob %1$s</string>
+    <string name="interval_left_ends_at">%1$s, konec ob %2$s</string>
+    <string name="interval_row_movies">Filmi: %1$s</string>
+    <string name="interval_row_shows">Serije: %1$s</string>
+    <string name="interval_created_by">Avtor: %1$s</string>
+    <string name="interval_cached_on">v predpomnilniku na %1$s</string>
+    <string name="interval_try_next_source">Poskusi naslednji vir</string>
+    <string name="interval_back_to_sources">Nazaj na vire</string>
+    <string name="interval_added_on">Dodano %1$s</string>
 </resources>

@@ -3104,4 +3104,13 @@
     <string name="stream_test_video_bitrate">Средний битрейт видео: %1$s</string>
     <string name="stream_test_error_connection">Ошибка соединения. Возможно, ссылка на последний воспроизведённый поток устарела или недоступна. Воспроизведите видео заново и повторите попытку.</string>
 
+    <string name="interval_start_now_ends_at">Если начать сейчас, закончится в %1$s</string>
+    <string name="interval_left_ends_at">%1$s, конец в %2$s</string>
+    <string name="interval_row_movies">Фильмов: %1$s</string>
+    <string name="interval_row_shows">Сериалов: %1$s</string>
+    <string name="interval_created_by">Автор: %1$s</string>
+    <string name="interval_cached_on">в кэше %1$s</string>
+    <string name="interval_try_next_source">Попробовать следующий источник</string>
+    <string name="interval_back_to_sources">Назад к источникам</string>
+    <string name="interval_added_on">Добавлено %1$s</string>
 </resources>

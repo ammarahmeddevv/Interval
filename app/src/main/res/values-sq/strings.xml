@@ -2880,4 +2880,13 @@
     <string name="stream_test_error_prefix">Gabim: %1$s</string>
     <string name="stream_test_video_bitrate">Bitrate mesatar i videos: %1$s</string>
     <string name="stream_test_error_connection">Lidhja dështoi. Lidhja e transmetimit të luajtur së fundi mund të ketë skaduar ose të jetë e paarritshme. Ju lutemi luajeni videon përsëri dhe provoni sërish.</string>
+    <string name="interval_start_now_ends_at">Filloni tani dhe mbaron në %1$s</string>
+    <string name="interval_left_ends_at">%1$s, mbaron në %2$s</string>
+    <string name="interval_row_movies">%1$s filma</string>
+    <string name="interval_row_shows">%1$s seriale</string>
+    <string name="interval_created_by">Krijuar nga %1$s</string>
+    <string name="interval_cached_on">në memorien e %1$s</string>
+    <string name="interval_try_next_source">Provo burimin tjetër</string>
+    <string name="interval_back_to_sources">Kthehu te burimet</string>
+    <string name="interval_added_on">Shtuar më %1$s</string>
 </resources>

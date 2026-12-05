@@ -3157,4 +3157,13 @@
     <string name="stream_test_video_bitrate">Prosečni video bitrejt: %1$s</string>
     <string name="stream_test_error_connection">Povezivanje nije uspelo. Veza poslednje puštenog strima je možda istekla ili je nedostupna. Pustite video ponovo i pokušajte opet.</string>
 
+    <string name="interval_start_now_ends_at">Počnite sada i završava se u %1$s</string>
+    <string name="interval_left_ends_at">%1$s, završava se u %2$s</string>
+    <string name="interval_row_movies">Filmova: %1$s</string>
+    <string name="interval_row_shows">Serija: %1$s</string>
+    <string name="interval_created_by">Autor: %1$s</string>
+    <string name="interval_cached_on">u kešu na %1$s</string>
+    <string name="interval_try_next_source">Probaj sledeći izvor</string>
+    <string name="interval_back_to_sources">Nazad na izvore</string>
+    <string name="interval_added_on">Dodato %1$s</string>
 </resources>

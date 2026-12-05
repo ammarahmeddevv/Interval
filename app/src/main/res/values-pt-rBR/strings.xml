@@ -3428,4 +3428,13 @@
     </plurals>
     <string name="stream_resume_from_time">Continuar a partir de %1$s</string>
     <string name="stream_resume_from_percent">Continuar a partir de %1$d%%</string>
+    <string name="interval_start_now_ends_at">Comece agora e termina às %1$s</string>
+    <string name="interval_left_ends_at">%1$s, termina às %2$s</string>
+    <string name="interval_row_movies">%1$s filmes</string>
+    <string name="interval_row_shows">%1$s séries</string>
+    <string name="interval_created_by">Criada por %1$s</string>
+    <string name="interval_cached_on">em cache no %1$s</string>
+    <string name="interval_try_next_source">Tentar a próxima fonte</string>
+    <string name="interval_back_to_sources">Voltar às fontes</string>
+    <string name="interval_added_on">Adicionado em %1$s</string>
 </resources>

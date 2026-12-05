@@ -3218,4 +3218,13 @@
     <string name="stream_test_video_bitrate">平均视频比特率：%1$s</string>
     <string name="stream_test_error_connection">连接失败。上次播放的流链接可能已过期或无法访问。请重新播放视频并重试。</string>
 
+    <string name="interval_start_now_ends_at">现在开始，将于 %1$s 结束</string>
+    <string name="interval_left_ends_at">%1$s，%2$s 结束</string>
+    <string name="interval_row_movies">%1$s 部电影</string>
+    <string name="interval_row_shows">%1$s 部剧集</string>
+    <string name="interval_created_by">主创：%1$s</string>
+    <string name="interval_cached_on">已缓存于 %1$s</string>
+    <string name="interval_try_next_source">尝试下一个来源</string>
+    <string name="interval_back_to_sources">返回来源列表</string>
+    <string name="interval_added_on">添加于 %1$s</string>
 </resources>

@@ -3218,4 +3218,13 @@
     <string name="stream_test_video_bitrate">平均影片位元率：%1$s</string>
     <string name="stream_test_error_connection">連線失敗。上次播放的串流連結可能已過期或無法存取。請重新播放影片並重試。</string>
 
+    <string name="interval_start_now_ends_at">現在開始，將於 %1$s 結束</string>
+    <string name="interval_left_ends_at">%1$s，%2$s 結束</string>
+    <string name="interval_row_movies">%1$s 部電影</string>
+    <string name="interval_row_shows">%1$s 部影集</string>
+    <string name="interval_created_by">主創：%1$s</string>
+    <string name="interval_cached_on">已快取於 %1$s</string>
+    <string name="interval_try_next_source">嘗試下一個來源</string>
+    <string name="interval_back_to_sources">返回來源列表</string>
+    <string name="interval_added_on">新增於 %1$s</string>
 </resources>

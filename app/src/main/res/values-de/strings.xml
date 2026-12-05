@@ -2261,4 +2261,13 @@
     <string name="trakt_comments_error_request_failed">Trakt comments request failed</string>
     <string name="trakt_library_error_fetch_list_items">Failed to fetch list items</string>
 
+    <string name="interval_start_now_ends_at">Jetzt starten, endet um %1$s</string>
+    <string name="interval_left_ends_at">%1$s, endet um %2$s</string>
+    <string name="interval_row_movies">%1$s Filme</string>
+    <string name="interval_row_shows">%1$s Serien</string>
+    <string name="interval_created_by">Erschaffen von %1$s</string>
+    <string name="interval_cached_on">zwischengespeichert bei %1$s</string>
+    <string name="interval_try_next_source">Nächste Quelle versuchen</string>
+    <string name="interval_back_to_sources">Zurück zu den Quellen</string>
+    <string name="interval_added_on">Hinzugefügt am %1$s</string>
 </resources>

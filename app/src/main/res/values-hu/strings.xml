@@ -3551,4 +3551,13 @@
         <item quantity="other">%d klip</item>
     </plurals>
 
+    <string name="interval_start_now_ends_at">Ha most kezdi, %1$s-kor ér véget</string>
+    <string name="interval_left_ends_at">%1$s, vége: %2$s</string>
+    <string name="interval_row_movies">%1$s film</string>
+    <string name="interval_row_shows">%1$s sorozat</string>
+    <string name="interval_created_by">Alkotó: %1$s</string>
+    <string name="interval_cached_on">gyorsítótárazva: %1$s</string>
+    <string name="interval_try_next_source">Következő forrás</string>
+    <string name="interval_back_to_sources">Vissza a forrásokhoz</string>
+    <string name="interval_added_on">Hozzáadva: %1$s</string>
 </resources>

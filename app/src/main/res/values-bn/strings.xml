@@ -3213,4 +3213,13 @@
         <item quantity="one">%1$d মিনিট</item>
         <item quantity="other">%1$d মিনিট</item>
     </plurals>
-    </resources>
+        <string name="interval_start_now_ends_at">এখন শুরু করলে শেষ হবে %1$s-এ</string>
+    <string name="interval_left_ends_at">%1$s, শেষ হবে %2$s-এ</string>
+    <string name="interval_row_movies">%1$sটি সিনেমা</string>
+    <string name="interval_row_shows">%1$sটি সিরিজ</string>
+    <string name="interval_created_by">নির্মাতা %1$s</string>
+    <string name="interval_cached_on">%1$s-এ ক্যাশ করা</string>
+    <string name="interval_try_next_source">পরের সোর্স চেষ্টা করুন</string>
+    <string name="interval_back_to_sources">সোর্সে ফিরে যান</string>
+    <string name="interval_added_on">যোগ করা হয়েছে %1$s</string>
+</resources>

@@ -1481,4 +1481,13 @@
     <string name="collections_tab_all">Sve</string>
     <string name="collections_tab_combined">Kombinovano</string>
 
+    <string name="interval_start_now_ends_at">Počnite sada i završava u %1$s</string>
+    <string name="interval_left_ends_at">%1$s, završava u %2$s</string>
+    <string name="interval_row_movies">Filmova: %1$s</string>
+    <string name="interval_row_shows">Serija: %1$s</string>
+    <string name="interval_created_by">Autor: %1$s</string>
+    <string name="interval_cached_on">u kešu na %1$s</string>
+    <string name="interval_try_next_source">Probaj sljedeći izvor</string>
+    <string name="interval_back_to_sources">Nazad na izvore</string>
+    <string name="interval_added_on">Dodano %1$s</string>
 </resources>

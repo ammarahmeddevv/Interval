@@ -3586,4 +3586,13 @@
         <item quantity="one">%d clip</item>
         <item quantity="other">%d clips</item>
     </plurals>
+    <string name="interval_start_now_ends_at">Si vous commencez maintenant, fin à %1$s</string>
+    <string name="interval_left_ends_at">%1$s, fin à %2$s</string>
+    <string name="interval_row_movies">%1$s films</string>
+    <string name="interval_row_shows">%1$s séries</string>
+    <string name="interval_created_by">Créée par %1$s</string>
+    <string name="interval_cached_on">en cache sur %1$s</string>
+    <string name="interval_try_next_source">Essayer la source suivante</string>
+    <string name="interval_back_to_sources">Retour aux sources</string>
+    <string name="interval_added_on">Ajouté le %1$s</string>
 </resources>

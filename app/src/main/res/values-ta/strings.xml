@@ -2248,4 +2248,13 @@
     <string name="trakt_comments_error_request_failed">ட்ராக்ட் கருத்துகள் கோரிக்கை தோல்வியடைந்தது</string>
     <string name="trakt_library_error_fetch_list_items">பட்டியல் உருப்படிகளைப் பெற முடியவில்லை</string>
 
+    <string name="interval_start_now_ends_at">இப்போது தொடங்கினால் %1$s-க்கு முடியும்</string>
+    <string name="interval_left_ends_at">%1$s, %2$s-க்கு முடியும்</string>
+    <string name="interval_row_movies">%1$s திரைப்படங்கள்</string>
+    <string name="interval_row_shows">%1$s தொடர்கள்</string>
+    <string name="interval_created_by">உருவாக்கியவர் %1$s</string>
+    <string name="interval_cached_on">%1$s-இல் சேமிக்கப்பட்டது</string>
+    <string name="interval_try_next_source">அடுத்த மூலத்தை முயற்சி</string>
+    <string name="interval_back_to_sources">மூலங்களுக்குத் திரும்பு</string>
+    <string name="interval_added_on">%1$s அன்று சேர்க்கப்பட்டது</string>
 </resources>

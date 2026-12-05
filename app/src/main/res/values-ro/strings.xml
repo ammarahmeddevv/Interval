@@ -3571,4 +3571,13 @@
         <item quantity="few">%d clipuri</item>
         <item quantity="other">%d de clipuri</item>
     </plurals>
+    <string name="interval_start_now_ends_at">Începe acum și se termină la %1$s</string>
+    <string name="interval_left_ends_at">%1$s, se termină la %2$s</string>
+    <string name="interval_row_movies">%1$s filme</string>
+    <string name="interval_row_shows">%1$s seriale</string>
+    <string name="interval_created_by">Creat de %1$s</string>
+    <string name="interval_cached_on">în cache pe %1$s</string>
+    <string name="interval_try_next_source">Încearcă sursa următoare</string>
+    <string name="interval_back_to_sources">Înapoi la surse</string>
+    <string name="interval_added_on">Adăugat pe %1$s</string>
 </resources>
