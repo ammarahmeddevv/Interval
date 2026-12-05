@@ -95,6 +95,8 @@ import com.nuvio.tv.ui.util.localizedGenreLabel
 import com.nuvio.tv.ui.util.rememberLongPressKeyTracker
 import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.ui.util.rememberRawSvgPainter
+import com.nuvio.tv.ui.util.rememberReadableLogoFilter
+import com.nuvio.tv.ui.components.formatContinueWatchingProgressLabel
 import java.util.Locale
 
 private const val MAX_VISIBLE_HERO_GENRES = 6
@@ -159,24 +161,24 @@ fun HeroContentSection(
             !(isTrailerPlaying && hideLogoDuringTrailer)
     val libraryAddPainter = rememberRawSvgPainter(rawIconRes = com.nuvio.tv.R.raw.library_add_plus)
     val trailerPainter = rememberRawSvgPainter(rawIconRes = com.nuvio.tv.R.raw.trailer_play_button)
-    val strCreator = stringResource(R.string.hero_creator)
-    val strDirector = stringResource(R.string.hero_director)
-    val strWriter = stringResource(R.string.hero_writer)
-    val creditLine = remember(meta.director, meta.writer, isSeriesApi) {
-        val directorLine = meta.director.takeIf { it.isNotEmpty() }?.joinToString(", ")
-        val writerLine = meta.writer.takeIf { it.isNotEmpty() }?.joinToString(", ")
-        when {
-            !directorLine.isNullOrBlank() -> {
-                if (isSeriesApi) strCreator.format(directorLine) else strDirector.format(directorLine)
-            }
-            !writerLine.isNullOrBlank() -> strWriter.format(writerLine)
-            else -> null
-        }
+    val strCreatedBy = stringResource(R.string.interval_created_by)
+    // A programme credit, MUBI-style: "Celine Song, 2023" or "Created by Dan Erickson, 2022".
+    val creditYear = remember(meta.releaseInfo) {
+        meta.releaseInfo?.trim()?.trimEnd('-', '\u2013', ' ')?.takeIf { it.isNotBlank() }
     }
+    val creditNames = remember(meta.director, meta.writer, isSeriesApi) {
+        (if (isSeriesApi) meta.director.ifEmpty { meta.writer } else meta.director)
+            .joinToString(", ").takeIf { it.isNotBlank() }
+    }
+    // No names, no credit: a bare year reads as a stray number, so it stays in the meta line.
+    val creditLine = creditNames?.let { names ->
+        listOfNotNull(if (isSeriesApi) strCreatedBy.format(names) else names, creditYear).joinToString(", ")
+    }
+    val endsLine = rememberDetailEndsLine(meta, nextToWatch, isSeriesApi)
 
     // Animate logo properties for trailer mode
     val logoHeight by animateDpAsState(
-        targetValue = if (isTrailerPlaying) 60.dp else 100.dp,
+        targetValue = if (isTrailerPlaying) 60.dp else 130.dp,
         animationSpec = tween(600),
         label = "logoHeight"
     )
@@ -219,12 +221,13 @@ fun HeroContentSection(
                     model = logoModel,
                     contentDescription = meta.name,
                     onError = { logoLoadFailed = true },
+                    colorFilter = rememberReadableLogoFilter(meta.logo),
                     modifier = Modifier
                         .height(logoHeight)
                         .fillMaxWidth(logoMaxWidth)
                         .padding(bottom = logoBottomPadding),
                     contentScale = ContentScale.Fit,
-                    alignment = Alignment.CenterStart
+                    alignment = Alignment.BottomStart
                 )
             } else {
                 // Text title hides entirely during trailer
@@ -263,6 +266,19 @@ fun HeroContentSection(
                 exit = fadeOut(tween(NuvioMotion.tokens.durations.overlay))
             ) {
                 Column {
+                    if (!creditLine.isNullOrBlank()) {
+                        Text(
+                            text = creditLine,
+                            style = MaterialTheme.typography.titleMedium.copy(
+                                textDirection = creditLine.contentTextDirection()
+                            ),
+                            color = NuvioTheme.colors.TextPrimary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.fillMaxWidth(0.6f)
+                        )
+                        Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
+                    }
                     Row(
                         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
                         verticalAlignment = Alignment.CenterVertically
@@ -343,24 +359,19 @@ fun HeroContentSection(
                                 onFocused = onHeroActionFocused
                             )
                         }
+
+                        endsLine?.let {
+                            Text(
+                                text = it,
+                                style = MaterialTheme.typography.labelLarge,
+                                color = NuvioTheme.colors.TextPrimary,
+                                maxLines = 1,
+                                modifier = Modifier.padding(start = NuvioTheme.spacing.sm)
+                            )
+                        }
                     }
 
                     Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
-
-                    // Director/Writer line above description
-                    if (!creditLine.isNullOrBlank()) {
-                        Text(
-                            text = creditLine,
-                            style = MaterialTheme.typography.labelLarge.copy(
-                                textDirection = creditLine.contentTextDirection()
-                            ),
-                            color = NuvioTheme.extendedColors.textSecondary,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.fillMaxWidth(0.6f)
-                        )
-                        Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
-                    }
 
                     if (mdbListRatings?.isEmpty() == false) {
                         MDBListRatingsRow(ratings = mdbListRatings, order = mdbListRatingOrder)
@@ -384,7 +395,8 @@ fun HeroContentSection(
                         meta = meta,
                         hideImdbRating = hideMetaInfoImdb,
                         showFullReleaseDate = showFullReleaseDate,
-                        tmdbRating = tmdbRating
+                        tmdbRating = tmdbRating,
+                        yearInCredit = creditLine != null && creditYear != null
                     )
                 }
             }
@@ -671,13 +683,14 @@ private fun MetaInfoRow(
     meta: Meta,
     hideImdbRating: Boolean,
     showFullReleaseDate: Boolean = true,
-    tmdbRating: Float? = null
+    tmdbRating: Float? = null,
+    yearInCredit: Boolean = false
 ) {
     val context = LocalContext.current
     val genresText = remember(meta.genres) {
         meta.genres
             .take(MAX_VISIBLE_HERO_GENRES)
-            .joinToString(" • ") { localizedGenreLabel(context, it) }
+            .joinToString(", ") { localizedGenreLabel(context, it) }
     }
     val runtimeText = remember(meta.runtime) { meta.runtime?.let { formatRuntime(it) } }
     val yearText = remember(meta.releaseInfo, meta.released, meta.type, showFullReleaseDate) {
@@ -689,7 +702,8 @@ private fun MetaInfoRow(
         } else {
             formatYearRange(meta.releaseInfo)
         }
-    }
+    }?.takeUnless { yearInCredit && it.none(Char::isLetter) } // the credit line already says it
+    val primaryText = listOfNotNull(genresText.takeIf { it.isNotBlank() }, yearText).joinToString(", ")
     val imdbRating = if (hideImdbRating) null else meta.imdbRating
     val reserveImdbRatingHeight = meta.imdbRating != null
     val shouldShowImdbRating = imdbRating != null
@@ -714,16 +728,16 @@ private fun MetaInfoRow(
     val strStatusPostProduction = stringResource(if (isSeries) R.string.series_status_post_production else R.string.movie_status_post_production)
     val statusBadge = remember(meta.status, isSeries) {
         when (meta.status?.trim()?.lowercase()) {
-            "ended" -> strStatusEnded.uppercase()
-            "continuing", "returning series" -> strStatusContinuing.uppercase()
-            "current" -> strStatusCurrent.uppercase()
-            "cancelled", "canceled" -> strStatusCancelled.uppercase()
-            "released" -> strStatusReleased.uppercase()
-            "planned" -> strStatusPlanned.uppercase()
-            "rumored" -> strStatusRumored.uppercase()
-            "in production" -> strStatusInProduction.uppercase()
-            "post production" -> strStatusPostProduction.uppercase()
-            else -> meta.status?.trim()?.takeIf { it.isNotBlank() }?.uppercase()
+            "ended" -> strStatusEnded
+            "continuing", "returning series" -> strStatusContinuing
+            "current" -> strStatusCurrent
+            "cancelled", "canceled" -> strStatusCancelled
+            "released" -> strStatusReleased
+            "planned" -> strStatusPlanned
+            "rumored" -> strStatusRumored
+            "in production" -> strStatusInProduction
+            "post production" -> strStatusPostProduction
+            else -> meta.status?.trim()?.takeIf { it.isNotBlank() }?.replaceFirstChar { it.uppercase() }
         }
     }
     Log.d("HeroBadge", "name=${meta.name} ageRating=${meta.ageRating} status=${meta.status} ageRatingBadge=$ageRatingBadge statusBadge=$statusBadge")
@@ -742,29 +756,15 @@ private fun MetaInfoRow(
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            if (meta.genres.isNotEmpty()) {
+            if (primaryText.isNotBlank()) {
                 Text(
-                    text = genresText,
+                    text = primaryText,
                     modifier = Modifier.weight(1f, fill = false),
                     style = MaterialTheme.typography.labelLarge,
                     color = NuvioTheme.extendedColors.textSecondary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
-                if (yearText != null || shouldShowImdbRating || shouldShowTmdbRating) {
-                    MetaInfoDivider()
-                }
-            }
-
-            yearText?.let { year ->
-                Text(
-                    text = year,
-                    style = MaterialTheme.typography.labelLarge,
-                    color = NuvioTheme.extendedColors.textSecondary
-                )
-                if (shouldShowImdbRating || shouldShowTmdbRating) {
-                    MetaInfoDivider()
-                }
             }
 
             imdbRating?.let { rating ->
@@ -831,18 +831,12 @@ private fun MetaInfoRow(
                         )
                     }
                 }
-                if ((ageRatingBadge != null || statusBadge != null) && secondaryItems.isNotEmpty()) {
-                    MetaInfoDivider()
-                }
-                secondaryItems.forEachIndexed { index, value ->
+                if (secondaryItems.isNotEmpty()) {
                     Text(
-                        text = value,
+                        text = secondaryItems.joinToString(", "),
                         style = MaterialTheme.typography.labelMedium,
                         color = NuvioTheme.colors.TextPrimary
                     )
-                    if (index < secondaryItems.lastIndex) {
-                        MetaInfoDivider()
-                    }
                 }
             }
         }
@@ -968,12 +962,31 @@ private fun formatRuntime(runtime: String): String? {
     return formatRuntimeMinutes(minutes)
 }
 
-@OptIn(ExperimentalTvMaterial3Api::class)
+/**
+ * Interval's end time beside Play: "23m left, ends 21:35" when resuming, "Start now and it ends at
+ * 23:16" for a movie not yet started. Null when the length is unknown.
+ */
 @Composable
-private fun MetaInfoDivider() {
-    Text(
-        text = "•",
-        style = MaterialTheme.typography.labelLarge,
-        color = NuvioTheme.extendedColors.textTertiary
-    )
+private fun rememberDetailEndsLine(meta: Meta, nextToWatch: NextToWatch?, isSeries: Boolean): String? {
+    val context = LocalContext.current
+    val strLeftEndsAt = stringResource(R.string.interval_left_ends_at)
+    val strStartNow = stringResource(R.string.interval_start_now_ends_at)
+    val strHoursMinLeft = stringResource(R.string.cw_hours_min_left)
+    val strMinLeft = stringResource(R.string.cw_min_left)
+    val timeFormat = android.text.format.DateFormat.getTimeFormat(context)
+    val clock = { inMs: Long -> timeFormat.format(java.util.Date(System.currentTimeMillis() + inMs)) }
+    val progress = nextToWatch?.watchProgress?.takeIf { nextToWatch.isResume && it.duration > 0L }
+    if (progress != null) {
+        return formatContinueWatchingProgressLabel(
+            progress = progress,
+            resumeLabel = "",
+            percentWatchedLabel = "",
+            hoursMinLeftLabel = strHoursMinLeft,
+            minLeftLabel = strMinLeft,
+            withEndTime = { label, remainingMs -> strLeftEndsAt.format(label, clock(remainingMs)) }
+        )
+    }
+    if (isSeries || nextToWatch?.watchProgress != null) return null
+    val minutes = com.nuvio.tv.core.util.parseRuntimeMinutes(meta.runtime)?.takeIf { it > 0 } ?: return null
+    return strStartNow.format(clock(minutes * 60_000L))
 }

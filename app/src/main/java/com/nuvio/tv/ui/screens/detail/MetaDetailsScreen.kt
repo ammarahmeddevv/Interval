@@ -600,7 +600,10 @@ fun MetaDetailsScreen(
     }
 
     val rootBackgroundTrailerController = LocalBackgroundTrailerController.current
-    val rootBackgroundColor = NuvioTheme.colors.Background
+    val rootBackgroundColor = com.nuvio.tv.ui.util.rememberArtTint(
+        uiState.meta?.let { it.backdropUrl ?: it.poster },
+        NuvioTheme.colors.Background
+    )
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -2242,7 +2245,7 @@ private fun MetaDetailsContent(
     }
 
     // Backdrop alpha for crossfade
-    val backgroundColor = NuvioTheme.colors.Background
+    val backgroundColor = com.nuvio.tv.ui.util.rememberArtTint(meta.backdropUrl ?: meta.poster, NuvioTheme.colors.Background)
 
     // Pre-compute gradient brushes once
 

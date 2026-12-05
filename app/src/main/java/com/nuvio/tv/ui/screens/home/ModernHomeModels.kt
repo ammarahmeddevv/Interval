@@ -347,7 +347,7 @@ internal fun buildContinueWatchingItem(
                 context.getString(R.string.cw_next_up)
             }
         }
-    }.uppercase()
+    }
 
     val heroPreview = when (item) {
         is ContinueWatchingItem.InProgress -> {

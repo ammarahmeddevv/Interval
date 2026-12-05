@@ -48,16 +48,16 @@ internal fun rememberHeroStatusBadgeText(status: String?, isSeries: Boolean): St
     val strPostProduction = stringResource(if (isSeries) R.string.series_status_post_production else R.string.movie_status_post_production)
     return remember(status, isSeries, strEnded, strContinuing, strCurrent, strCancelled, strReleased, strPlanned, strRumored, strInProduction, strPostProduction) {
         when (status?.trim()?.lowercase()) {
-            "ended" -> strEnded.uppercase()
-            "continuing", "returning series" -> strContinuing.uppercase()
-            "current" -> strCurrent.uppercase()
-            "cancelled", "canceled" -> strCancelled.uppercase()
-            "released" -> strReleased.uppercase()
-            "planned" -> strPlanned.uppercase()
-            "rumored" -> strRumored.uppercase()
-            "in production" -> strInProduction.uppercase()
-            "post production" -> strPostProduction.uppercase()
-            else -> status?.trim()?.takeIf { it.isNotBlank() }?.uppercase()
+            "ended" -> strEnded
+            "continuing", "returning series" -> strContinuing
+            "current" -> strCurrent
+            "cancelled", "canceled" -> strCancelled
+            "released" -> strReleased
+            "planned" -> strPlanned
+            "rumored" -> strRumored
+            "in production" -> strInProduction
+            "post production" -> strPostProduction
+            else -> status?.trim()?.takeIf { it.isNotBlank() }?.replaceFirstChar { it.uppercase() }
         }
     }
 }

@@ -31,6 +31,8 @@ object ArtTint {
 
     fun cachedDarkLogo(url: String): Boolean? = darkLogos.get(url)
 
+    fun cached(url: String): Color? = cache.get(url)?.let { Color(it) }
+
     /** True when a title logo is too dark to read on Interval's dark pages (e.g. a navy logo). */
     suspend fun isDarkLogo(context: Context, url: String): Boolean {
         darkLogos.get(url)?.let { return it }
@@ -85,6 +87,17 @@ object ArtTint {
         hsl[2] = 0.095f // dark enough that white text keeps well over 4.5:1
         return ColorUtils.HSLToColor(hsl)
     }
+}
+
+/** The page colour for [url]: [fallback] until it is known, at once when Home already worked it out. */
+@Composable
+fun rememberArtTint(url: String?, fallback: Color): Color {
+    val context = LocalContext.current
+    var tint by remember(url, fallback) { mutableStateOf(url?.let(ArtTint::cached) ?: fallback) }
+    LaunchedEffect(url) {
+        if (!url.isNullOrBlank()) ArtTint.of(context, url)?.let { tint = it }
+    }
+    return tint
 }
 
 private val WhiteLogo = ColorFilter.tint(Color.White, BlendMode.SrcIn)
