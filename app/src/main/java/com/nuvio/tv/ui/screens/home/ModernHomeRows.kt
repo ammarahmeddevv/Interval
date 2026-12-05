@@ -1500,6 +1500,7 @@ private fun ModernCarouselCard(
                         model = logoModel,
                         contentDescription = item.title,
                         onError = { landscapeLogoLoadFailed = true },
+                        colorFilter = com.nuvio.tv.ui.util.rememberReadableLogoFilter(effectiveLogoUrl),
                         modifier = Modifier
                             .align(Alignment.BottomStart)
                             .fillMaxWidth(0.62f)

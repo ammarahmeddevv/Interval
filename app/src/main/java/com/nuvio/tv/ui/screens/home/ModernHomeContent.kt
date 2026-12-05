@@ -722,6 +722,11 @@ fun ModernHomeContent(
     val rootBackgroundColor = NuvioTheme.colors.Background
     // The page takes on a deep shade of the focused title's artwork. Read only while drawing.
     val artTint = remember { Animatable(rootBackgroundColor) }
+    androidx.compose.runtime.DisposableEffect(artTint) {
+        val source = { artTint.value }
+        com.nuvio.tv.ui.util.PageTint.source = source
+        onDispose { if (com.nuvio.tv.ui.util.PageTint.source === source) com.nuvio.tv.ui.util.PageTint.source = null }
+    }
     Box(
         modifier = Modifier
             .fillMaxSize()

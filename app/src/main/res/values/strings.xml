@@ -3624,4 +3624,6 @@
     </plurals>
     <string name="interval_start_now_ends_at">Start now and it ends at %1$s</string>
     <string name="interval_left_ends_at">%1$s, ends %2$s</string>
+    <string name="interval_row_movies">%1$s movies</string>
+    <string name="interval_row_shows">%1$s shows</string>
 </resources>

@@ -628,17 +628,12 @@ internal fun catalogRowKey(row: CatalogRow): String {
 internal fun catalogRowTitle(
     row: CatalogRow,
     showCatalogTypeSuffix: Boolean,
-    strTypeMovie: String = "",
-    strTypeSeries: String = ""
+    moviesPattern: String = "%1\$s movies",
+    showsPattern: String = "%1\$s shows"
 ): String {
     val catalogName = row.catalogName.replaceFirstChar { it.uppercase() }
     if (!showCatalogTypeSuffix) return catalogName
-    val typeLabel = when (row.apiType.lowercase()) {
-        "movie" -> strTypeMovie.ifBlank { row.apiType.replaceFirstChar { it.uppercase() } }
-        "series" -> strTypeSeries.ifBlank { row.apiType.replaceFirstChar { it.uppercase() } }
-        else -> row.apiType.replaceFirstChar { it.uppercase() }
-    }
-    return "$catalogName - $typeLabel"
+    return com.nuvio.tv.ui.util.typedCatalogTitle(catalogName, row.apiType, moviesPattern, showsPattern)
 }
 
 internal fun CatalogRow.key(): String {

@@ -2,7 +2,16 @@ package com.nuvio.tv.ui.util
 
 import android.content.Context
 import android.util.LruCache
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.platform.LocalContext
 import androidx.core.graphics.ColorUtils
 import coil3.imageLoader
 import coil3.request.ImageRequest
@@ -18,6 +27,30 @@ import kotlinx.coroutines.withContext
  */
 object ArtTint {
     private val cache = LruCache<String, Int>(96)
+    private val darkLogos = LruCache<String, Boolean>(192)
+
+    fun cachedDarkLogo(url: String): Boolean? = darkLogos.get(url)
+
+    /** True when a title logo is too dark to read on Interval's dark pages (e.g. a navy logo). */
+    suspend fun isDarkLogo(context: Context, url: String): Boolean {
+        darkLogos.get(url)?.let { return it }
+        val result = context.imageLoader.execute(
+            ImageRequest.Builder(context).data(url).size(64, 64).allowHardware(false).build()
+        ) as? SuccessResult ?: return false
+        val dark = withContext(Dispatchers.Default) {
+            val bitmap = result.image.toBitmap()
+            val pixels = IntArray(bitmap.width * bitmap.height)
+            bitmap.getPixels(pixels, 0, bitmap.width, 0, 0, bitmap.width, bitmap.height)
+            var sum = 0.0; var count = 0
+            for (p in pixels) {
+                if ((p ushr 24) < 128) continue // only the drawn letters, not the transparent box
+                sum += ColorUtils.calculateLuminance(p or 0xFF000000.toInt()); count++
+            }
+            count > 0 && sum / count < 0.22
+        }
+        darkLogos.put(url, dark)
+        return dark
+    }
 
     suspend fun of(context: Context, url: String): Color? {
         cache.get(url)?.let { return Color(it) }
@@ -52,4 +85,25 @@ object ArtTint {
         hsl[2] = 0.095f // dark enough that white text keeps well over 4.5:1
         return ColorUtils.HSLToColor(hsl)
     }
+}
+
+private val WhiteLogo = ColorFilter.tint(Color.White, BlendMode.SrcIn)
+
+/** Paints a dark title logo white, the way the design boards do; null leaves the logo as made. */
+@Composable
+fun rememberReadableLogoFilter(url: String?): ColorFilter? {
+    val context = LocalContext.current
+    var dark by remember(url) { mutableStateOf(url?.let(ArtTint::cachedDarkLogo) ?: false) }
+    LaunchedEffect(url) {
+        if (!url.isNullOrBlank()) dark = ArtTint.isDarkLogo(context, url)
+    }
+    return if (dark) WhiteLogo else null
+}
+
+/**
+ * The colour the screen on show has taken from its artwork, for chrome drawn outside that screen
+ * (the side menu). The screen sets it while it is composed and clears it when it leaves.
+ */
+object PageTint {
+    var source by mutableStateOf<(() -> Color)?>(null)
 }

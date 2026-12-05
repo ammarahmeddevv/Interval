@@ -280,20 +280,15 @@ internal suspend fun HomeViewModel.loadAllCatalogsPipeline(
         // Build display title helper (respects custom titles)
         val titlesSnapshot = customCatalogTitles
         val showTypeSuffix = _uiState.value.catalogTypeSuffixEnabled
-        val strTypeMovie = appContext.getString(R.string.type_movie)
-        val strTypeSeries = appContext.getString(R.string.type_series)
+        val strRowMovies = appContext.getString(R.string.interval_row_movies)
+        val strRowShows = appContext.getString(R.string.interval_row_shows)
         fun displayTitle(addon: Addon, catalog: CatalogDescriptor): String {
             val key = catalogKey(addonId = addon.id, type = catalog.apiType, catalogId = catalog.id)
             val custom = titlesSnapshot[key]
             val baseName = if (!custom.isNullOrBlank()) custom else catalog.name
             val catalogName = baseName.replaceFirstChar { it.uppercase() }
             if (!showTypeSuffix) return catalogName
-            val typeLabel = when (catalog.apiType.lowercase()) {
-                "movie" -> strTypeMovie.ifBlank { catalog.apiType.replaceFirstChar { it.uppercase() } }
-                "series" -> strTypeSeries.ifBlank { catalog.apiType.replaceFirstChar { it.uppercase() } }
-                else -> catalog.apiType.replaceFirstChar { it.uppercase() }
-            }
-            return "$catalogName - $typeLabel"
+            return com.nuvio.tv.ui.util.typedCatalogTitle(catalogName, catalog.apiType, strRowMovies, strRowShows)
         }
 
         // Determine which home catalogs to load eagerly vs lazily.

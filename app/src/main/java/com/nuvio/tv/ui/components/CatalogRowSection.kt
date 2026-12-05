@@ -269,14 +269,15 @@ fun CatalogRowSection(
     }
 
     val catalogContext = LocalContext.current
-    val typeLabel = remember(catalogRow.rawType, catalogRow.apiType, catalogContext) {
-        val raw = catalogRow.rawType.takeIf { it.isNotBlank() } ?: catalogRow.apiType
-        localizedContentType(catalogContext, raw)
-    }
-    val catalogTitle = remember(catalogRow.catalogName, typeLabel, showCatalogTypeSuffix) {
+    val catalogTitle = remember(catalogRow.catalogName, catalogRow.apiType, showCatalogTypeSuffix, catalogContext) {
         val formattedName = catalogRow.catalogName.replaceFirstChar { it.uppercase() }
-        if (formattedName.isBlank()) ""
-        else if (showCatalogTypeSuffix && typeLabel.isNotEmpty()) "$formattedName - $typeLabel" else formattedName
+        if (!showCatalogTypeSuffix) formattedName
+        else com.nuvio.tv.ui.util.typedCatalogTitle(
+            formattedName,
+            catalogRow.apiType,
+            catalogContext.getString(com.nuvio.tv.R.string.interval_row_movies),
+            catalogContext.getString(com.nuvio.tv.R.string.interval_row_shows)
+        )
     }
 
     Column(modifier = modifier.fillMaxWidth().then(

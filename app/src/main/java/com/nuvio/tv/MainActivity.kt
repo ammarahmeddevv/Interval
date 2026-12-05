@@ -71,6 +71,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.focus.FocusDirection
@@ -1594,6 +1595,7 @@ private fun LegacySidebarScaffold(
         sidebarHasFocus = drawerHasFocus
     )
 
+    val drawerBaseColor = NuvioTheme.colors.Background
     ModalNavigationDrawer(
         drawerState = drawerState,
         drawerContent = { drawerValue ->
@@ -1603,7 +1605,10 @@ private fun LegacySidebarScaffold(
                     modifier = Modifier
                         .fillMaxHeight()
                         .width(drawerWidth)
-                        .background(NuvioTheme.colors.Background)
+                        .drawBehind {
+                            // Interval: the side menu wears the page's artwork colour on Home.
+                            drawRect(com.nuvio.tv.ui.util.PageTint.source?.invoke() ?: drawerBaseColor)
+                        }
                         .padding(NuvioTheme.spacing.card.outer)
                         .selectableGroup()
                         .onFocusChanged { drawerHasFocus = it.hasFocus }

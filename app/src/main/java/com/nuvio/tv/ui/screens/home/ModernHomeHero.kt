@@ -457,6 +457,7 @@ private fun HeroTitleContent(
                 model = logoModel,
                 contentDescription = preview.title,
                 onError = { logoLoadFailed = true },
+                colorFilter = com.nuvio.tv.ui.util.rememberReadableLogoFilter(preview.logo),
                 modifier = Modifier
                     .height(120.dp)
                     .widthIn(min = 120.dp, max = 320.dp)

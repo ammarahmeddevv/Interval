@@ -727,15 +727,12 @@ fun GridHomeContent(
                         }
 
                     is GridItem.SectionDivider -> {
-                        val strTypeMovie = stringResource(R.string.type_movie)
-                        val strTypeSeries = stringResource(R.string.type_series)
-                        val typeLabel = when (gridItem.type.lowercase()) {
-                            "movie" -> strTypeMovie
-                            "series" -> strTypeSeries
-                            else -> gridItem.type.replaceFirstChar { it.uppercase() }
-                        }
-                        val displayName = if (uiState.catalogTypeSuffixEnabled && typeLabel.isNotBlank()) {
-                            "${gridItem.catalogName.replaceFirstChar { it.uppercase() }} - $typeLabel"
+                        val strRowMovies = stringResource(R.string.interval_row_movies)
+                        val strRowShows = stringResource(R.string.interval_row_shows)
+                        val displayName = if (uiState.catalogTypeSuffixEnabled) {
+                            com.nuvio.tv.ui.util.typedCatalogTitle(
+                                gridItem.catalogName.replaceFirstChar { it.uppercase() }, gridItem.type, strRowMovies, strRowShows
+                            )
                         } else {
                             gridItem.catalogName.replaceFirstChar { it.uppercase() }
                         }
