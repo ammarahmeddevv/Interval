@@ -15,7 +15,6 @@ import com.nuvio.tv.ui.theme.NuvioMotion
 import kotlinx.coroutines.delay
 
 import com.nuvio.tv.ui.theme.NuvioTheme
-import com.nuvio.tv.ui.theme.accentBrush
 
 import android.util.Log
 import android.view.KeyEvent
@@ -99,6 +98,7 @@ import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.key.onKeyEvent
@@ -1483,6 +1483,7 @@ fun PlayerScreen(
                 showSwitchToMpvAction = uiState.showSwitchToMpvErrorAction &&
                     uiState.internalPlayerEngine != InternalPlayerEngine.MVP_PLAYER,
                 onSwitchToMpv = { viewModel.onEvent(PlayerEvent.OnSwitchToMpvPlayer) },
+                onTryNextSource = { viewModel.onEvent(PlayerEvent.OnTryNextSource) },
                 showReportAction = uiState.playbackIssueReportsEnabled,
                 reportStatus = uiState.playbackIssueReportStatus,
                 reportId = uiState.playbackIssueReportId,
@@ -1625,10 +1626,7 @@ fun PlayerScreen(
                 .zIndex(2.15f)
                 .then(playerControlsDim)
         ) {
-            PlayerClockOverlayHost(
-                viewModel = viewModel,
-                playbackSpeed = uiState.playbackSpeed
-            )
+            PlayerClockOverlay()
         }
 
         // Controls overlay
@@ -2953,7 +2951,7 @@ private fun PlayerControlsOverlay(
                             ?.takeIf { it.isNotBlank() }
                             ?.localizeEpisodeTitle(appContext)
                         val episodeInfo = if (localizedEpisodeTitle != null) {
-                            "$seasonEpisodeCode • $localizedEpisodeTitle"
+                            "$seasonEpisodeCode, $localizedEpisodeTitle"
                         } else {
                             seasonEpisodeCode
                         }
@@ -3018,6 +3016,7 @@ private fun PlayerControlsOverlay(
                             onFocused = onResetHideTimer,
                             onClick = onPlayPause
                         )
+                        PlayerControlsTimeRowHost(viewModel = viewModel, playbackSpeed = uiState.playbackSpeed)
                     }
                 }
 
@@ -3244,8 +3243,8 @@ private fun PlayerControlsOverlay(
                     )
                 }
 
-                // Right side - Time display only
-                PlayerControlsTimeTextHost(viewModel = viewModel)
+                // On demand the times sit under the scrub bar; live keeps its "watched" text here.
+                if (isLivePlayback) PlayerControlsTimeTextHost(viewModel = viewModel)
             }
             }
         }
@@ -3305,6 +3304,33 @@ private fun PlayerControlsProgressBarHost(
         onClick = onClick,
         bufferedPosition = playbackTimeline.bufferedPosition
     )
+}
+
+/** Under the scrub bar, as in Interval's player board: "29:31" left, "−16:40, ends 22:14" right. */
+@Composable
+private fun PlayerControlsTimeRowHost(viewModel: PlayerViewModel, playbackSpeed: Float) {
+    val playbackTimeline by viewModel.playbackTimeline.collectAsState()
+    val context = LocalContext.current
+    val timeFormatter = remember(context) { DateFormat.getTimeFormat(context) }
+    val duration = playbackTimeline.duration
+    val position = playbackTimeline.currentPosition
+    val speed = playbackSpeed.takeIf { it > 0f } ?: 1f
+    val remainingMs = (duration - position).coerceAtLeast(0L)
+    val endsAt = timeFormatter.format(Date(System.currentTimeMillis() + (remainingMs / speed).toLong()))
+    val style = MaterialTheme.typography.bodyMedium
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(top = NuvioTheme.spacing.sm),
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Text(text = formatTime(position), style = style, color = Color.White.copy(alpha = 0.9f))
+        if (duration > 0L) {
+            Text(
+                text = stringResource(R.string.interval_left_ends_at, "−" + formatTime(remainingMs), endsAt),
+                style = style,
+                color = Color.White.copy(alpha = 0.9f)
+            )
+        }
+    }
 }
 
 @Composable
@@ -3444,6 +3470,8 @@ private fun ControlButton(
     }
 }
 
+private val PlayedFill = SolidColor(Color.White)
+
 @Composable
 private fun ProgressBar(
     currentPosition: Long,
@@ -3461,7 +3489,6 @@ private fun ProgressBar(
     /** Each chapter after the first gets a mark where it starts. */
     chapters: List<PlayerChapter> = emptyList()
 ) {
-    val accentBrush = NuvioTheme.palette.accentBrush()
     val seekBarLabel = stringResource(R.string.cd_seek_bar)
     val progress = if (duration > 0) {
         (currentPosition.toFloat() / duration.toFloat()).coerceIn(0f, 1f)
@@ -3598,14 +3625,14 @@ private fun ProgressBar(
                 .height(if (isFocused) NuvioTheme.spacing.md else NuvioTheme.spacing.sm)
                 .clip(RoundedCornerShape(3.dp))
                 .background(
-                    if (isFocused) Color.White.copy(alpha = 0.45f)
-                    else Color.White.copy(alpha = 0.3f)
+                    if (isFocused) Color.White.copy(alpha = 0.32f)
+                    else Color.White.copy(alpha = 0.22f)
                 )
                 .playerProgressFill(
                     progress = { animatedProgress },
                     bufferedProgress = { animatedBufferedProgress },
-                    bufferedColor = NuvioTheme.colors.Secondary,
-                    playedBrush = accentBrush
+                    bufferedColor = Color.White.copy(alpha = 0.4f),
+                    playedBrush = PlayedFill
                 )
                 // Chapter marks, drawn over the fill.
                 .drawBehind {
@@ -3702,12 +3729,7 @@ private fun SeekOverlayHost(
 }
 
 @Composable
-private fun PlayerClockOverlay(
-    currentPosition: Long,
-    duration: Long,
-    playbackSpeed: Float,
-    isLive: Boolean = false
-) {
+private fun PlayerClockOverlay() {
     var nowMs by remember { mutableStateOf(System.currentTimeMillis()) }
     val context = LocalContext.current
     val timeFormatter = remember(context) { DateFormat.getTimeFormat(context) }
@@ -3719,15 +3741,6 @@ private fun PlayerClockOverlay(
             val delayMs = (1_000L - (current % 1_000L)).coerceAtLeast(250L)
             delay(delayMs)
         }
-    }
-
-    val effectiveSpeed = playbackSpeed.takeIf { it > 0f } ?: 1f
-    val remainingMediaMs = (duration - currentPosition).coerceAtLeast(0L)
-    val remainingMs = kotlin.math.ceil(remainingMediaMs.toDouble() / effectiveSpeed.toDouble()).toLong()
-    val endTimeText = if (duration > 0L) {
-        timeFormatter.format(Date(nowMs + remainingMs))
-    } else {
-        "--:--"
     }
 
     Column(
@@ -3743,27 +3756,10 @@ private fun PlayerClockOverlay(
             ),
             color = Color.White.copy(alpha = 0.96f)
         )
-        if (!isLive) {
-            Text(
-                text = stringResource(R.string.player_ends_at, endTimeText),
-                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 10.sp),
-                color = Color.White.copy(alpha = 0.78f)
-            )
-        }
+        // The end time sits under the scrub bar (PlayerControlsTimeRowHost).
     }
 }
 
-@Composable
-private fun PlayerClockOverlayHost(viewModel: PlayerViewModel, playbackSpeed: Float) {
-    val playbackTimeline by viewModel.playbackTimeline.collectAsState()
-
-    PlayerClockOverlay(
-        currentPosition = playbackTimeline.currentPosition,
-        duration = playbackTimeline.duration,
-        playbackSpeed = playbackSpeed,
-        isLive = playbackTimeline.isLive
-    )
-}
 
 @Composable
 private fun SubtitleTimingDialogHost(
@@ -4140,6 +4136,7 @@ private fun ErrorOverlay(
     message: String,
     showSwitchToMpvAction: Boolean = false,
     onSwitchToMpv: (() -> Unit)? = null,
+    onTryNextSource: () -> Unit,
     showReportAction: Boolean,
     reportStatus: PlaybackIssueReportStatus,
     reportId: String?,
@@ -4150,14 +4147,20 @@ private fun ErrorOverlay(
     val exitFocusRequester = remember { FocusRequester() }
     val reportFocusRequester = remember { FocusRequester() }
     val mpvFocusRequester = remember { FocusRequester() }
+    val nextFocusRequester = remember { FocusRequester() }
     val onSwitchMpvAction = onSwitchToMpv.takeIf { showSwitchToMpvAction }
-    val targetFocusRequester = if (onSwitchMpvAction != null) mpvFocusRequester else exitFocusRequester
+    val targetFocusRequester = if (onSwitchMpvAction != null) mpvFocusRequester else nextFocusRequester
+    // Hints arrive as "<technical text>\n\n<a sentence>": lead with the sentence (spec 4.8).
+    val parts = message.split("\n\n", limit = 2)
+    val sentence = parts.getOrNull(1)?.trim()?.takeIf { it.isNotEmpty() }
+    val detail = if (sentence != null) parts[0].trim() else message
 
     var targetButtonPlaced by remember(onSwitchMpvAction != null) { mutableStateOf(false) }
     var mpvFocused by remember(onSwitchMpvAction != null) { mutableStateOf(false) }
     var reportFocused by remember(onSwitchMpvAction != null) { mutableStateOf(false) }
     var exitFocused by remember(onSwitchMpvAction != null) { mutableStateOf(false) }
-    val hasOverlayFocus = mpvFocused || reportFocused || exitFocused
+    var nextFocused by remember(onSwitchMpvAction != null) { mutableStateOf(false) }
+    val hasOverlayFocus = mpvFocused || reportFocused || exitFocused || nextFocused
 
     LaunchedEffect(targetButtonPlaced, onSwitchMpvAction != null) {
         if (!targetButtonPlaced) return@LaunchedEffect
@@ -4192,15 +4195,17 @@ private fun ErrorOverlay(
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
         ) {
             Text(
-                text = stringResource(R.string.player_error_title),
-                style = MaterialTheme.typography.headlineMedium,
-                color = Color.White
+                text = sentence ?: stringResource(R.string.player_error_title),
+                style = MaterialTheme.typography.headlineSmall,
+                color = Color.White,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(horizontal = NuvioTheme.spacing.xxl)
             )
 
             Text(
-                text = message,
-                style = MaterialTheme.typography.bodyLarge,
-                color = Color.White.copy(alpha = 0.7f),
+                text = detail,
+                style = if (sentence != null) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.bodyLarge,
+                color = Color.White.copy(alpha = if (sentence != null) 0.5f else 0.7f),
                 textAlign = TextAlign.Center,
                 modifier = Modifier
                     .padding(horizontal = NuvioTheme.spacing.xxl)
@@ -4244,11 +4249,17 @@ private fun ErrorOverlay(
                             .focusRequester(mpvFocusRequester)
                             .onPlaced { targetButtonPlaced = true }
                             .onFocusChanged { mpvFocused = it.isFocused }
-                            .focusProperties {
-                                end = if (showReportAction) reportFocusRequester else exitFocusRequester
-                            }
                     )
                 }
+                PlayerOverlayButton(
+                    text = stringResource(R.string.interval_try_next_source),
+                    onClick = onTryNextSource,
+                    primary = onSwitchMpvAction == null,
+                    modifier = Modifier
+                        .focusRequester(nextFocusRequester)
+                        .onPlaced { if (onSwitchMpvAction == null) targetButtonPlaced = true }
+                        .onFocusChanged { nextFocused = it.isFocused }
+                )
                 if (showReportAction) {
                     PlayerOverlayButton(
                         text = when (reportStatus) {
@@ -4263,31 +4274,15 @@ private fun ErrorOverlay(
                         modifier = Modifier
                             .focusRequester(reportFocusRequester)
                             .onFocusChanged { reportFocused = it.isFocused }
-                            .focusProperties {
-                                if (onSwitchMpvAction != null) start = mpvFocusRequester
-                                end = exitFocusRequester
-                            }
                     )
                 }
                 PlayerOverlayButton(
-                    text = stringResource(R.string.player_go_back),
+                    text = stringResource(R.string.interval_back_to_sources),
                     onClick = onBack,
-                    primary = onSwitchMpvAction == null,
+                    primary = false,
                     modifier = Modifier
                         .focusRequester(exitFocusRequester)
-                        .onPlaced {
-                            if (onSwitchMpvAction == null) targetButtonPlaced = true
-                        }
                         .onFocusChanged { exitFocused = it.isFocused }
-                        .focusProperties {
-                            start = if (showReportAction) {
-                                reportFocusRequester
-                            } else if (onSwitchMpvAction != null) {
-                                mpvFocusRequester
-                            } else {
-                                FocusRequester.Default
-                            }
-                        }
                 )
             }
         }

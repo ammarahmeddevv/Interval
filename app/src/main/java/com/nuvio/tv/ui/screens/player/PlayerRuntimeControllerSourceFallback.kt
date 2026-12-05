@@ -188,3 +188,37 @@ internal fun Stream.sourceFallbackKey(): String =
     getEffectiveInfoHash()?.lowercase()?.let { hash -> "torrent:$addonName:$hash:${getEffectiveFileIdx() ?: -1}" }
         ?: getStreamUrl()?.let { url -> "url:$url" }
         ?: "meta:$addonName:${name.orEmpty()}:${description.orEmpty()}"
+
+/**
+ * "Try next source" on the error screen (spec 4.8): plays the row after the failed one in the
+ * sources list, whoever picked it. The error comes back when the list has nothing after it.
+ */
+internal fun PlayerRuntimeController.tryNextListedSource() {
+    val error = _uiState.value.error ?: return
+    val failedUrl = currentStreamUrl
+    val failedHash = _uiState.value.currentStreamInfoHash ?: navigationArgs.infoHash
+    scope.launch {
+        showRecoveryOverlay()
+        // Joins the shared source search, so the list the picker showed is reused.
+        loadSourceStreams(forceRefresh = false)
+        var polls = 0
+        while (_uiState.value.isLoadingSourceStreams && polls++ < SOURCE_FALLBACK_POLL_COUNT) {
+            delay(SOURCE_FALLBACK_POLL_INTERVAL_MS)
+        }
+        val state = _uiState.value
+        val streams = state.sourceFilteredStreams.ifEmpty { state.sourceAllStreams }
+        val failedIndex = streams.indexOfFirst { stream ->
+            stream.getStreamUrl() == failedUrl ||
+                (failedHash != null && stream.getEffectiveInfoHash().equals(failedHash, ignoreCase = true))
+        }
+        val next = streams.drop(failedIndex + 1).firstOrNull { it.getStreamUrl() != failedUrl }
+        if (next == null) {
+            _uiState.update {
+                it.copy(error = error, isBuffering = false, showLoadingOverlay = false, showPauseOverlay = false)
+            }
+            return@launch
+        }
+        beginStreamFallbackSession(next, streams)
+        switchToSourceStream(next)
+    }
+}

@@ -3628,4 +3628,6 @@
     <string name="interval_row_shows">%1$s shows</string>
     <string name="interval_created_by">Created by %1$s</string>
     <string name="interval_cached_on">cached on %1$s</string>
+    <string name="interval_try_next_source">Try next source</string>
+    <string name="interval_back_to_sources">Back to sources</string>
 </resources>

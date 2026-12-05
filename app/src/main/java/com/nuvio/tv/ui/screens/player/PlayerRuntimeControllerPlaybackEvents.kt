@@ -2424,6 +2424,7 @@ fun PlayerRuntimeController.onEvent(
             )
             switchInternalPlayerEngineManually()
         }
+        PlayerEvent.OnTryNextSource -> tryNextListedSource()
         PlayerEvent.OnSwitchToMpvPlayer -> {
             logSwitchTrace(
                 stage = "event-switch-to-mpv",
