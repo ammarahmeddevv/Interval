@@ -1,32 +1,28 @@
-<div align="center">
+# Interval
 
-  <img src="assets/brand/app_logo_wordmark.png" alt="Nuvio" width="300" />
+A movies-and-TV app for Android TV, built around the remote: browse, pick a source, watch, rate.
 
-  <p>
-    A free, open-source media app for your phone, your desktop, and the TV you already own.
-    <br />
-    Bring your own sources. Nuvio turns them into a library with artwork, ratings, subtitles, and your place saved on every screen.
-  </p>
+> **Unofficial, independent fork.** Interval is a fork of [NuvioTV](https://github.com/NuvioMedia/NuvioTV) by NuvioMedia. It is not affiliated with, endorsed by, or supported by NuvioMedia or the Nuvio project. Please don't report Interval issues to Nuvio.
 
-  [Website](https://nuvio.tv) · [GitHub releases](https://github.com/NuvioMedia/NuvioTV/releases/latest) · [Support Nuvio](https://nuvio.tv/support)
+## Status
 
-</div>
-
-## Get Nuvio TV
-
-- [Android TV on Google Play](https://play.google.com/store/apps/details?id=com.nuvio.app)
-- [Android TV APK](https://github.com/NuvioMedia/NuvioTV/releases/latest)
+Early development. There are no releases yet.
 
 ## Build from source
 
 ```bash
-git clone https://github.com/NuvioMedia/NuvioTV.git
+git clone https://github.com/ammarahmeddevv/NuvioTV.git
 cd NuvioTV
+cp local.example.properties local.properties   # fill in sdk.dir and your own keys
 ./gradlew :app:assembleFullDebug
 ```
 
-Nuvio TV is built with Kotlin, Jetpack Compose, TV Material 3, and Media3. Development requires Android Studio, a JDK, and the Android SDK.
+Builds need JDK 17 and the Android SDK (compileSdk 36). The debug build installs as `app.interval.tv.debug`, so it can sit next to an official Nuvio install.
+
+## Credits
+
+Interval is built on NuvioTV and keeps its addon system, player and much of its code. Thanks to NuvioMedia and every NuvioTV contributor. Upstream's git history is preserved in this repository.
 
 ## License
 
-[GNU General Public License v3.0](./LICENSE)
+[GNU General Public License v3.0](./LICENSE), the same license as NuvioTV. Interval's source stays open under GPL-3.0.
