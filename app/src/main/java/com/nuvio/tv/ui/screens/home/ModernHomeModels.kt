@@ -51,6 +51,7 @@ data class HeroPreview(
     val isSeries: Boolean = false,
     val yearText: String?,
     val runtimeText: String? = null,
+    val runtimeMinutes: Int? = null,
     val secondaryHighlightText: String? = null,
     val imdbText: String?,
     val ageRatingText: String? = null,
@@ -519,6 +520,7 @@ internal fun buildCatalogItem(
         isSeries = isSeriesType(item.apiType),
         yearText = extractYearText(item.type, item.releaseInfo, item.released, showFullReleaseDate),
         runtimeText = formatHeroRuntime(item.runtime),
+        runtimeMinutes = com.nuvio.tv.core.util.parseRuntimeMinutes(item.runtime)?.takeIf { it > 0 },
         imdbText = item.imdbRating
             ?.let { String.format("%.1f", it) },
         ageRatingText = item.ageRating,

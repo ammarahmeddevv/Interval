@@ -11,6 +11,14 @@ import androidx.tv.material3.Typography
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.AppFont
 
+val HankenGroteskFamily = FontFamily(
+    Font(R.font.hanken_grotesk_variable, FontWeight.Normal),
+    Font(R.font.hanken_grotesk_variable, FontWeight.Medium),
+    Font(R.font.hanken_grotesk_variable, FontWeight.SemiBold),
+    Font(R.font.hanken_grotesk_variable, FontWeight.Bold),
+    Font(R.font.hanken_grotesk_variable, FontWeight.ExtraBold)
+)
+
 val DMSansFamily = FontFamily(
     Font(R.font.dm_sans_variable, FontWeight.Normal),
     Font(R.font.dm_sans_variable, FontWeight.Medium),
@@ -33,6 +41,7 @@ val OpenSansFamily = FontFamily(
 )
 
 fun getFontFamily(appFont: AppFont): FontFamily = when (appFont) {
+    AppFont.HANKEN_GROTESK -> HankenGroteskFamily
     AppFont.INTER -> InterFamily
     AppFont.DM_SANS -> DMSansFamily
     AppFont.OPEN_SANS -> OpenSansFamily

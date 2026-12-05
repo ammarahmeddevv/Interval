@@ -40,6 +40,17 @@ A movies-and-TV app for Android TV, built for the remote. It is made for one hou
 | Letterboxd | Diary (date, half-star rating, like, rewatch flag, short review), four favourites, year stats, lists. | Social feed (out of scope). |
 | Serializd | Rate a show, a season and an episode separately; quick logging (their 2026 addition). | Stats weighted only by minutes (users dislike it). Count episodes and titles too. |
 
+## 2a. Visual direction (chosen 2026-12-05)
+"Quiet chrome, the film's own art." Boards: `.design/final/` (open `.design/index.html`).
+- **Title = the film's logo** over a full-bleed still (Apple TV). Typed title only when no logo exists.
+- **Whole screen tinted by the art** (Netflix): the dark swatch of the focused backdrop becomes the page colour (see 5.1).
+- **One credit line** ("Wim Wenders, 2023") and one plain sentence (MUBI). **One status chip** at most (Max).
+- **The file in plain words** before Play: "4K, Dolby Vision, Atmos. Torrentio, cached on Real-Debrid" (Infuse).
+- **End times everywhere**: "Start now and it ends at 23:16", "16 min left, ends 21:28".
+- Type: Hanken Grotesk. Meta joined with commas, never middle dots. White pill for the main action, round translucent icon buttons, white focus ring.
+- Library as a shelf of spines in each title's colour, wearing its logo.
+- Left out: glass panels, red buttons, autoplaying trailers, poster walls under a faded hero.
+
 ## 3. Navigation and the remote
 
 - **Top bar**, not the current sidebar: Home · Movies · Shows · Search · Journal · Library, with the profile avatar at the right and Settings behind it. This is one row, always the same order.

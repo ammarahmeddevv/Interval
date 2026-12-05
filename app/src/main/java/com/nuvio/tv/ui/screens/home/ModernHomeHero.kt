@@ -17,6 +17,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.ui.res.stringResource
+import com.nuvio.tv.R
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
@@ -83,7 +86,7 @@ private data class ModernHeroSecondaryMeta(
 internal fun ModernHeroScene(
     state: () -> ModernHeroSceneState,
     isFullScreen: () -> Boolean,
-    bgColor: Color,
+    bgColor: () -> Color,
     modifier: Modifier,
     requestWidthPx: Int,
     requestHeightPx: Int,
@@ -247,7 +250,7 @@ internal fun ModernHeroMediaLayer(
 
 @Composable
 internal fun ModernHeroGradientLayer(
-    bgColor: Color,
+    bgColor: () -> Color,
     isFullScreen: () -> Boolean,
     modifier: Modifier
 ) {
@@ -258,6 +261,7 @@ internal fun ModernHeroGradientLayer(
                 compositingStrategy = CompositingStrategy.Offscreen
             }
             .drawWithCache {
+                val bgColor = bgColor()
                 val fullScreen = isFullScreen()
                 val horizontalFadeEndX = size.width * if (fullScreen) 0.65f else 0.45f
                 val colorStops = if (fullScreen) {
@@ -409,8 +413,8 @@ private fun HeroTitleContent(
     val headlineLarge = MaterialTheme.typography.headlineLarge
     val labelMedium = MaterialTheme.typography.labelMedium
     val bodyMedium = MaterialTheme.typography.bodyMedium
-    val logoMaxWidthPx = remember(density) { with(density) { 220.dp.roundToPx() } }
-    val logoHeightPx = remember(density) { with(density) { 100.dp.roundToPx() } }
+    val logoMaxWidthPx = remember(density) { with(density) { 320.dp.roundToPx() } }
+    val logoHeightPx = remember(density) { with(density) { 120.dp.roundToPx() } }
 
     val logoModel = remember(context, preview.logo, logoMaxWidthPx, logoHeightPx) {
         preview.logo?.let {
@@ -454,8 +458,8 @@ private fun HeroTitleContent(
                 contentDescription = preview.title,
                 onError = { logoLoadFailed = true },
                 modifier = Modifier
-                    .height(100.dp)
-                    .widthIn(min = 100.dp, max = 220.dp)
+                    .height(120.dp)
+                    .widthIn(min = 120.dp, max = 320.dp)
                     .fillMaxWidth(),
                 contentScale = ContentScale.Fit,
                 alignment = Alignment.CenterStart
@@ -502,83 +506,58 @@ private fun HeroTitleContent(
         val showImdbInPrimaryWithHighlight = showImdbRatings && reserveImdbInPrimaryWithHighlight
         val showImdbInSecondary = showImdbRatings && reserveImdbInSecondary
 
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .graphicsLayer { alpha = metaAlpha },
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(metaSpacing)
-        ) {
-            val leadingMetaText = remember(preview.contentTypeText, preview.genres, context) {
-                buildList {
-                    preview.contentTypeText?.takeIf { it.isNotBlank() }?.let(::add)
-                    preview.genres.firstOrNull()?.takeIf { it.isNotBlank() }?.let { genre ->
-                        add(com.nuvio.tv.ui.util.localizedGenreLabel(context, genre))
-                    }
-                }.joinToString(separator = " • ")
-            }
-            val hasLeadingMeta = leadingMetaText.isNotBlank()
-
-            val runtimeText = preview.runtimeText
-            val yearText = preview.yearText
-            val hasTrailingMeta = !runtimeText.isNullOrBlank() ||
-                !yearText.isNullOrBlank() ||
-                reserveImdbInPrimaryWithHighlight
-
-            if (hasLeadingMeta) {
+        // One plain line, commas not dots ("Movie, Drama, 2h 4m, 2023"), then "Start now and it ends at 23:16".
+        val primaryMetaText = remember(preview.contentTypeText, preview.genres, preview.runtimeText, preview.yearText, context) {
+            listOfNotNull(
+                preview.contentTypeText,
+                preview.genres.firstOrNull()?.let { com.nuvio.tv.ui.util.localizedGenreLabel(context, it) },
+                preview.runtimeText,
+                preview.yearText
+            ).filter { it.isNotBlank() }.joinToString(separator = ", ")
+        }
+        val endsAtText = preview.runtimeMinutes?.takeIf { !preview.isSeries }?.let { minutes ->
+            stringResource(
+                R.string.interval_start_now_ends_at,
+                android.text.format.DateFormat.getTimeFormat(context)
+                    .format(java.util.Date(System.currentTimeMillis() + minutes * 60_000L))
+            )
+        }
+        if (primaryMetaText.isNotBlank() || reserveImdbInPrimaryWithHighlight) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .graphicsLayer { alpha = metaAlpha },
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(metaSpacing)
+            ) {
                 Text(
-                    text = leadingMetaText,
+                    text = primaryMetaText,
                     style = labelMedium,
                     color = NuvioTheme.colors.TextSecondary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = if (hasTrailingMeta) {
-                        Modifier.weight(1f, fill = false)
-                    } else {
-                        Modifier
-                    }
+                    modifier = Modifier.weight(1f, fill = false)
                 )
-            }
-
-            if (hasTrailingMeta) {
-                if (hasLeadingMeta) {
-                    HeroMetaDivider(metaScale)
-                }
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(metaSpacing)
-                ) {
-                    if (!runtimeText.isNullOrBlank()) {
-                        Text(
-                            text = runtimeText,
-                            style = labelMedium,
-                            color = NuvioTheme.colors.TextSecondary,
-                            maxLines = 1
-                        )
-                    }
-                    if (!runtimeText.isNullOrBlank() && !yearText.isNullOrBlank()) {
-                        HeroMetaDivider(metaScale)
-                    }
-                    if (!yearText.isNullOrBlank()) {
-                        Text(
-                            text = yearText,
-                            style = labelMedium,
-                            color = NuvioTheme.colors.TextSecondary,
-                            maxLines = 1
-                        )
-                    }
-                    if (reserveImdbInPrimaryWithHighlight) {
-                        HeroImdbMeta(
-                            imdbText = preview.imdbText.orEmpty(),
-                            textStyle = labelMedium,
-                            textColor = NuvioTheme.colors.TextSecondary,
-                            logoSize = NuvioTheme.spacing.xl * metaScale,
-                            spacing = imdbMetaSpacing,
-                            visible = showImdbInPrimaryWithHighlight
-                        )
-                    }
+                if (reserveImdbInPrimaryWithHighlight) {
+                    HeroImdbMeta(
+                        imdbText = preview.imdbText.orEmpty(),
+                        textStyle = labelMedium,
+                        textColor = NuvioTheme.colors.TextSecondary,
+                        logoSize = NuvioTheme.spacing.xl * metaScale,
+                        spacing = imdbMetaSpacing,
+                        visible = showImdbInPrimaryWithHighlight
+                    )
                 }
             }
+        }
+        endsAtText?.let {
+            Text(
+                text = it,
+                style = labelMedium,
+                color = NuvioTheme.colors.TextPrimary,
+                maxLines = 1,
+                modifier = Modifier.graphicsLayer { alpha = metaAlpha }
+            )
         }
 
         if (secondaryHighlightText != null || ageRatingBadge != null || reserveImdbInSecondary || statusBadge != null || secondaryDetails.isNotEmpty() || hasMdbListRatings) {
@@ -712,13 +691,8 @@ private fun HeroMetaDivider(
     scale: Float,
     visible: Boolean = true
 ) {
-    Box(
-        modifier = Modifier
-            .size((NuvioTheme.spacing.xs * scale).coerceAtLeast(NuvioTheme.spacing.xxs))
-            .clip(RoundedCornerShape(percent = 50))
-            .graphicsLayer { alpha = if (visible) 1f else 0f }
-            .background(NuvioTheme.colors.TextTertiary.copy(alpha = 0.78f))
-    )
+    // Interval separates meta with commas and space, never middle dots.
+    Spacer(modifier = Modifier.width((NuvioTheme.spacing.xs * scale).coerceAtLeast(NuvioTheme.spacing.xxs)))
 }
 
 internal const val HOME_HERO_TRAILER_OWNER = "home_hero"

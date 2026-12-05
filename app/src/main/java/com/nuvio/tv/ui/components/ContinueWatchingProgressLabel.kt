@@ -9,7 +9,9 @@ internal fun formatContinueWatchingProgressLabel(
     resumeLabel: String,
     percentWatchedLabel: String,
     hoursMinLeftLabel: String,
-    minLeftLabel: String
+    minLeftLabel: String,
+    // Interval: turns the remaining time into "23m left, ends 21:35". Null keeps the plain label.
+    withEndTime: ((label: String, remainingMs: Long) -> String)? = null
 ): String {
     val effectiveDuration = progress.duration
     val effectivePosition = if (progress.position > 0L) {
@@ -38,8 +40,9 @@ internal fun formatContinueWatchingProgressLabel(
     val hours = totalMinutes / 60
     val minutes = totalMinutes % 60
 
-    return when {
+    val label = when {
         hours > 0 -> hoursMinLeftLabel.format(hours, minutes)
         else -> minLeftLabel.format(totalMinutes.coerceAtLeast(1))
     }
+    return withEndTime?.invoke(label, remainingMs) ?: label
 }

@@ -24,7 +24,12 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.animation.Animatable
+import androidx.compose.animation.core.AnimationVector4D
+import androidx.compose.animation.core.tween
 import androidx.compose.runtime.LaunchedEffect
+import com.nuvio.tv.ui.util.ArtTint
+import kotlinx.coroutines.flow.collectLatest
 import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -715,11 +720,13 @@ fun ModernHomeContent(
 
     val backgroundTrailerController = LocalBackgroundTrailerController.current
     val rootBackgroundColor = NuvioTheme.colors.Background
+    // The page takes on a deep shade of the focused title's artwork. Read only while drawing.
+    val artTint = remember { Animatable(rootBackgroundColor) }
     Box(
         modifier = Modifier
             .fillMaxSize()
             .drawBehind {
-                if (backgroundTrailerController?.isRenderingFor(HOME_HERO_TRAILER_OWNER) != true) drawRect(rootBackgroundColor)
+                if (backgroundTrailerController?.isRenderingFor(HOME_HERO_TRAILER_OWNER) != true) drawRect(artTint.value)
             }
     ) {
             val posterCardCornerRadius = remember(uiState.posterCardCornerRadiusDp) { uiState.posterCardCornerRadiusDp.dp }
@@ -758,6 +765,8 @@ fun ModernHomeContent(
                                 ?: activeCarouselItem?.heroPreview?.yearText,
                             runtimeText = formatHeroRuntime(enrichedItem.runtime)
                                 ?: activeCarouselItem?.heroPreview?.runtimeText,
+                            runtimeMinutes = com.nuvio.tv.core.util.parseRuntimeMinutes(enrichedItem.runtime)?.takeIf { it > 0 }
+                                ?: activeCarouselItem?.heroPreview?.runtimeMinutes,
                             imdbText = enrichedItem.imdbRating
                                 ?.let { String.format(java.util.Locale.US, "%.1f", it) },
                             ageRatingText = enrichedItem.ageRating,
@@ -1106,6 +1115,8 @@ fun ModernHomeContent(
 
             ModernHeroSection(
                 heroSceneState = heroSceneStateLambda,
+                artTint = artTint,
+                fallbackColor = rootBackgroundColor,
                 isFullScreen = isFullScreenLambda,
                 heroMediaWidthPx = heroMediaWidthPx,
                 heroMediaHeightPx = heroMediaHeightPx,
@@ -1306,6 +1317,8 @@ fun ModernHomeContent(
 @Composable
 private fun ModernHeroSection(
     heroSceneState: () -> ModernHeroSceneState,
+    artTint: androidx.compose.animation.core.Animatable<Color, AnimationVector4D>,
+    fallbackColor: Color,
     isFullScreen: () -> Boolean,
     heroMediaWidthPx: Int,
     heroMediaHeightPx: Int,
@@ -1314,11 +1327,20 @@ private fun ModernHeroSection(
     onFirstFrameRendered: () -> Unit
 ) {
     val highlighterEnabled = LocalRecompositionHighlighterEnabled.current
-    val bgColor = NuvioTheme.colors.Background
+    val context = LocalContext.current
+    LaunchedEffect(artTint, fallbackColor) {
+        snapshotFlow { heroSceneState().heroBackdrop }
+            .distinctUntilChanged()
+            .collectLatest { url ->
+                delay(250) // let focus rest so fast scrolling does not strobe the page colour
+                val target = url?.takeIf { it.isNotBlank() }?.let { ArtTint.of(context, it) } ?: fallbackColor
+                artTint.animateTo(target, tween(400))
+            }
+    }
     ModernHeroScene(
         state = heroSceneState,
         isFullScreen = isFullScreen,
-        bgColor = bgColor,
+        bgColor = { artTint.value },
         modifier = modifier.then(if (highlighterEnabled) Modifier.recompositionHighlighter() else Modifier),
         requestWidthPx = heroMediaWidthPx,
         requestHeightPx = heroMediaHeightPx,
