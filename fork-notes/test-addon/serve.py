@@ -15,7 +15,7 @@ CLIP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "clip.mp4")
 SAMPLE = "http://127.0.0.1:7010/clip.mp4"
 MANIFEST = {
     "id": "local.interval.testsources", "version": "1.0.0", "name": "Interval test sources",
-    "description": "Made-up release names for checking the source picker. Every one plays a public sample video.",
+    "description": "Made-up release names for checking the source picker and player. All but one play a local test clip.",
     "resources": ["stream"], "types": ["movie", "series"], "catalogs": [], "idPrefixes": ["tt"],
 }
 GB = 1024 ** 3
