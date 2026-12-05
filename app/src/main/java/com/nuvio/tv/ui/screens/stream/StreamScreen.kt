@@ -118,9 +118,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import android.util.Log
-import dev.chrisbanes.haze.HazeInputScale
 import dev.chrisbanes.haze.HazeState
-import dev.chrisbanes.haze.hazeEffect
 import dev.chrisbanes.haze.hazeSource
 
 
@@ -624,7 +622,7 @@ internal fun StreamBackdrop(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
-    val backgroundColor = NuvioTheme.colors.Background
+    val backgroundColor = com.nuvio.tv.ui.util.rememberArtTint(backdrop, NuvioTheme.colors.Background)
     val backdropModel = remember(context, backdrop) {
         backdrop?.let { image ->
             ImageRequest.Builder(context)
@@ -716,7 +714,7 @@ private fun LeftContentSection(
         }
     }
     val infoText = remember(genres, year) {
-        listOfNotNull(genres, year).joinToString(" • ")
+        listOfNotNull(genres, year).joinToString(", ")
     }
     Box(
         modifier = modifier.padding(start = NuvioTheme.spacing.xxxl, end = NuvioTheme.spacing.xl),
@@ -732,6 +730,7 @@ private fun LeftContentSection(
                     model = logoModel,
                     contentDescription = title,
                     onError = { logoLoadFailed = true },
+                    colorFilter = com.nuvio.tv.ui.util.rememberReadableLogoFilter(logo),
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(120.dp),
@@ -935,24 +934,8 @@ private fun RightStreamSection(
                 modifier = Modifier
                     .fillMaxSize()
                     .clip(RoundedCornerShape(NuvioTheme.radii.xl))
-                    .then(
-                        if (hazeState != null) {
-                            Modifier.hazeEffect(state = hazeState) {
-                                blurRadius = NuvioTheme.effects.blurPanel
-                                noiseFactor = 0.04f
-                                inputScale = HazeInputScale.Fixed(0.66f)
-                            }
-                        } else {
-                            Modifier
-                        }
-                    )
-                    .background(
-                        if (hazeState != null) {
-                            Color(0xFF1C1C1E).copy(alpha = 0.65f)
-                        } else {
-                            NuvioTheme.colors.BackgroundCard.copy(alpha = 0.5f)
-                        }
-                    )
+                    // Interval: a plain dark panel over the art, no frosted glass (spec 2a).
+                    .background(Color.Black.copy(alpha = 0.42f))
                     .padding(NuvioTheme.spacing.lg)
             ) {
                 resumeText?.let { text ->
@@ -1423,6 +1406,25 @@ private fun StreamCard(
     val unknownStreamLabel = stringResource(R.string.stream_unknown)
     val streamName = remember(stream, unknownStreamLabel) { stream.getDisplayNameOrNull() ?: unknownStreamLabel }
     val streamDescription = remember(stream) { stream.getDisplayDescription() }
+    // Interval: the file in plain words first, then where it comes from, then the release name small.
+    val strCachedOn = stringResource(R.string.interval_cached_on)
+    val strGb = stringResource(R.string.unit_size_gb)
+    val strMb = stringResource(R.string.unit_size_mb)
+    val plainWords = remember(stream, strGb, strMb) {
+        // Same binary units as the size badge, and a no-break space so "61.2 GB" never splits.
+        val size = stream.behaviorHints?.videoSize?.takeIf { it > 0 }?.let { bytes ->
+            if (bytes >= 1L shl 30) strGb.format("%.1f".format(bytes / (1L shl 30).toDouble()))
+            else strMb.format("%.0f".format(bytes / (1L shl 20).toDouble()))
+        }?.replace(' ', ' ')
+        FileInPlainWords.format(stream, size)
+    }
+    // The size is in the plain line, so its badge would only repeat it.
+    @Suppress("NAME_SHADOWING")
+    val showFileSizeBadges = showFileSizeBadges && plainWords == null
+    val origin = remember(stream, strCachedOn) { FileInPlainWords.origin(stream) { strCachedOn.format(it) } }
+    val headline = plainWords ?: streamName
+    // The release name only: the addon's own label ("[RD+] Torrentio 4k") says less than the plain line.
+    val releaseName = streamDescription?.takeIf { it.isNotBlank() && it != headline }
     val hasBadges = stream.badges.isNotEmpty() || (showFileSizeBadges && stream.behaviorHints?.videoSize != null) || reserveBadgeSpace
     val cardShape = RoundedCornerShape(NuvioTheme.radii.md)
     val hasGradientFocusRing = NuvioTheme.palette.focusRingGradient.size > 1
@@ -1514,10 +1516,10 @@ private fun StreamCard(
                     horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
                 ) {
                     Text(
-                        text = streamName,
+                        text = headline,
                         modifier = Modifier.weight(1f, fill = false),
                         style = MaterialTheme.typography.titleMedium.copy(
-                            textDirection = streamName.contentTextDirection()
+                            textDirection = headline.contentTextDirection()
                         ),
                         color = NuvioTheme.colors.TextPrimary
                     )
@@ -1531,17 +1533,25 @@ private fun StreamCard(
                     }
                 }
 
-                streamDescription?.let { description ->
-                    if (description.isNotBlank() && description != streamName) {
-                        Text(
-                            text = description,
-                            modifier = Modifier.align(description.contentTextDirection().toAbsoluteAlignment()),
-                            style = MaterialTheme.typography.bodySmall.copy(
-                                textDirection = description.contentTextDirection()
-                            ),
-                            color = NuvioTheme.extendedColors.textSecondary
-                        )
-                    }
+                if (origin.isNotBlank()) {
+                    Text(
+                        text = origin,
+                        style = MaterialTheme.typography.labelLarge,
+                        color = NuvioTheme.extendedColors.textSecondary,
+                        maxLines = 1
+                    )
+                }
+                releaseName?.let { release ->
+                    Text(
+                        text = release,
+                        modifier = Modifier.align(release.contentTextDirection().toAbsoluteAlignment()),
+                        style = MaterialTheme.typography.bodySmall.copy(
+                            textDirection = release.contentTextDirection()
+                        ),
+                        color = NuvioTheme.extendedColors.textTertiary,
+                        maxLines = if (isFocused) 4 else 2,
+                        overflow = TextOverflow.Ellipsis
+                    )
                 }
 
                 if (hasBadges && badgePlacement == StreamBadgePlacement.BOTTOM) {
@@ -1577,16 +1587,6 @@ private fun StreamCard(
                         )
                     }
 
-                    Spacer(modifier = Modifier.height(NuvioTheme.spacing.xs))
-
-                    Text(
-                        text = stream.addonName,
-                        style = MaterialTheme.typography.labelSmall.copy(
-                            textDirection = stream.addonName.contentTextDirection()
-                        ),
-                        color = NuvioTheme.extendedColors.textTertiary,
-                        maxLines = 1
-                    )
                 }
             }
         }

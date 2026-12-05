@@ -778,7 +778,7 @@ fun MetaDetailsScreen(
                 val context = LocalContext.current
                 val genresString = remember(meta.genres) {
                     meta.genres.takeIf { it.isNotEmpty() }
-                        ?.joinToString(" • ") { localizedGenreLabel(context, it) }
+                        ?.joinToString(", ") { localizedGenreLabel(context, it) }
                 }
                 val yearString = remember(meta.releaseInfo) {
                     formatDetailYearRange(meta.releaseInfo)

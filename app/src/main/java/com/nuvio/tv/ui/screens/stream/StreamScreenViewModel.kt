@@ -1291,7 +1291,7 @@ class StreamScreenViewModel @Inject constructor(
             playbackMetaVideos = meta.videos
             if (!requiresMetadataLookup) return@launch
             val metaGenres = meta.genres.takeIf { it.isNotEmpty() }
-                ?.joinToString(" • ") { localizedGenreLabel(context, it) }
+                ?.joinToString(", ") { localizedGenreLabel(context, it) }
             val metaYear = meta.releaseInfo
                 ?.substringBefore("-")
                 ?.takeIf { it.isNotBlank() }
