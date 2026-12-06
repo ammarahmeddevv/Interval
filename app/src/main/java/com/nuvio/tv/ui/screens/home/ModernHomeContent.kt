@@ -132,6 +132,10 @@ fun ModernHomeContent(
     trailerPreviewUrls: Map<String, String> = emptyMap(),
     trailerPreviewAudioUrls: Map<String, String> = emptyMap(),
     onNavigateToDetail: (String, String, String) -> Unit,
+    onHeroPlay: (String, String, String) -> Unit = onNavigateToDetail,
+    onHeroTrailer: (String, String, String) -> Unit = onNavigateToDetail,
+    onHeroToggleLibrary: (MetaPreview, String) -> Unit = { _, _ -> },
+    onHeroItemSettled: (MetaPreview) -> Unit = {},
     onContinueWatchingClick: (ContinueWatchingItem) -> Unit,
     onContinueWatchingStartFromBeginning: (ContinueWatchingItem) -> Unit = {},
     onContinueWatchingPlayManually: (ContinueWatchingItem) -> Unit = {},
@@ -1048,7 +1052,8 @@ fun ModernHomeContent(
             }
 
             val localDensity = LocalDensity.current
-            val rowsViewportHeightFraction = if (useLandscapePosters) 0.49f else 0.52f
+            // Interval: a shorter rows area leaves the hero room for its buttons, as on board 1.
+            val rowsViewportHeightFraction = if (useLandscapePosters) 0.43f else 0.47f
             val rowsViewportHeight = remember(screenHeight, rowsViewportHeightFraction) { screenHeight * rowsViewportHeightFraction }
             val rowTitleLineHeight = MaterialTheme.typography.titleMedium.lineHeight
             val rowTitleHeight = remember(rowTitleLineHeight, localDensity) {
@@ -1133,8 +1138,19 @@ fun ModernHomeContent(
             val heroMetadataModifier = remember(rowHorizontalPadding, rowsViewportHeight) {
                 Modifier
                     .align(Alignment.BottomStart)
-                    .padding(start = rowHorizontalPadding, end = NuvioTheme.spacing.xxxl, bottom = NuvioTheme.spacing.none + rowsViewportHeight + NuvioTheme.spacing.lg)
+                    .padding(start = rowHorizontalPadding, end = NuvioTheme.spacing.xxxl, bottom = rowsViewportHeight + NuvioTheme.spacing.lg + HeroActionsHeight + 14.dp)
                     .fillMaxWidth(MODERN_HERO_TEXT_WIDTH_FRACTION)
+            }
+
+            // Interval: what the shown title's watchlist state is, for the chip and the ✓ button.
+            val heroMeta = activeCarouselItemState.value?.metaPreview
+            val heroStatusKey = heroMeta?.let { homeItemStatusKey(it.id, it.apiType) }
+            val heroInLibrary = heroStatusKey != null && uiState.posterLibraryMembership[heroStatusKey] == true
+            val latestOnHeroItemSettled by rememberUpdatedState(onHeroItemSettled)
+            LaunchedEffect(heroStatusKey) {
+                val meta = heroMeta ?: return@LaunchedEffect
+                delay(300) // let focus rest before reading the library
+                latestOnHeroItemSettled(meta)
             }
 
             HeroTitleBlock(
@@ -1152,7 +1168,36 @@ fun ModernHomeContent(
                 mdbListShowOnHero = uiState.mdbListShowOnHero,
                 mdbListRatingOrder = uiState.mdbListRatingOrder,
                 descriptionAutoScrollEnabled = uiState.heroDescriptionAutoScrollEnabled,
+                onWatchlist = heroInLibrary,
                 modifier = heroMetadataModifier
+            )
+
+            IntervalHeroActions(
+                item = activeCarouselItemState.value,
+                inLibrary = heroInLibrary,
+                libraryPending = heroStatusKey != null && heroStatusKey in uiState.posterLibraryPending,
+                onPlay = { item ->
+                    when (val payload = item.payload) {
+                        is ModernPayload.ContinueWatching -> onContinueWatchingClick(payload.item)
+                        is ModernPayload.Catalog -> onHeroPlay(payload.itemId, payload.itemType, payload.addonBaseUrl)
+                        else -> Unit
+                    }
+                },
+                onTrailer = { item ->
+                    when (val payload = item.payload) {
+                        is ModernPayload.ContinueWatching -> onHeroTrailer(payload.item.contentId(), payload.item.contentType(), "")
+                        is ModernPayload.Catalog -> onHeroTrailer(payload.itemId, payload.itemType, payload.addonBaseUrl)
+                        else -> Unit
+                    }
+                },
+                onToggleLibrary = { item ->
+                    val payload = item.payload as? ModernPayload.Catalog
+                    item.metaPreview?.let { onHeroToggleLibrary(it, payload?.addonBaseUrl.orEmpty()) }
+                },
+                rowsFocusRequester = contentFocusRequester,
+                modifier = Modifier
+                    .align(Alignment.BottomStart)
+                    .padding(start = rowHorizontalPadding, bottom = rowsViewportHeight + NuvioTheme.spacing.lg)
             )
 
             val latestOnFocusedRowKeyChanged by rememberUpdatedState(onFocusedRowKeyChanged)

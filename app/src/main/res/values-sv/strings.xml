@@ -1763,4 +1763,5 @@
     <string name="interval_try_next_source">Prova nästa källa</string>
     <string name="interval_back_to_sources">Tillbaka till källor</string>
     <string name="interval_added_on">Tillagd %1$s</string>
+    <string name="interval_on_your_watchlist">På din bevakningslista</string>
 </resources>

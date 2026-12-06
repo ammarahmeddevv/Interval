@@ -227,6 +227,11 @@ internal fun DetailChildHost(
                             type = NavType.StringType
                             nullable = true
                             defaultValue = "false"
+                        },
+                        navArgument("trailerOnLoad") {
+                            type = NavType.StringType
+                            nullable = true
+                            defaultValue = "false"
                         }
                     )
                 ) { nestedEntry ->
@@ -311,7 +316,8 @@ private fun NavBackStackEntry.toSavedChildRoute(): String? {
                 returnToHomeOnBack = args.getString("returnToHomeOnBack")?.toBooleanStrictOrNull() == true,
                 heroBackdropUrl = args.getString("heroBackdropUrl")?.takeIf { it.isNotBlank() },
                 playOnLoad = args.getString("playOnLoad")?.toBooleanStrictOrNull() == true,
-                manualSelection = args.getString("manualSelection")?.toBooleanStrictOrNull() == true
+                manualSelection = args.getString("manualSelection")?.toBooleanStrictOrNull() == true,
+                trailerOnLoad = args.getString("trailerOnLoad")?.toBooleanStrictOrNull() == true
             )
         }
         else -> null

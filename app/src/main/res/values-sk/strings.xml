@@ -3609,4 +3609,5 @@
     <string name="interval_try_next_source">Skúsiť ďalší zdroj</string>
     <string name="interval_back_to_sources">Späť na zdroje</string>
     <string name="interval_added_on">Pridané %1$s</string>
+    <string name="interval_on_your_watchlist">V tvojom zozname na pozretie</string>
 </resources>

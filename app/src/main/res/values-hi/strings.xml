@@ -996,4 +996,5 @@
     <string name="interval_try_next_source">अगला सोर्स आज़माएं</string>
     <string name="interval_back_to_sources">सोर्स पर वापस जाएं</string>
     <string name="interval_added_on">%1$s को जोड़ा गया</string>
+    <string name="interval_on_your_watchlist">आपकी वॉचलिस्ट में</string>
 </resources>

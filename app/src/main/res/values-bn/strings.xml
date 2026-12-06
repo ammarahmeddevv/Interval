@@ -3222,4 +3222,5 @@
     <string name="interval_try_next_source">পরের সোর্স চেষ্টা করুন</string>
     <string name="interval_back_to_sources">সোর্সে ফিরে যান</string>
     <string name="interval_added_on">যোগ করা হয়েছে %1$s</string>
+    <string name="interval_on_your_watchlist">আপনার ওয়াচলিস্টে</string>
 </resources>

@@ -3227,4 +3227,5 @@
     <string name="interval_try_next_source">尝试下一个来源</string>
     <string name="interval_back_to_sources">返回来源列表</string>
     <string name="interval_added_on">添加于 %1$s</string>
+    <string name="interval_on_your_watchlist">已在你的片单中</string>
 </resources>

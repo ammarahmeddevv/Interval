@@ -3583,4 +3583,5 @@
     <string name="interval_try_next_source">Prova la fonte successiva</string>
     <string name="interval_back_to_sources">Torna alle fonti</string>
     <string name="interval_added_on">Aggiunto il %1$s</string>
+    <string name="interval_on_your_watchlist">Nella tua watchlist</string>
 </resources>

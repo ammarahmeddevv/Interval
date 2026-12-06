@@ -91,7 +91,9 @@ fun HomeScreen(
     onContinueWatchingStartFromBeginning: (ContinueWatchingItem) -> Unit = onContinueWatchingClick,
     onContinueWatchingPlayManually: (ContinueWatchingItem) -> Unit = onContinueWatchingClick,
     onNavigateToCatalogSeeAll: (String, String, String) -> Unit = { _, _, _ -> },
-    onNavigateToFolderDetail: (String, String) -> Unit = { _, _ -> }
+    onNavigateToFolderDetail: (String, String) -> Unit = { _, _ -> },
+    onPlayFromHero: (String, String, String) -> Unit = onNavigateToDetail,
+    onTrailerFromHero: (String, String, String) -> Unit = onNavigateToDetail
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
@@ -420,7 +422,9 @@ fun HomeScreen(
                                 showContinueWatchingManualPlayOption = effectiveAutoplayEnabled,
                                 onNavigateToFolderDetail = onNavigateToFolderDetailStable,
                                 isCatalogItemWatched = isCatalogItemWatched,
-                                onCatalogItemLongPress = onCatalogItemLongPress
+                                onCatalogItemLongPress = onCatalogItemLongPress,
+                                onPlayFromHero = onPlayFromHero,
+                                onTrailerFromHero = onTrailerFromHero
                             )
                         }
                     }
@@ -655,7 +659,9 @@ private fun ModernHomeRoute(
     showContinueWatchingManualPlayOption: Boolean,
     onNavigateToFolderDetail: (String, String) -> Unit = { _, _ -> },
     isCatalogItemWatched: (MetaPreview) -> Boolean,
-    onCatalogItemLongPress: (MetaPreview, String) -> Unit
+    onCatalogItemLongPress: (MetaPreview, String) -> Unit,
+    onPlayFromHero: (String, String, String) -> Unit,
+    onTrailerFromHero: (String, String, String) -> Unit
 ) {
     val focusState by viewModel.focusState.collectAsStateWithLifecycle()
     val scrollToTopTrigger by viewModel.scrollToTopTrigger.collectAsStateWithLifecycle()
@@ -703,6 +709,18 @@ private fun ModernHomeRoute(
         trailerPreviewUrls = viewModel.trailerPreviewUrls,
         trailerPreviewAudioUrls = viewModel.trailerPreviewAudioUrls,
         onNavigateToDetail = onNavigateToDetail,
+        onHeroPlay = onPlayFromHero,
+        onHeroTrailer = onTrailerFromHero,
+        onHeroToggleLibrary = remember(viewModel) {
+            { item: MetaPreview, addonBaseUrl: String ->
+                if (viewModel.uiState.value.librarySourceMode != LibrarySourceMode.LOCAL) {
+                    viewModel.openPosterListPicker(item, addonBaseUrl)
+                } else {
+                    viewModel.togglePosterLibrary(item, addonBaseUrl)
+                }
+            }
+        },
+        onHeroItemSettled = remember(viewModel) { { item: MetaPreview -> viewModel.refreshPosterLibraryStatus(item) } },
         onContinueWatchingClick = onContinueWatchingClick,
         onContinueWatchingStartFromBeginning = onContinueWatchingStartFromBeginning,
         onContinueWatchingPlayManually = onContinueWatchingPlayManually,

@@ -3550,4 +3550,5 @@
     <string name="interval_try_next_source">Tentar a fonte seguinte</string>
     <string name="interval_back_to_sources">Voltar às fontes</string>
     <string name="interval_added_on">Adicionado a %1$s</string>
+    <string name="interval_on_your_watchlist">Na tua lista</string>
 </resources>

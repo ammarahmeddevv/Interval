@@ -346,6 +346,7 @@ internal fun HeroTitleBlock(
     mdbListRatingOrder: List<String> = com.nuvio.tv.domain.model.MDBListSettings.DEFAULT_RATING_ORDER,
     trailerPlaying: () -> Boolean = { false },
     descriptionAutoScrollEnabled: Boolean = false,
+    onWatchlist: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     // The providers read hero state that is rewritten on every focus move, often with an equal
@@ -384,7 +385,8 @@ internal fun HeroTitleBlock(
             mdbListShowOnHero = mdbListShowOnHero,
             mdbListRatingOrder = mdbListRatingOrder,
             trailerPlaying = trailerPlaying,
-            descriptionAutoScrollEnabled = descriptionAutoScrollEnabled
+            descriptionAutoScrollEnabled = descriptionAutoScrollEnabled,
+            onWatchlist = onWatchlist
         )
     }
 }
@@ -397,7 +399,8 @@ private fun HeroTitleContent(
     mdbListShowOnHero: Boolean = false,
     mdbListRatingOrder: List<String> = com.nuvio.tv.domain.model.MDBListSettings.DEFAULT_RATING_ORDER,
     trailerPlaying: () -> Boolean = { false },
-    descriptionAutoScrollEnabled: Boolean = false
+    descriptionAutoScrollEnabled: Boolean = false,
+    onWatchlist: Boolean = false
 ) {
     val preview = previewProvider() ?: return
     val highlighterEnabled = LocalRecompositionHighlighterEnabled.current
@@ -415,7 +418,7 @@ private fun HeroTitleContent(
     val labelMedium = MaterialTheme.typography.labelMedium
     val bodyMedium = MaterialTheme.typography.bodyMedium
     val logoMaxWidthPx = remember(density) { with(density) { 320.dp.roundToPx() } }
-    val logoHeightPx = remember(density) { with(density) { 100.dp.roundToPx() } }
+    val logoHeightPx = remember(density) { with(density) { 80.dp.roundToPx() } }
 
     val logoModel = remember(context, preview.logo, logoMaxWidthPx, logoHeightPx) {
         preview.logo?.let {
@@ -460,8 +463,8 @@ private fun HeroTitleContent(
                 onError = { logoLoadFailed = true },
                 colorFilter = com.nuvio.tv.ui.util.rememberReadableLogoFilter(preview.logo),
                 modifier = Modifier
-                    .height(100.dp)
-                    .widthIn(min = 120.dp, max = 320.dp)
+                    .height(80.dp)
+                    .widthIn(min = 120.dp, max = 300.dp)
                     .fillMaxWidth(),
                 contentScale = ContentScale.Fit,
                 alignment = Alignment.CenterStart
@@ -551,7 +554,7 @@ private fun HeroTitleContent(
             )
         }
         val metaLine = listOfNotNull(primaryMetaText.takeIf { it.isNotBlank() }, endsAtText).joinToString(". ")
-        if (metaLine.isNotBlank() || reserveImdbInPrimaryWithHighlight) {
+        if (metaLine.isNotBlank() || reserveImdbInPrimaryWithHighlight || onWatchlist) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -559,6 +562,18 @@ private fun HeroTitleContent(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(metaSpacing)
             ) {
+                if (onWatchlist) {
+                    // Board 1: "On your watchlist" leads the meta line.
+                    Text(
+                        text = stringResource(R.string.interval_on_your_watchlist),
+                        style = labelMedium.copy(fontWeight = FontWeight.SemiBold),
+                        color = NuvioTheme.colors.TextPrimary,
+                        maxLines = 1,
+                        modifier = Modifier
+                            .background(Color.White.copy(alpha = 0.18f), RoundedCornerShape(3.dp))
+                            .padding(horizontal = 6.dp, vertical = 2.dp)
+                    )
+                }
                 Text(
                     text = metaLine,
                     style = labelMedium,

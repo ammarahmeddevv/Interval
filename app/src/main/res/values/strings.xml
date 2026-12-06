@@ -3631,4 +3631,5 @@
     <string name="interval_try_next_source">Try next source</string>
     <string name="interval_back_to_sources">Back to sources</string>
     <string name="interval_added_on">Added %1$s</string>
+    <string name="interval_on_your_watchlist">On your watchlist</string>
 </resources>

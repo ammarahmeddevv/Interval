@@ -427,6 +427,7 @@ fun MetaDetailsScreen(
     heroBackdropUrl: String? = null,
     playOnLoad: Boolean = false,
     playOnLoadManually: Boolean = false,
+    trailerOnLoad: Boolean = false,
     onBackPress: () -> Unit,
     onReturnFocusConsumed: () -> Unit = {},
     onNavigateToCastDetail: (personId: Int, personName: String, preferCrew: Boolean) -> Unit = { _, _, _ -> },
@@ -511,6 +512,15 @@ fun MetaDetailsScreen(
         label = "playOnLoadReturnContentAlpha",
         finishedListener = { playOnLoadReturnContentRevealed = it == 1f }
     )
+
+    // Interval: opened from the Home hero's Trailer button, so start the trailer once it is known.
+    val trailerOnLoadConsumed = rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(trailerOnLoad, uiState.trailerUrl) {
+        if (trailerOnLoad && !trailerOnLoadConsumed.value && !uiState.trailerUrl.isNullOrBlank()) {
+            trailerOnLoadConsumed.value = true
+            viewModel.onEvent(MetaDetailsEvent.OnTrailerButtonClick)
+        }
+    }
 
     val childOverlayVisible = LocalDetailChildOverlayVisible.current
     BackHandler(enabled = !childOverlayVisible) {

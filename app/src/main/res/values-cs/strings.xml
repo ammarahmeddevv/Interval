@@ -2833,4 +2833,5 @@
     <string name="interval_try_next_source">Zkusit další zdroj</string>
     <string name="interval_back_to_sources">Zpět na zdroje</string>
     <string name="interval_added_on">Přidáno %1$s</string>
+    <string name="interval_on_your_watchlist">Ve tvém seznamu ke zhlédnutí</string>
 </resources>

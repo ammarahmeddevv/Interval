@@ -330,6 +330,29 @@ private fun PlaybackNavHost(
                 },
                 onNavigateToFolderDetail = { collectionId, folderId ->
                     navController.navigate(Screen.FolderDetail.createRoute(collectionId, folderId))
+                },
+                // Interval: the hero's Play goes through the title to its sources; Trailer opens it playing the trailer.
+                onPlayFromHero = { itemId, itemType, addonBaseUrl ->
+                    navController.navigate(
+                        Screen.Detail.createRoute(
+                            itemId = itemId,
+                            itemType = itemType,
+                            addonBaseUrl = addonBaseUrl.ifBlank { null },
+                            heroBackdropUrl = HeroBackdropState.consumeAndClear(),
+                            playOnLoad = true
+                        )
+                    )
+                },
+                onTrailerFromHero = { itemId, itemType, addonBaseUrl ->
+                    navController.navigate(
+                        Screen.Detail.createRoute(
+                            itemId = itemId,
+                            itemType = itemType,
+                            addonBaseUrl = addonBaseUrl.ifBlank { null },
+                            heroBackdropUrl = HeroBackdropState.consumeAndClear(),
+                            trailerOnLoad = true
+                        )
+                    )
                 }
             )
         }
@@ -373,6 +396,11 @@ private fun PlaybackNavHost(
                     type = NavType.StringType
                     nullable = true
                     defaultValue = "false"
+                },
+                navArgument("trailerOnLoad") {
+                    type = NavType.StringType
+                    nullable = true
+                    defaultValue = "false"
                 }
             )
         ) { backStackEntry ->
@@ -405,6 +433,7 @@ private fun PlaybackNavHost(
                 heroBackdropUrl = heroBackdropUrl,
                 playOnLoad = playOnLoad,
                 playOnLoadManually = manualSelection,
+                trailerOnLoad = detailArgs?.getString("trailerOnLoad")?.toBooleanStrictOrNull() == true,
                 onReturnFocusConsumed = {
                     savedState["returnFocusSeason"] = null
                     savedState["returnFocusEpisode"] = null
