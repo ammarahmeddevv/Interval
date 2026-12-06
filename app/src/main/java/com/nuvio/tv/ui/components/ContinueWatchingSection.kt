@@ -457,16 +457,20 @@ fun ContinueWatchingCard(
     isFocused: Boolean = false,
     cornerRadius: Dp = NuvioTheme.radii.md,
     posterTitleOverride: TextStyle? = null,
-    showAiredBadge: Boolean = true
+    showAiredBadge: Boolean = true,
+    // Interval (design board 1): the title stays on the art, "S3 E4, 23m left" and "Ends at 21:35" go under it.
+    labelsBelow: Boolean = false
 ) {
     val isPosterStyle = cardStyle == ContinueWatchingCardStyle.POSTER
     val isWideStyle = cardStyle == ContinueWatchingCardStyle.WIDE
+    @Suppress("NAME_SHADOWING")
+    val labelsBelow = labelsBelow && cardStyle == ContinueWatchingCardStyle.CARD
     val effectiveEpisodeThumbnails =
         continueWatchingUsesEpisodeThumbnails(cardStyle, useEpisodeThumbnails)
     // The wide card shows its art in a poster shaped strip, so it resolves artwork the same way a poster card does.
     val usePosterArtwork = isPosterStyle || isWideStyle
     // Poster cards put their title under the artwork like the mobile app, the landscape card keeps it on top.
-    val textBelowArtwork = isPosterStyle
+    val textBelowArtwork = isPosterStyle || labelsBelow
 
     // Follow the user's poster corner radius so these cards match the catalog rows.
     val cwCardShape = remember(cornerRadius) { RoundedCornerShape(cornerRadius) }
@@ -552,6 +556,7 @@ fun ContinueWatchingCard(
     val badgeText = remember(remainingText, nextUpBadgeText, effectiveNextUpLabel) {
         remainingText ?: nextUpBadgeText ?: effectiveNextUpLabel
     }
+    val strEndsAt = stringResource(R.string.player_ends_at)
     val hideAiredBadge = !showAiredBadge && nextUp != null && nextUp.hasAired &&
         !nextUp.isReleaseAlert && !nextUp.isPremiere
     val progressFraction = remember(progress) { progress?.progressPercentage ?: 0f }
@@ -792,7 +797,7 @@ fun ContinueWatchingCard(
                             // Gradient overlay for text legibility, only needed when text sits on the artwork.
                             .drawWithContent {
                                 drawContent()
-                                if (textBelowArtwork) return@drawWithContent
+                                if (isPosterStyle) return@drawWithContent
 
                                 val startYPos = size.height * 0.45f
                                 val gradient = Brush.verticalGradient(
@@ -830,25 +835,25 @@ fun ContinueWatchingCard(
                 if (item.shufflePlayback) EpisodeShuffleBadge(Modifier.align(Alignment.TopStart))
 
                 // Content info at bottom
-                if (!textBelowArtwork) {
+                if (!isPosterStyle) {
                     Column(
                         modifier = Modifier
                             .align(Alignment.BottomStart)
                             .padding(NuvioTheme.spacing.md)
                     ) {
                         ContinueWatchingCardText(
-                            episodeStr = episodeStr,
+                            episodeStr = episodeStr.takeUnless { labelsBelow },
                             titleText = titleText,
                             titleStyle = titleStyle,
                             titleMarqueeActive = titleMarqueeActive,
-                            episodeTitle = episodeTitle
+                            episodeTitle = episodeTitle.takeUnless { labelsBelow }
                         )
                     }
                 }
 
                 // Remaining time badge - hide progress labels in poster style (only show next-up/new episode badges)
                 val showBadgeInPoster = progress == null
-                if ((!isPosterStyle || showBadgeInPoster) && !hideAiredBadge) {
+                if ((!isPosterStyle || showBadgeInPoster) && !hideAiredBadge && !labelsBelow) {
                     Box(
                         modifier = Modifier
                             .align(Alignment.TopEnd)
@@ -904,7 +909,46 @@ fun ContinueWatchingCard(
                 }
             }
 
-            if (textBelowArtwork) {
+            if (labelsBelow) {
+                // "S3 E4, 23m left" then "Ends at 21:35"; a next-up episode gives its status and name instead.
+                var endsAt: String? = null
+                val status = progress?.let {
+                    formatContinueWatchingProgressLabel(
+                        progress = it,
+                        resumeLabel = strResume,
+                        percentWatchedLabel = strPercentWatched,
+                        hoursMinLeftLabel = strHoursMinLeft,
+                        minLeftLabel = strMinLeft,
+                        withEndTime = { label, remainingMs ->
+                            endsAt = strEndsAt.format(
+                                android.text.format.DateFormat.getTimeFormat(cardContext)
+                                    .format(java.util.Date(System.currentTimeMillis() + remainingMs))
+                            )
+                            label
+                        }
+                    )
+                } ?: nextUpBadgeText.takeUnless { hideAiredBadge }
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = NuvioTheme.spacing.sm, start = NuvioTheme.spacing.xxs, end = NuvioTheme.spacing.xxs)
+                ) {
+                    Text(
+                        text = listOfNotNull(episodeStr, status).joinToString(", ").ifEmpty { titleText },
+                        style = MaterialTheme.typography.titleSmall,
+                        color = NuvioTheme.colors.TextPrimary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    Text(
+                        text = endsAt ?: episodeTitle.orEmpty(),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = NuvioTheme.extendedColors.textSecondary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+            } else if (textBelowArtwork) {
                 // The title wraps to two lines beside the episode code like the mobile poster card, and the
                 // row height is fixed so a one line title does not make its card shorter than the rest.
                 val titleBlockHeight = if (posterTitleOverride != null) 46.dp else POSTER_TITLE_BLOCK_HEIGHT

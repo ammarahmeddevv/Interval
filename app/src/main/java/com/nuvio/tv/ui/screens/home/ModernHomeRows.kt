@@ -216,6 +216,7 @@ private fun ModernContinueWatchingRowItem(
         cardStyle = continueWatchingCardStyle,
         cornerRadius = continueWatchingCornerRadius,
         isFocused = isCardFocused,
+        labelsBelow = true,
         modifier = modifier
             .focusRequester(requester)
             .onFocusChanged {

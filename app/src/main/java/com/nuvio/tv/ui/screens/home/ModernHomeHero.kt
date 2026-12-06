@@ -401,7 +401,8 @@ private fun HeroTitleContent(
 ) {
     val preview = previewProvider() ?: return
     val highlighterEnabled = LocalRecompositionHighlighterEnabled.current
-    val descriptionMaxLines = 4
+    // Board 1: one plain sentence, so the synopsis gets two lines.
+    val descriptionMaxLines = 2
     val descriptionScale = if (portraitMode) 0.90f else 1f
     val titleScale = if (portraitMode) 0.92f else 1f
     val metaScale = 1f
@@ -414,7 +415,7 @@ private fun HeroTitleContent(
     val labelMedium = MaterialTheme.typography.labelMedium
     val bodyMedium = MaterialTheme.typography.bodyMedium
     val logoMaxWidthPx = remember(density) { with(density) { 320.dp.roundToPx() } }
-    val logoHeightPx = remember(density) { with(density) { 120.dp.roundToPx() } }
+    val logoHeightPx = remember(density) { with(density) { 100.dp.roundToPx() } }
 
     val logoModel = remember(context, preview.logo, logoMaxWidthPx, logoHeightPx) {
         preview.logo?.let {
@@ -459,7 +460,7 @@ private fun HeroTitleContent(
                 onError = { logoLoadFailed = true },
                 colorFilter = com.nuvio.tv.ui.util.rememberReadableLogoFilter(preview.logo),
                 modifier = Modifier
-                    .height(120.dp)
+                    .height(100.dp)
                     .widthIn(min = 120.dp, max = 320.dp)
                     .fillMaxWidth(),
                 contentScale = ContentScale.Fit,
@@ -507,14 +508,18 @@ private fun HeroTitleContent(
         val showImdbInPrimaryWithHighlight = showImdbRatings && reserveImdbInPrimaryWithHighlight
         val showImdbInSecondary = showImdbRatings && reserveImdbInSecondary
 
-        // One plain line, commas not dots ("Movie, Drama, 2h 4m, 2023"), then "Start now and it ends at 23:16".
-        val primaryMetaText = remember(preview.contentTypeText, preview.genres, preview.runtimeText, preview.yearText, context) {
-            listOfNotNull(
-                preview.contentTypeText,
-                preview.genres.firstOrNull()?.let { com.nuvio.tv.ui.util.localizedGenreLabel(context, it) },
-                preview.runtimeText,
-                preview.yearText
-            ).filter { it.isNotBlank() }.joinToString(separator = ", ")
+        // Board 1: a credit under the logo ("Wim Wenders, 2023", or "S1 E7, Episode 7" for an episode),
+        // then one line, commas not dots: "Drama, Japanese, 2h 4m. Start now and it ends at 23:16."
+        val strCreatedBy = stringResource(R.string.interval_created_by)
+        val creditLine = preview.credit ?: preview.creditNames?.let { names ->
+            listOfNotNull(if (preview.isSeries) strCreatedBy.format(names) else names, preview.yearText?.trimEnd('-', '–', ' '))
+                .filter { it.isNotBlank() }.joinToString(", ")
+        }
+        val yearInCredit = preview.credit == null && creditLine != null
+        val primaryMetaText = remember(preview.genres, preview.runtimeText, preview.yearText, yearInCredit, context) {
+            (preview.genres.take(2).map { com.nuvio.tv.ui.util.localizedGenreLabel(context, it) } +
+                listOfNotNull(preview.runtimeText, preview.yearText?.trimEnd('-', '–', ' ').takeUnless { yearInCredit }))
+                .filter { it.isNotBlank() }.joinToString(separator = ", ")
         }
         val endsAtText = preview.runtimeMinutes?.takeIf { !preview.isSeries }?.let { minutes ->
             stringResource(
@@ -523,7 +528,30 @@ private fun HeroTitleContent(
                     .format(java.util.Date(System.currentTimeMillis() + minutes * 60_000L))
             )
         }
-        if (primaryMetaText.isNotBlank() || reserveImdbInPrimaryWithHighlight) {
+        creditLine?.takeIf { it.isNotBlank() }?.let {
+            Text(
+                text = it,
+                style = MaterialTheme.typography.titleMedium,
+                color = NuvioTheme.colors.TextPrimary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.graphicsLayer { alpha = metaAlpha }
+            )
+        }
+        // The sentence sits under the credit, before the meta line, as on the board.
+        preview.description?.takeIf { it.isNotBlank() }?.let { description ->
+            AutoScrollingText(
+                text = description,
+                style = scaledDescriptionStyle.copy(textDirection = description.contentTextDirection()),
+                color = NuvioTheme.colors.TextPrimary,
+                maxLines = descriptionMaxLines,
+                autoScrollEnabled = descriptionAutoScrollEnabled,
+                paused = trailerPlaying,
+                modifier = Modifier.graphicsLayer { alpha = metaAlpha }
+            )
+        }
+        val metaLine = listOfNotNull(primaryMetaText.takeIf { it.isNotBlank() }, endsAtText).joinToString(". ")
+        if (metaLine.isNotBlank() || reserveImdbInPrimaryWithHighlight) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -532,10 +560,10 @@ private fun HeroTitleContent(
                 horizontalArrangement = Arrangement.spacedBy(metaSpacing)
             ) {
                 Text(
-                    text = primaryMetaText,
+                    text = metaLine,
                     style = labelMedium,
                     color = NuvioTheme.colors.TextSecondary,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false)
                 )
@@ -550,15 +578,6 @@ private fun HeroTitleContent(
                     )
                 }
             }
-        }
-        endsAtText?.let {
-            Text(
-                text = it,
-                style = labelMedium,
-                color = NuvioTheme.colors.TextPrimary,
-                maxLines = 1,
-                modifier = Modifier.graphicsLayer { alpha = metaAlpha }
-            )
         }
 
         if (secondaryHighlightText != null || ageRatingBadge != null || reserveImdbInSecondary || statusBadge != null || secondaryDetails.isNotEmpty() || hasMdbListRatings) {
@@ -642,17 +661,6 @@ private fun HeroTitleContent(
             }
         }
 
-        preview.description?.takeIf { it.isNotBlank() }?.let { description ->
-            AutoScrollingText(
-                text = description,
-                style = scaledDescriptionStyle.copy(textDirection = description.contentTextDirection()),
-                color = NuvioTheme.colors.TextPrimary,
-                maxLines = descriptionMaxLines,
-                autoScrollEnabled = descriptionAutoScrollEnabled,
-                paused = trailerPlaying,
-                modifier = Modifier.graphicsLayer { alpha = metaAlpha }
-            )
-        }
     }
 }
 

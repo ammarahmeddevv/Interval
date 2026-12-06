@@ -69,7 +69,11 @@ data class HeroPreview(
      *  even after navigation away and back. */
     val frozenBackdropUrl: String? = null,
     /** Same idea for the logo URL. */
-    val frozenLogoUrl: String? = null
+    val frozenLogoUrl: String? = null,
+    /** Interval: the line under the logo when it is already worded, e.g. "S1 E7, Episode 7". */
+    val credit: String? = null,
+    /** Interval: who made it, for the "Wim Wenders, 2023" credit line. */
+    val creditNames: String? = null
 )
 
 @Immutable
@@ -361,7 +365,7 @@ internal fun buildContinueWatchingItem(
             }
             val episodeTitle = item.progress.episodeTitle?.takeIf { it.isNotBlank() }?.localizeEpisodeTitle(context)
             val episodeLabel = when {
-                isSeries && episodeCode != null && episodeTitle != null -> "$episodeCode · $episodeTitle"
+                isSeries && episodeCode != null && episodeTitle != null -> "$episodeCode, $episodeTitle"
                 isSeries && episodeCode != null -> episodeCode
                 isSeries && episodeTitle != null -> episodeTitle
                 else -> localizedContentType(context, item.progress.contentType)
@@ -371,6 +375,7 @@ internal fun buildContinueWatchingItem(
                 logo = item.progress.logo,
                 description = item.episodeDescription ?: item.progress.episodeTitle?.localizeEpisodeTitle(context),
                 contentTypeText = episodeLabel,
+                credit = episodeLabel.takeIf { isSeries },
                 isSeries = isSeries,
                 yearText = extractYearOrRange(item.releaseInfo),
                 secondaryHighlightText = secondaryHighlightText,
@@ -395,7 +400,7 @@ internal fun buildContinueWatchingItem(
                 item.info.episode
             )
             val episodeTitle = item.info.episodeTitle?.takeIf { it.isNotBlank() }?.localizeEpisodeTitle(context)
-            val episodeLabel = if (episodeTitle != null) "$episodeCode · $episodeTitle" else episodeCode
+            val episodeLabel = if (episodeTitle != null) "$episodeCode, $episodeTitle" else episodeCode
             HeroPreview(
                 title = item.info.name,
                 logo = item.info.logo,
@@ -403,6 +408,7 @@ internal fun buildContinueWatchingItem(
                     ?: item.info.episodeTitle?.localizeEpisodeTitle(context)
                     ?: item.info.airDateLabel?.let { airsDateTemplate.format(it) },
                 contentTypeText = episodeLabel,
+                credit = episodeLabel,
                 isSeries = true,
                 yearText = extractYearOrRange(item.info.releaseInfo),
                 secondaryHighlightText = secondaryHighlightText,
@@ -472,7 +478,7 @@ internal fun buildContinueWatchingItem(
                 if (item.info.hasAired) {
                     code
                 } else {
-                    item.info.airDateLabel?.let { "$code • ${airsDateTemplate.format(it)}" } ?: "$code • $upcomingLabel"
+                    item.info.airDateLabel?.let { "$code, ${airsDateTemplate.format(it)}" } ?: "$code, $upcomingLabel"
                 }
             }
         },
@@ -538,7 +544,9 @@ internal fun buildCatalogItem(
         mdbListRatings = item.mdbListRatings,
         mdbListRatingOrder = item.mdbListRatingOrder,
         frozenBackdropUrl = frozenBackdrop,
-        frozenLogoUrl = frozenLogo
+        frozenLogoUrl = frozenLogo,
+        creditNames = (if (isSeriesType(item.apiType)) item.director.ifEmpty { item.writer } else item.director)
+            .joinToString(", ").takeIf { it.isNotBlank() }
     )
 
     return ModernCarouselItem(
