@@ -278,11 +278,18 @@ internal fun TopBarScaffold(
 
 /** A page in the bar: soft text, a faint pill on the current page, white when focused. */
 @Composable
-private fun BarPill(label: String, selected: Boolean, focusRequester: FocusRequester, onClick: () -> Unit) {
+/** A pill: white when focused, a soft fill when selected. Also the chips on Library (board 3). */
+internal fun BarPill(
+    label: String,
+    selected: Boolean,
+    focusRequester: FocusRequester?,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
     var focused by remember { mutableStateOf(false) }
     Box(
-        modifier = Modifier
-            .focusRequester(focusRequester)
+        modifier = modifier
+            .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .onFocusChanged { focused = it.isFocused }
             .background(
                 color = when {
