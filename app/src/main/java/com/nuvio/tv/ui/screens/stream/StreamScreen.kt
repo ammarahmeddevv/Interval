@@ -1411,10 +1411,11 @@ private fun StreamCard(
     val strGb = stringResource(R.string.unit_size_gb)
     val strMb = stringResource(R.string.unit_size_mb)
     val plainWords = remember(stream, strGb, strMb) {
-        // Same binary units as the size badge, and a no-break space so "61.2 GB" never splits.
+        // Decimal units, as stream addons print them (AIOStreams), so this line and the addon's own
+        // detail underneath agree; a no-break space so "61.2 GB" never splits.
         val size = stream.behaviorHints?.videoSize?.takeIf { it > 0 }?.let { bytes ->
-            if (bytes >= 1L shl 30) strGb.format("%.1f".format(bytes / (1L shl 30).toDouble()))
-            else strMb.format("%.0f".format(bytes / (1L shl 20).toDouble()))
+            if (bytes >= 1_000_000_000L) strGb.format("%.1f".format(bytes / 1e9))
+            else strMb.format("%.0f".format(bytes / 1e6))
         }?.replace(' ', ' ')
         FileInPlainWords.format(stream, size)
     }
