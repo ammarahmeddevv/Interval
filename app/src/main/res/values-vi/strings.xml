@@ -1100,8 +1100,8 @@
     <string name="layout_hero_catalogs_sub">Chọn một hoặc nhiều danh mục cho nội dung Khu vực Nổi bật.</string>
     <string name="layout_section_content">Nội dung Trang chủ</string>
     <string name="layout_section_content_desc">Kiểm soát nội dung hiển thị trên Trang chủ và tìm kiếm.</string>
-    <string name="layout_section_sidebar">Thanh bên &amp; Điều hướng</string>
-    <string name="layout_section_sidebar_desc">Kiểu thanh bên và vị trí hiển thị của mục Khám phá.</string>
+    <string name="layout_section_sidebar">Điều hướng</string>
+    <string name="layout_section_sidebar_desc">Nơi Khám phá xuất hiện.</string>
     <string name="layout_section_card_depth_desc">Ánh sáng viền và độ bóng trên các thẻ hình ảnh.</string>
     <string name="layout_section_custom_poster_desc">Sử dụng ảnh hiển thị từ dịch vụ poster bên ngoài.</string>
     <string name="layout_collapse_sidebar">Thu gọn thanh bên</string>
@@ -1124,8 +1124,8 @@
     <string name="layout_discover_location_dialog_title">Vị trí Khám phá</string>
     <string name="layout_discover_location_in_search">Hiển thị trong Tìm kiếm</string>
     <string name="layout_discover_location_in_search_desc">Hiển thị mục Khám phá trong thẻ Tìm kiếm.</string>
-    <string name="layout_discover_location_in_sidebar">Hiển thị trong Bảng bên</string>
-    <string name="layout_discover_location_in_sidebar_desc">Khám phá có mục riêng trong bảng bên.</string>
+    <string name="layout_discover_location_in_sidebar">Hiện trên thanh trên cùng</string>
+    <string name="layout_discover_location_in_sidebar_desc">Khám phá có vị trí riêng trên thanh trên cùng.</string>
     <string name="layout_poster_labels">Hiển thị nhãn Poster</string>
     <string name="layout_poster_labels_sub">Hiển thị tiêu đề bên dưới poster trong hàng, lưới và xem tất cả.</string>
     <string name="layout_modern_poster_labels_sub">Hiển thị tiêu đề và năm dưới poster trong các hàng Trang chủ.</string>

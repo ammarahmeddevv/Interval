@@ -935,8 +935,8 @@
 <string name="layout_discover_location_dialog_title">Posizione di Discover</string>
 <string name="layout_discover_location_in_search">Mostra in Cerca</string>
 <string name="layout_discover_location_in_search_desc">Discover appare all\'interno della scheda Cerca.</string>
-<string name="layout_discover_location_in_sidebar">Mostra nel pannello laterale</string>
-<string name="layout_discover_location_in_sidebar_desc">Discover avrà la sua voce dedicata nel pannello laterale.</string>
+<string name="layout_discover_location_in_sidebar">Mostra nella barra in alto</string>
+<string name="layout_discover_location_in_sidebar_desc">Scopri ha un suo posto nella barra in alto.</string>
 <string name="layout_poster_labels">Mostra etichette locandine</string>
 <string name="layout_poster_labels_sub">Mostra i titoli sotto le locandine nelle righe, nella griglia e in \"vedi tutto\".</string>
 <string name="layout_addon_name">Mostra nome addon</string>
@@ -3200,8 +3200,8 @@
     <string name="audio_mpv_hi10p_gnext_sw_subtitle">Usa la decodifica software G-NEXT quando i dettagli del flusso indicano H.264 Hi10P. È disattivata per impostazione predefinita; attivala solo se la riproduzione Hi10P si blocca o non riesce.</string>
     <string name="autoplay_preload_next_episode">Precarica le sorgenti del prossimo episodio</string>
     <string name="autoplay_preload_next_episode_sub">Avvia la ricerca delle sorgenti in background prima che compaia il pulsante per l\'episodio successivo.</string>
-    <string name="layout_section_sidebar">Barra laterale e navigazione</string>
-    <string name="layout_section_sidebar_desc">Stile della barra laterale e posizione della sezione Scopri.</string>
+    <string name="layout_section_sidebar">Navigazione</string>
+    <string name="layout_section_sidebar_desc">Dove appare Scopri.</string>
     <string name="layout_section_card_depth_desc">Effetti di luce sul bordo e brillantezza delle schede.</string>
     <string name="layout_section_custom_poster_desc">Usa le immagini di un servizio esterno di locandine.</string>
     <string name="layout_hide_floating_pill">Nascondi l\'indicatore di navigazione</string>

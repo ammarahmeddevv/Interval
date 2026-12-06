@@ -742,8 +742,8 @@
     <string name="layout_discover_location_dialog_title">டிஸ்கவர் இடம்</string>
     <string name="layout_discover_location_in_search">தேடலில் காட்டு</string>
     <string name="layout_discover_location_in_search_desc">டிஸ்கவர் தேடல் தாவலில் தோன்றும்.</string>
-    <string name="layout_discover_location_in_sidebar">பக்கப் பலகையில் காட்டு</string>
-    <string name="layout_discover_location_in_sidebar_desc">டிஸ்கவருக்கு பக்கப் பலகையில் தனி உருப்படி கிடைக்கும்.</string>
+    <string name="layout_discover_location_in_sidebar">மேல் பட்டியில் காட்டு</string>
+    <string name="layout_discover_location_in_sidebar_desc">கண்டறிக்கு மேல் பட்டியில் தனி இடம் கிடைக்கும்.</string>
     <string name="layout_poster_labels">போஸ்டர் தலைப்புகளைக் காட்டு</string>
     <string name="layout_poster_labels_sub">வரிகள், கிரிட், அனைத்தையும் காண் பகுதிகளில் போஸ்டரின் கீழ் தலைப்புகளைக் காட்டு.</string>
     <string name="layout_addon_name">ஆட்ஒன் பெயரைக் காட்டு</string>
@@ -2258,4 +2258,6 @@
     <string name="interval_back_to_sources">மூலங்களுக்குத் திரும்பு</string>
     <string name="interval_added_on">%1$s அன்று சேர்க்கப்பட்டது</string>
     <string name="interval_on_your_watchlist">உங்கள் பார்வைப் பட்டியலில்</string>
+    <string name="layout_section_sidebar">வழிசெலுத்தல்</string>
+    <string name="layout_section_sidebar_desc">கண்டறி எங்கே தோன்றும்.</string>
 </resources>

@@ -1020,8 +1020,8 @@
     <string name="layout_hero_catalogs_sub">Elige uno o más catálogos para el carrusel destacado.</string>
     <string name="layout_section_content">Contenido del inicio</string>
     <string name="layout_section_content_desc">Controla qué aparece en inicio y búsqueda.</string>
-    <string name="layout_section_sidebar">Barra lateral y navegación</string>
-    <string name="layout_section_sidebar_desc">Estilo de la barra lateral y dónde aparece Descubrir.</string>
+    <string name="layout_section_sidebar">Navegación</string>
+    <string name="layout_section_sidebar_desc">Dónde aparece Descubrir.</string>
     <string name="layout_section_card_depth_desc">Luz en los bordes y brillo en las tarjetas de imagen.</string>
     <string name="layout_section_custom_poster_desc">Usa imágenes de un servicio externo de pósteres.</string>
     <string name="layout_collapse_sidebar">Colapsar barra lateral</string>
@@ -1044,8 +1044,8 @@
     <string name="layout_discover_location_dialog_title">Ubicación de Descubrir</string>
     <string name="layout_discover_location_in_search">Mostrar en Buscar</string>
     <string name="layout_discover_location_in_search_desc">Descubrir aparece dentro de la pestaña Buscar.</string>
-    <string name="layout_discover_location_in_sidebar">Mostrar en barra lateral</string>
-    <string name="layout_discover_location_in_sidebar_desc">Descubrir obtiene su propio elemento en la barra lateral.</string>
+    <string name="layout_discover_location_in_sidebar">Mostrar en la barra superior</string>
+    <string name="layout_discover_location_in_sidebar_desc">Descubrir tiene su propio sitio en la barra superior.</string>
     <string name="layout_poster_labels">Mostrar etiquetas de póster</string>
     <string name="layout_poster_labels_sub">Muestra títulos bajo pósters en filas, cuadrícula y ver todo.</string>
     <string name="layout_addon_name">Mostrar nombre del complemento</string>

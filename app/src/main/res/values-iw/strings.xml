@@ -1101,8 +1101,8 @@
     <string name="layout_hero_catalogs_sub">בחירת קטלוג אחד או יותר לתוכן הבאנר הראשי.</string>
     <string name="layout_section_content">תוכן הבית</string>
     <string name="layout_section_content_desc">שליטה במה שמופיע בבית ובחיפוש.</string>
-    <string name="layout_section_sidebar">סרגל צד וניווט</string>
-    <string name="layout_section_sidebar_desc">סגנון סרגל הצד והמיקום שבו מופיע גילוי.</string>
+    <string name="layout_section_sidebar">ניווט</string>
+    <string name="layout_section_sidebar_desc">איפה מופיע גלה.</string>
     <string name="layout_section_card_depth_desc">אור קצה וברק על כרטיסי תמונה.</string>
     <string name="layout_section_custom_poster_desc">שימוש בעיצוב גרפי משירות פוסטרים חיצוני.</string>
     <string name="layout_collapse_sidebar">כיווץ סרגל צד</string>
@@ -1125,8 +1125,8 @@
     <string name="layout_discover_location_dialog_title">מיקום \"גילוי\"</string>
     <string name="layout_discover_location_in_search">הצגת כפתור בחיפוש</string>
     <string name="layout_discover_location_in_search_desc">כפתור הגילוי יופיע במסך החיפוש.</string>
-    <string name="layout_discover_location_in_sidebar">הצגה בסרגל הצד</string>
-    <string name="layout_discover_location_in_sidebar_desc">כפתור הגילוי יופיע בסרגל בצד הימני.</string>
+    <string name="layout_discover_location_in_sidebar">הצג בסרגל העליון</string>
+    <string name="layout_discover_location_in_sidebar_desc">לגלה יש מקום משלו בסרגל העליון.</string>
     <string name="layout_poster_labels">הצגת תוויות פוסטרים</string>
     <string name="layout_poster_labels_sub">הצגת כותרות מתחת לפוסטרים בשורות.</string>
     <string name="layout_addon_name">הצגת שם תוסף</string>

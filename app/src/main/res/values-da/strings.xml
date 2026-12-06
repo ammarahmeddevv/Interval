@@ -792,8 +792,8 @@
     <string name="layout_discover_location_dialog_title">Opdag-placering</string>
     <string name="layout_discover_location_in_search">Vis i søgning</string>
     <string name="layout_discover_location_in_search_desc">Opdag vises i fanen Søgning.</string>
-    <string name="layout_discover_location_in_sidebar">Vis i sidepanel</string>
-    <string name="layout_discover_location_in_sidebar_desc">Opdag får sit eget element i sidepanelet.</string>
+    <string name="layout_discover_location_in_sidebar">Vis i topbjælken</string>
+    <string name="layout_discover_location_in_sidebar_desc">Udforsk får sin egen plads i topbjælken.</string>
     <string name="layout_poster_labels">Vis postertitler</string>
     <string name="layout_poster_labels_sub">Vis titler under postere i rækker, gitre og se-alle-visninger.</string>
     <string name="layout_addon_name">Vis addon-navn</string>
@@ -2699,4 +2699,6 @@
     <string name="interval_back_to_sources">Tilbage til kilder</string>
     <string name="interval_added_on">Tilføjet %1$s</string>
     <string name="interval_on_your_watchlist">På din watchlist</string>
+    <string name="layout_section_sidebar">Navigation</string>
+    <string name="layout_section_sidebar_desc">Hvor Udforsk vises.</string>
 </resources>

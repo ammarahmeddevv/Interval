@@ -764,8 +764,8 @@
     <string name="layout_discover_location_dialog_title">Lokasi Penemuan</string>
     <string name="layout_discover_location_in_search">Tampilkan di Pencarian</string>
     <string name="layout_discover_location_in_search_desc">Penemuan muncul di dalam tab Pencarian.</string>
-    <string name="layout_discover_location_in_sidebar">Tampilkan di Panel Sisi</string>
-    <string name="layout_discover_location_in_sidebar_desc">Penemuan mendapat item tersendiri di panel sisi.</string>
+    <string name="layout_discover_location_in_sidebar">Tampilkan di bilah atas</string>
+    <string name="layout_discover_location_in_sidebar_desc">Jelajahi punya tempat sendiri di bilah atas.</string>
     <string name="layout_poster_labels">Tampilkan Label Poster</string>
     <string name="layout_poster_labels_sub">Tampilkan judul di bawah poster di baris, grid, dan lihat-semua.</string>
     <string name="layout_addon_name">Tampilkan Nama Addon</string>
@@ -2757,8 +2757,8 @@
     <string name="autoplay_post_play_movie_threshold_sub">Pilih kapan rekomendasi film muncul. Episode mengikuti pengaturan Ambang Episode Berikutnya.</string>
     <string name="autoplay_next_episode_fallback">Fallback saat binge group gagal</string>
     <string name="autoplay_next_episode_fallback_sub">Pilih otomatis stream pertama yang tersedia jika binge group tidak ditemukan. Jika nonaktif, pemilih stream akan ditampilkan.</string>
-    <string name="layout_section_sidebar">Bilah Samping &amp; Navigasi</string>
-    <string name="layout_section_sidebar_desc">Gaya bilah samping dan lokasi Discover.</string>
+    <string name="layout_section_sidebar">Navigasi</string>
+    <string name="layout_section_sidebar_desc">Tempat Jelajahi muncul.</string>
     <string name="layout_section_card_depth_desc">Cahaya tepi dan kilau pada kartu gambar.</string>
     <string name="layout_section_custom_poster_desc">Gunakan gambar dari layanan poster eksternal.</string>
     <string name="layout_hide_floating_pill">Sembunyikan Pil Melayang</string>

@@ -997,4 +997,8 @@
     <string name="interval_back_to_sources">सोर्स पर वापस जाएं</string>
     <string name="interval_added_on">%1$s को जोड़ा गया</string>
     <string name="interval_on_your_watchlist">आपकी वॉचलिस्ट में</string>
+    <string name="layout_section_sidebar">नेविगेशन</string>
+    <string name="layout_section_sidebar_desc">डिस्कवर कहाँ दिखे।</string>
+    <string name="layout_discover_location_in_sidebar">ऊपर की बार में दिखाएँ</string>
+    <string name="layout_discover_location_in_sidebar_desc">डिस्कवर को ऊपर की बार में अपनी जगह मिलती है।</string>
 </resources>

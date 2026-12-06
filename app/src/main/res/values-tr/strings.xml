@@ -1080,8 +1080,8 @@
     <string name="layout_hero_catalogs_sub">Ana alandaki içerikler için bir veya daha fazla katalog seçin.</string>
     <string name="layout_section_content">Ana Sayfa İçeriği</string>
     <string name="layout_section_content_desc">Ana sayfada ve aramada nelerin görüneceğini kontrol edin.</string>
-    <string name="layout_section_sidebar">Kenar Çubuğu ve Gezinme</string>
-    <string name="layout_section_sidebar_desc">Kenar çubuğu stili ve Keşfet\'in nerede görüneceği.</string>
+    <string name="layout_section_sidebar">Gezinme</string>
+    <string name="layout_section_sidebar_desc">Keşfet\'in nerede görüneceği.</string>
     <string name="layout_section_card_depth_desc">Görsel kartlarda kenar ışığı ve parlaklık.</string>
     <string name="layout_section_custom_poster_desc">Harici bir poster servisinden görseller kullanın.</string>
     <string name="layout_collapse_sidebar">Yan Menüyü Daralt</string>
@@ -1104,8 +1104,8 @@
     <string name="layout_discover_location_dialog_title">Keşif Konumu</string>
     <string name="layout_discover_location_in_search">Arama\'da göster</string>
     <string name="layout_discover_location_in_search_desc">Keşif, Arama sekmesinin içinde görünür.</string>
-    <string name="layout_discover_location_in_sidebar">Yan panelde göster</string>
-    <string name="layout_discover_location_in_sidebar_desc">Keşif, yan panelde kendi öğesi olarak görünür.</string>
+    <string name="layout_discover_location_in_sidebar">Üst çubukta göster</string>
+    <string name="layout_discover_location_in_sidebar_desc">Keşfet üst çubukta kendi yerini alır.</string>
     <string name="layout_poster_labels">Poster Etiketlerini Göster</string>
     <string name="layout_poster_labels_sub">Satırlardaki, ızgaradaki ve tümünü gör listesindeki başlıkları posterlerin altında göster.</string>
     <string name="layout_addon_name">Eklenti Adını Göster</string>

@@ -959,8 +959,8 @@
     <string name="layout_hero_catalogs_sub">اختر قائمة واحدة أو أكثر للمحتوى المميز.</string>
     <string name="layout_section_content">محتوى الرئيسية</string>
     <string name="layout_section_content_desc">التحكم في ما يظهر في الرئيسية والبحث.</string>
-    <string name="layout_section_sidebar">الشريط الجانبي والتنقل</string>
-    <string name="layout_section_sidebar_desc">نمط الشريط الجانبي وموضع ظهور استكشاف.</string>
+    <string name="layout_section_sidebar">التنقل</string>
+    <string name="layout_section_sidebar_desc">مكان ظهور الاستكشاف.</string>
     <string name="layout_section_card_depth_desc">إضاءة الحواف واللمعان على بطاقات الصور.</string>
     <string name="layout_section_custom_poster_desc">استخدام صور من خدمة ملصقات خارجية.</string>
     <string name="layout_collapse_sidebar">طي الشريط الجانبي</string>
@@ -983,8 +983,8 @@
     <string name="layout_discover_location_dialog_title">مكان قسم استكشاف</string>
     <string name="layout_discover_location_in_search">إظهار في علامة تبويب البحث</string>
     <string name="layout_discover_location_in_search_desc">يظهر قسم استكشاف داخل علامة تبويب البحث.</string>
-    <string name="layout_discover_location_in_sidebar">إظهار في القائمة الجانبية</string>
-    <string name="layout_discover_location_in_sidebar_desc">يحصل استكشاف على عنصر مستقل في القائمة الجانبية.</string>
+    <string name="layout_discover_location_in_sidebar">إظهار في الشريط العلوي</string>
+    <string name="layout_discover_location_in_sidebar_desc">يحصل الاستكشاف على مكان خاص به في الشريط العلوي.</string>
     <string name="layout_poster_labels">إظهار عناوين البطاقات</string>
     <string name="layout_poster_labels_sub">إظهار العناوين تحت البطاقات في الصفوف والشبكة وعرض الكل.</string>
     <string name="layout_modern_poster_labels_sub">إظهار العنوان والسنة أسفل الملصقات في صفوف الرئيسية.</string>

@@ -966,8 +966,8 @@
     <string name="layout_discover_location_dialog_title">Lokacija za Otkrij</string>
     <string name="layout_discover_location_in_search">Prikaži u Pretrazi</string>
     <string name="layout_discover_location_in_search_desc">Otkrij se pojavljuje unutar kartice Pretraga.</string>
-    <string name="layout_discover_location_in_sidebar">Prikaži u bočnom panelu</string>
-    <string name="layout_discover_location_in_sidebar_desc">Otkrij dobija sopstvenu stavku u bočnom panelu.</string>
+    <string name="layout_discover_location_in_sidebar">Prikaži na gornjoj traci</string>
+    <string name="layout_discover_location_in_sidebar_desc">Otkrivanje dobija svoje mesto na gornjoj traci.</string>
     <string name="layout_poster_labels">Prikaži oznake postera</string>
     <string name="layout_poster_labels_sub">Prikaži naslove ispod postera u redovima, mreži i prikazu "Vidi sve".</string>
     <string name="layout_addon_name">Prikaži ime dodatka</string>
@@ -3167,4 +3167,6 @@
     <string name="interval_back_to_sources">Nazad na izvore</string>
     <string name="interval_added_on">Dodato %1$s</string>
     <string name="interval_on_your_watchlist">Na tvojoj listi za gledanje</string>
+    <string name="layout_section_sidebar">Navigacija</string>
+    <string name="layout_section_sidebar_desc">Gde se prikazuje Otkrivanje.</string>
 </resources>

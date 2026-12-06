@@ -1764,4 +1764,8 @@
     <string name="interval_back_to_sources">Tillbaka till källor</string>
     <string name="interval_added_on">Tillagd %1$s</string>
     <string name="interval_on_your_watchlist">På din bevakningslista</string>
+    <string name="layout_section_sidebar">Navigering</string>
+    <string name="layout_section_sidebar_desc">Var Utforska visas.</string>
+    <string name="layout_discover_location_in_sidebar">Visa i toppfältet</string>
+    <string name="layout_discover_location_in_sidebar_desc">Utforska får en egen plats i toppfältet.</string>
 </resources>

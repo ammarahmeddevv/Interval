@@ -1084,8 +1084,8 @@
     <string name="layout_hero_catalogs_sub">Selecteer één of meer catalogi voor hero-inhoud.</string>
     <string name="layout_section_content">Inhoud van het startscherm</string>
     <string name="layout_section_content_desc">Bepaal wat zichtbaar is op het startscherm en bij zoeken.</string>
-    <string name="layout_section_sidebar">Zijbalk &amp; navigatie</string>
-    <string name="layout_section_sidebar_desc">Stijl van de zijbalk en waar Ontdekken verschijnt.</string>
+    <string name="layout_section_sidebar">Navigatie</string>
+    <string name="layout_section_sidebar_desc">Waar Ontdekken verschijnt.</string>
     <string name="layout_section_card_depth_desc">Randlicht en glans op afbeeldingskaarten.</string>
     <string name="layout_section_custom_poster_desc">Gebruik illustraties van een externe posterservice.</string>
     <string name="layout_collapse_sidebar">Zijbalk inklappen</string>
@@ -1108,8 +1108,8 @@
     <string name="layout_discover_location_dialog_title">Locatie van Ontdekken</string>
     <string name="layout_discover_location_in_search">Tonen in Zoeken</string>
     <string name="layout_discover_location_in_search_desc">Ontdekken verschijnt binnen het tabblad Zoeken.</string>
-    <string name="layout_discover_location_in_sidebar">Tonen in zijpaneel</string>
-    <string name="layout_discover_location_in_sidebar_desc">Ontdekken krijgt een eigen item in het zijpaneel.</string>
+    <string name="layout_discover_location_in_sidebar">Tonen in de bovenbalk</string>
+    <string name="layout_discover_location_in_sidebar_desc">Ontdekken krijgt een eigen plek in de bovenbalk.</string>
     <string name="layout_poster_labels">Posterlabels tonen</string>
     <string name="layout_poster_labels_sub">Toon titels onder posters in rijen, raster en alles-bekijken.</string>
     <string name="layout_modern_poster_labels_sub">Toon de titel en het jaar onder posters in de rijen op het startscherm.</string>

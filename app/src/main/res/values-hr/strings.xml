@@ -1085,8 +1085,8 @@
     <string name="layout_hero_catalogs_sub">Odaberi jedan ili više kataloga za istaknuti sadržaj.</string>
     <string name="layout_section_content">Sadržaj početnog zaslona</string>
     <string name="layout_section_content_desc">Odredi što se prikazuje na početnom zaslonu i u pretraživanju.</string>
-    <string name="layout_section_sidebar">Bočna traka i navigacija</string>
-    <string name="layout_section_sidebar_desc">Stil bočne trake i gdje se prikazuje Otkrij.</string>
+    <string name="layout_section_sidebar">Navigacija</string>
+    <string name="layout_section_sidebar_desc">Gdje se prikazuje Otkrivanje.</string>
     <string name="layout_section_card_depth_desc">Svjetlost ruba i sjaj na karticama sa slikama.</string>
     <string name="layout_section_custom_poster_desc">Koristi grafike iz vanjske usluge za postere.</string>
     <string name="layout_collapse_sidebar">Sažmi bočnu traku</string>
@@ -1109,8 +1109,8 @@
     <string name="layout_discover_location_dialog_title">Položaj odjeljka Otkrij</string>
     <string name="layout_discover_location_in_search">Prikaži u pretraživanju</string>
     <string name="layout_discover_location_in_search_desc">Otkrij se prikazuje unutar kartice Pretraživanje.</string>
-    <string name="layout_discover_location_in_sidebar">Prikaži u bočnoj traci</string>
-    <string name="layout_discover_location_in_sidebar_desc">Otkrij dobiva vlastitu stavku u bočnoj traci.</string>
+    <string name="layout_discover_location_in_sidebar">Prikaži na gornjoj traci</string>
+    <string name="layout_discover_location_in_sidebar_desc">Otkrivanje dobiva svoje mjesto na gornjoj traci.</string>
     <string name="layout_poster_labels">Prikaži natpise postera</string>
     <string name="layout_poster_labels_sub">Prikaži naslove ispod postera u redovima, mreži i prikazu svega.</string>
     <string name="layout_addon_name">Prikaži naziv dodatka</string>

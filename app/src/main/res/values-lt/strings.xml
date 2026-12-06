@@ -1636,8 +1636,8 @@
     <string name="autoplay_next_episode_fallback_sub">Automatiškai pasirinkti pirmą prieinamą srautą, jei peržiūros grupė nerandama. Išjungus rodomas srauto pasirinkimo langas.</string>
     <string name="autoplay_reuse_binge_group">Pakartotinai naudoti peržiūros grupę</string>
     <string name="autoplay_reuse_binge_group_sub">Prisiminti paskutinę peržiūros grupę ir naudoti ją vėlesniuose seansuose („Tęsti žiūrėjimą“, informacijoje ir kt.).</string>
-    <string name="layout_section_sidebar">Šoninė juosta ir navigacija</string>
-    <string name="layout_section_sidebar_desc">Šoninės juostos stilius ir „Atrasti“ vieta.</string>
+    <string name="layout_section_sidebar">Naršymas</string>
+    <string name="layout_section_sidebar_desc">Kur rodoma Atrasti.</string>
     <string name="layout_section_card_depth_desc">Vaizdo kortelių kraštų šviesa ir blizgesys.</string>
     <string name="layout_section_custom_poster_desc">Naudoti vaizdus iš išorinės plakatų paslaugos.</string>
     <string name="layout_hide_floating_pill">Slėpti slankųjį indikatorių</string>
@@ -1650,8 +1650,8 @@
     <string name="layout_discover_location_dialog_title">„Atrasti“ vieta</string>
     <string name="layout_discover_location_in_search">Rodyti paieškoje</string>
     <string name="layout_discover_location_in_search_desc">„Atrasti“ rodoma paieškos skirtuke.</string>
-    <string name="layout_discover_location_in_sidebar">Rodyti šoninėje juostoje</string>
-    <string name="layout_discover_location_in_sidebar_desc">„Atrasti“ turi atskirą elementą šoninėje juostoje.</string>
+    <string name="layout_discover_location_in_sidebar">Rodyti viršutinėje juostoje</string>
+    <string name="layout_discover_location_in_sidebar_desc">Atrasti turi savo vietą viršutinėje juostoje.</string>
     <string name="layout_overall_ratings">Bendri įvertinimai</string>
     <string name="layout_overall_ratings_sub_on">Standartiniai ir TMDB įvertinimai rodomi.</string>
     <string name="layout_overall_ratings_sub_off">Standartiniai ir TMDB įvertinimai paslėpti. Informacijos puslapiuose pirmenybė teikiama MDBList teikėjų nustatymams.</string>

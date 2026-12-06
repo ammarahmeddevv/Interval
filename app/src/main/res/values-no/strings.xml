@@ -1122,4 +1122,8 @@
     <string name="interval_back_to_sources">Tilbake til kilder</string>
     <string name="interval_added_on">Lagt til %1$s</string>
     <string name="interval_on_your_watchlist">På watchlisten din</string>
+    <string name="layout_section_sidebar">Navigasjon</string>
+    <string name="layout_section_sidebar_desc">Hvor Utforsk vises.</string>
+    <string name="layout_discover_location_in_sidebar">Vis i topplinjen</string>
+    <string name="layout_discover_location_in_sidebar_desc">Utforsk får sin egen plass i topplinjen.</string>
 </resources>

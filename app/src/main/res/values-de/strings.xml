@@ -758,8 +758,8 @@
     <string name="layout_discover_location_dialog_title">Discover Location</string>
     <string name="layout_discover_location_in_search">Show in Search</string>
     <string name="layout_discover_location_in_search_desc">Discover appears inside the Search tab.</string>
-    <string name="layout_discover_location_in_sidebar">Show in Side Panel</string>
-    <string name="layout_discover_location_in_sidebar_desc">Discover gets its own item in the side panel.</string>
+    <string name="layout_discover_location_in_sidebar">In der oberen Leiste anzeigen</string>
+    <string name="layout_discover_location_in_sidebar_desc">Entdecken bekommt einen eigenen Platz in der oberen Leiste.</string>
     <string name="layout_poster_labels">Poster-Labels anzeigen</string>
     <string name="layout_poster_labels_sub">Titel unter Postern in Zeilen, Raster und „Alle anzeigen” anzeigen.</string>
     <string name="layout_addon_name">Addon-Name anzeigen</string>
@@ -2271,4 +2271,6 @@
     <string name="interval_back_to_sources">Zurück zu den Quellen</string>
     <string name="interval_added_on">Hinzugefügt am %1$s</string>
     <string name="interval_on_your_watchlist">Auf deiner Watchlist</string>
+    <string name="layout_section_sidebar">Navigation</string>
+    <string name="layout_section_sidebar_desc">Wo Entdecken erscheint.</string>
 </resources>

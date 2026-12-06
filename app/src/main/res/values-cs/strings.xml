@@ -837,8 +837,8 @@
     <string name="layout_discover_location_dialog_title">Umístění Objevování</string>
     <string name="layout_discover_location_in_search">Zobrazit ve Vyhledávání</string>
     <string name="layout_discover_location_in_search_desc">Objevování se zobrazí uvnitř karty Vyhledávání.</string>
-    <string name="layout_discover_location_in_sidebar">Zobrazit v bočním panelu</string>
-    <string name="layout_discover_location_in_sidebar_desc">Objevování dostane vlastní položku v bočním panelu.</string>
+    <string name="layout_discover_location_in_sidebar">Zobrazit v horní liště</string>
+    <string name="layout_discover_location_in_sidebar_desc">Objevovat má vlastní místo v horní liště.</string>
     <string name="layout_poster_labels">Zobrazit štítky plakátů</string>
     <string name="layout_poster_labels_sub">Zobrazit názvy pod plakáty v řádcích, mřížce a zobrazit vše.</string>
     <string name="layout_addon_name">Zobrazit název doplňku</string>
@@ -2834,4 +2834,6 @@
     <string name="interval_back_to_sources">Zpět na zdroje</string>
     <string name="interval_added_on">Přidáno %1$s</string>
     <string name="interval_on_your_watchlist">Ve tvém seznamu ke zhlédnutí</string>
+    <string name="layout_section_sidebar">Navigace</string>
+    <string name="layout_section_sidebar_desc">Kde se zobrazuje Objevovat.</string>
 </resources>

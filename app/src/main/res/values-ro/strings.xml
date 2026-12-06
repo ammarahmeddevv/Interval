@@ -1088,8 +1088,8 @@
     <string name="layout_hero_catalogs_sub">Selectează unul sau mai multe cataloage pentru secțiunea principală.</string>
     <string name="layout_section_content">Conținut Acasă</string>
     <string name="layout_section_content_desc">Controlează ce apare pe Acasă și în Căutare.</string>
-    <string name="layout_section_sidebar">Bară laterală și navigare</string>
-    <string name="layout_section_sidebar_desc">Stilul barei laterale și unde apare Descoperă.</string>
+    <string name="layout_section_sidebar">Navigare</string>
+    <string name="layout_section_sidebar_desc">Unde apare Descoperă.</string>
     <string name="layout_section_card_depth_desc">Lumină de contur și luciu pe cardurile cu imagini.</string>
     <string name="layout_section_custom_poster_desc">Folosește grafică de la un serviciu extern de postere.</string>
     <string name="layout_collapse_sidebar">Restrânge bara laterală</string>
@@ -1112,8 +1112,8 @@
     <string name="layout_discover_location_dialog_title">Poziție Descoperă</string>
     <string name="layout_discover_location_in_search">Afișează în Căutare</string>
     <string name="layout_discover_location_in_search_desc">Descoperă apare în interiorul filei Căutare.</string>
-    <string name="layout_discover_location_in_sidebar">Afișează în panoul lateral</string>
-    <string name="layout_discover_location_in_sidebar_desc">Descoperă primește propria intrare în panoul lateral.</string>
+    <string name="layout_discover_location_in_sidebar">Afișează în bara de sus</string>
+    <string name="layout_discover_location_in_sidebar_desc">Descoperă are propriul loc în bara de sus.</string>
     <string name="layout_poster_labels">Afișează titluri sub postere</string>
     <string name="layout_poster_labels_sub">Afișează titlurile sub postere în rânduri, grilă și în „Vezi tot”.</string>
     <string name="layout_modern_poster_labels_sub">Afișează titlul și anul sub postere în rândurile din Acasă.</string>

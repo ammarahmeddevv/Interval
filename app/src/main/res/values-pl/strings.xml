@@ -501,8 +501,8 @@
     <string name="layout_trailer_muted_sub_expanded">Wycisz audio zwiastuna w rozszerzonych kartach.</string>
     <string name="layout_trailer_continue_in_details">Kontynuuj zwiastun w szczegółach</string>
     <string name="layout_trailer_continue_in_details_sub">Zwiastun gra dalej po otwarciu strony szczegółów.</string>
-    <string name="layout_section_sidebar">Pasek boczny i nawigacja</string>
-    <string name="layout_section_sidebar_desc">Styl paska bocznego i lokalizacja sekcji Odkrywaj.</string>
+    <string name="layout_section_sidebar">Nawigacja</string>
+    <string name="layout_section_sidebar_desc">Gdzie pojawia się Odkrywaj.</string>
     <string name="layout_section_card_depth_desc">Efekt krawędzi światła i połysku na kartach obrazów.</string>
     <string name="layout_section_custom_poster_desc">Używaj grafik z zewnętrznej usługi plakatów.</string>
     <string name="layout_section_card_style">Karta plakatu</string>
@@ -2431,8 +2431,8 @@
     <string name="layout_discover_location_dialog_title">Lokalizacja Odkrywaj</string>
     <string name="layout_discover_location_in_search">Pokaż w Szukaj</string>
     <string name="layout_discover_location_in_search_desc">Odkrywaj pojawia się w zakładce Szukaj.</string>
-    <string name="layout_discover_location_in_sidebar">Pokaż w panelu bocznym</string>
-    <string name="layout_discover_location_in_sidebar_desc">Odkrywaj ma własny element w panelu bocznym.</string>
+    <string name="layout_discover_location_in_sidebar">Pokaż na górnym pasku</string>
+    <string name="layout_discover_location_in_sidebar_desc">Odkrywaj ma własne miejsce na górnym pasku.</string>
     <string name="library_error_delete_list_failed">Nie udało się usunąć listy</string>
     <string name="library_error_invalid_list">Nieprawidłowa lista</string>
     <string name="library_error_refresh_failed">Nie udało się odświeżyć biblioteki</string>

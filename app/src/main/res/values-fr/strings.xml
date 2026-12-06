@@ -1100,8 +1100,8 @@
     <string name="layout_hero_catalogs_sub">Sélectionner un ou plusieurs catalogues pour le contenu du hero.</string>
     <string name="layout_section_content">Contenu de l’accueil</string>
     <string name="layout_section_content_desc">Contrôler ce qui apparaît dans l’accueil et la recherche.</string>
-    <string name="layout_section_sidebar">Barre latérale et navigation</string>
-    <string name="layout_section_sidebar_desc">Style de la barre latérale et emplacement de Découvrir.</string>
+    <string name="layout_section_sidebar">Navigation</string>
+    <string name="layout_section_sidebar_desc">Où apparaît Découvrir.</string>
     <string name="layout_section_card_depth_desc">Reflet de bordure et brillance sur les cartes d’image.</string>
     <string name="layout_section_custom_poster_desc">Utiliser les visuels d’un service d’affiches externe.</string>
     <string name="layout_collapse_sidebar">Réduire la barre latérale</string>
@@ -1124,8 +1124,8 @@
     <string name="layout_discover_location_dialog_title">Emplacement de Découvrir</string>
     <string name="layout_discover_location_in_search">Afficher dans la recherche</string>
     <string name="layout_discover_location_in_search_desc">Découvrir apparaît dans l’onglet Recherche.</string>
-    <string name="layout_discover_location_in_sidebar">Afficher dans le panneau latéral</string>
-    <string name="layout_discover_location_in_sidebar_desc">Découvrir dispose de son propre élément dans le panneau latéral.</string>
+    <string name="layout_discover_location_in_sidebar">Afficher dans la barre du haut</string>
+    <string name="layout_discover_location_in_sidebar_desc">Découvrir a sa propre place dans la barre du haut.</string>
     <string name="layout_poster_labels">Afficher les titres des affiches</string>
     <string name="layout_poster_labels_sub">Afficher les titres sous les affiches dans les rangées, la grille et la vue complète.</string>
     <string name="layout_modern_poster_labels_sub">Afficher le titre et l’année sous les affiches dans les rangées de l’accueil.</string>

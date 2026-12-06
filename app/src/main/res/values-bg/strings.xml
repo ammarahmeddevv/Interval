@@ -1006,8 +1006,8 @@
     <string name="layout_hero_catalogs_sub">Изберете един или повече каталога за геройско съдържание.</string>
     <string name="layout_section_content">Начално съдържание</string>
     <string name="layout_section_content_desc">Контролирайте какво се показва на началната страница и в търсенето.</string>
-    <string name="layout_section_sidebar">Странична лента и навигация</string>
-    <string name="layout_section_sidebar_desc">Стил на страничната лента и къде се показва Discover.</string>
+    <string name="layout_section_sidebar">Навигация</string>
+    <string name="layout_section_sidebar_desc">Къде се показва Откриване.</string>
     <string name="layout_section_card_depth_desc">Осветление и блясък по ръбовете на картите с изображения.</string>
     <string name="layout_section_custom_poster_desc">Използвайте илюстрации от външна услуга за плакати.</string>
     <string name="layout_collapse_sidebar">Свиване на страничната лента</string>
@@ -1030,8 +1030,8 @@
     <string name="layout_discover_location_dialog_title">Откриване на местоположение</string>
     <string name="layout_discover_location_in_search">Показване в търсенето</string>
     <string name="layout_discover_location_in_search_desc">Discover се показва в раздела „Търсене“.</string>
-    <string name="layout_discover_location_in_sidebar">Показване в страничния панел</string>
-    <string name="layout_discover_location_in_sidebar_desc">Discover получава собствен елемент в страничния панел.</string>
+    <string name="layout_discover_location_in_sidebar">Показване в горната лента</string>
+    <string name="layout_discover_location_in_sidebar_desc">Откриване получава собствено място в горната лента.</string>
     <string name="layout_poster_labels">Показване на етикетите на плакатите</string>
     <string name="layout_poster_labels_sub">Показване на заглавията под авторите в редове, мрежа и „виж всички“.</string>
     <string name="layout_addon_name">Показване на името на добавката</string>

@@ -972,8 +972,8 @@
     <string name="layout_discover_location_dialog_title">发现位置</string>
     <string name="layout_discover_location_in_search">在搜索中显示</string>
     <string name="layout_discover_location_in_search_desc">发现显示在搜索标签内。</string>
-    <string name="layout_discover_location_in_sidebar">在侧边面板显示</string>
-    <string name="layout_discover_location_in_sidebar_desc">发现在侧边面板中有自己的项目。</string>
+    <string name="layout_discover_location_in_sidebar">在顶部栏显示</string>
+    <string name="layout_discover_location_in_sidebar_desc">“发现”在顶部栏有自己的位置。</string>
     <string name="layout_poster_labels">显示海报标签</string>
     <string name="layout_poster_labels_sub">在行、网格和「查看全部」中的海报下方显示标题。</string>
     <string name="layout_addon_name">显示扩展名称</string>
@@ -3228,4 +3228,6 @@
     <string name="interval_back_to_sources">返回来源列表</string>
     <string name="interval_added_on">添加于 %1$s</string>
     <string name="interval_on_your_watchlist">已在你的片单中</string>
+    <string name="layout_section_sidebar">导航</string>
+    <string name="layout_section_sidebar_desc">“发现”显示的位置。</string>
 </resources>

@@ -1029,8 +1029,8 @@
     <string name="layout_hero_catalogs_sub">ヒーローに表示するカタログを1つ以上選択</string>
     <string name="layout_section_content">ホームコンテンツ</string>
     <string name="layout_section_content_desc">ホームと検索に表示するものを制御</string>
-    <string name="layout_section_sidebar">サイドバー &amp; ナビゲーション</string>
-    <string name="layout_section_sidebar_desc">サイドバーのスタイルとディスカバーの場所。</string>
+    <string name="layout_section_sidebar">ナビゲーション</string>
+    <string name="layout_section_sidebar_desc">「見つける」の表示場所。</string>
     <string name="layout_section_card_depth_desc">画像カードのエッジライトと光沢。</string>
     <string name="layout_section_custom_poster_desc">外部ポスターサービスからアートワークを使用。</string>
     <string name="layout_collapse_sidebar">サイドバーを折りたたむ</string>
@@ -1053,8 +1053,8 @@
     <string name="layout_discover_location_dialog_title">ディスカバーの場所</string>
     <string name="layout_discover_location_in_search">検索内に表示</string>
     <string name="layout_discover_location_in_search_desc">ディスカバーが検索タブ内に表示されます。</string>
-    <string name="layout_discover_location_in_sidebar">サイドパネルに表示</string>
-    <string name="layout_discover_location_in_sidebar_desc">ディスカバーがサイドパネルに独自の項目を持ちます。</string>
+    <string name="layout_discover_location_in_sidebar">上部バーに表示</string>
+    <string name="layout_discover_location_in_sidebar_desc">「見つける」が上部バーに専用の項目を持ちます。</string>
     <string name="layout_poster_labels">ポスターラベルを表示</string>
     <string name="layout_poster_labels_sub">行、グリッド、全表示のポスター下にタイトルを表示</string>
     <string name="layout_addon_name">アドオン名を表示</string>

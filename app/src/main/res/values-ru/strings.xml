@@ -2078,8 +2078,8 @@
     <string name="layout_discover_location_dialog_title">Расположение Навигатора</string>
     <string name="layout_discover_location_in_search">Показать в Поиске</string>
     <string name="layout_discover_location_in_search_desc">Навигатор отображается внутри вкладки Поиск.</string>
-    <string name="layout_discover_location_in_sidebar">Показать в боковой панели</string>
-    <string name="layout_discover_location_in_sidebar_desc">Навигатор получает отдельный элемент в боковой панели.</string>
+    <string name="layout_discover_location_in_sidebar">Показывать в верхней панели</string>
+    <string name="layout_discover_location_in_sidebar_desc">«Обзор» получает своё место в верхней панели.</string>
     <string name="layout_section_continue_watching">Продолжить просмотр</string>
     <string name="layout_section_continue_watching_desc">Настройки раздела «Продолжить просмотр».</string>
     <string name="layout_cw_enabled">Показывать «Продолжить просмотр»</string>
@@ -3114,4 +3114,6 @@
     <string name="interval_back_to_sources">Назад к источникам</string>
     <string name="interval_added_on">Добавлено %1$s</string>
     <string name="interval_on_your_watchlist">В вашем списке</string>
+    <string name="layout_section_sidebar">Навигация</string>
+    <string name="layout_section_sidebar_desc">Где показывать «Обзор».</string>
 </resources>

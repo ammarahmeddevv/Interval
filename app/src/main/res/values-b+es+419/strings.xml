@@ -1099,8 +1099,8 @@
     <string name="layout_hero_catalogs_sub">Selecciona uno o más catálogos para el contenido destacado.</string>
     <string name="layout_section_content">Contenido de Inicio</string>
     <string name="layout_section_content_desc">Controla lo que aparece en inicio y búsqueda.</string>
-    <string name="layout_section_sidebar">Barra lateral y navegación</string>
-    <string name="layout_section_sidebar_desc">Estilo de la barra lateral y dónde aparece Descubrir.</string>
+    <string name="layout_section_sidebar">Navegación</string>
+    <string name="layout_section_sidebar_desc">Dónde aparece Descubrir.</string>
     <string name="layout_section_card_depth_desc">Iluminación de los bordes y brillo en las tarjetas de imágenes.</string>
     <string name="layout_section_custom_poster_desc">Usar imágenes de un servicio externo de pósters.</string>
     <string name="layout_collapse_sidebar">Contraer Barra Lateral</string>
@@ -1123,8 +1123,8 @@
     <string name="layout_discover_location_dialog_title">Ubicación de Descubrir</string>
     <string name="layout_discover_location_in_search">Mostrar en Búsqueda</string>
     <string name="layout_discover_location_in_search_desc">Descubrir aparece dentro de la pestaña de Búsqueda.</string>
-    <string name="layout_discover_location_in_sidebar">Mostrar en el panel lateral</string>
-    <string name="layout_discover_location_in_sidebar_desc">Descubrir obtiene su propio elemento en el panel lateral.</string>
+    <string name="layout_discover_location_in_sidebar">Mostrar en la barra superior</string>
+    <string name="layout_discover_location_in_sidebar_desc">Descubrir tiene su propio lugar en la barra superior.</string>
     <string name="layout_poster_labels">Mostrar Etiquetas de Pósteres</string>
     <string name="layout_poster_labels_sub">Mostrar los títulos debajo de los pósteres en filas, cuadrículas y en "ver todo".</string>
     <string name="layout_modern_poster_labels_sub">Muestra el título y el año debajo de los pósteres en las filas de Inicio.</string>

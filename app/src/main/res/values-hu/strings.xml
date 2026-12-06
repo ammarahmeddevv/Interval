@@ -1097,8 +1097,8 @@
     <string name="layout_hero_catalogs_sub">Válassz egy vagy több katalógust a kiemelt tartalomhoz.</string>
     <string name="layout_section_content">Kezdőlap tartalma</string>
     <string name="layout_section_content_desc">A kezdőlapon és a keresőben megjelenő tartalmak vezérlése.</string>
-    <string name="layout_section_sidebar">Oldalsáv és navigáció</string>
-    <string name="layout_section_sidebar_desc">Az oldalsáv stílusa és a Felfedezés helye.</string>
+    <string name="layout_section_sidebar">Navigáció</string>
+    <string name="layout_section_sidebar_desc">Hol jelenjen meg a Felfedezés.</string>
     <string name="layout_section_card_depth_desc">Szegélyfény és csillogás a tartalomképeken.</string>
     <string name="layout_section_custom_poster_desc">Külső szolgáltatástól származó poszterek használata.</string>
     <string name="layout_collapse_sidebar">Oldalsáv összecsukása</string>
@@ -1121,8 +1121,8 @@
     <string name="layout_discover_location_dialog_title">Felfedezés helye</string>
     <string name="layout_discover_location_in_search">Megjelenítés a keresésben</string>
     <string name="layout_discover_location_in_search_desc">A Felfedezés a Keresés lapon jelenik meg.</string>
-    <string name="layout_discover_location_in_sidebar">Megjelenítés az oldalsó panelen</string>
-    <string name="layout_discover_location_in_sidebar_desc">A Felfedezés saját elemet kap az oldalsó panelen.</string>
+    <string name="layout_discover_location_in_sidebar">Megjelenítés a felső sávban</string>
+    <string name="layout_discover_location_in_sidebar_desc">A Felfedezés saját helyet kap a felső sávban.</string>
     <string name="layout_poster_labels">Poszter feliratok megjelenítése</string>
     <string name="layout_poster_labels_sub">Címek megjelenítése a poszterek alatt a sorokban, a rácsban és az Összes megtekintése nézetben.</string>
     <string name="layout_modern_poster_labels_sub">Cím és megjelenési év megjelenítése a poszterek alatt a kezdőlap soraiban.</string>
