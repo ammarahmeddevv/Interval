@@ -58,7 +58,7 @@ private fun editorialRow(id: String, title: String, items: List<MetaPreview>) = 
     catalogId = id,
     catalogName = title,
     type = ContentType.UNKNOWN,
-    rawType = "",
+    rawType = "mixed", // a blank type falls back to "movie" and would add the "movies" title suffix
     items = items,
     hasMore = false
 )

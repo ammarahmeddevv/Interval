@@ -18,6 +18,7 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -28,6 +29,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -73,11 +77,23 @@ fun JournalScreen(
     val favourites by viewModel.favourites.collectAsState()
     var tab by rememberSaveable { mutableStateOf(JournalTab.Diary) }
     val tabFocus = remember { FocusRequester() }
-    // Like Library: the page takes focus once it has loaded, which also closes the top bar.
+    val listState = rememberLazyListState()
+    var opened by rememberSaveable { mutableStateOf<String?>(null) }
+    val rows = remember { RowFocus() }
+    rows.opened = opened
+    rows.onOpened = { opened = it }
+    // Like Library: the page takes focus once it has loaded, which also closes the top bar. Back from
+    // Details lands on the row that was opened; the list comes back scrolled, so the chips may be off screen.
     LaunchedEffect(journal != null) {
-        if (journal != null) runCatching { tabFocus.requestFocus() }
+        if (journal == null) return@LaunchedEffect
+        withFrameNanos { }
+        if (rows.attached && runCatching { rows.requester.requestFocus() }.isSuccess) return@LaunchedEffect
+        listState.scrollToItem(0)
+        withFrameNanos { }
+        runCatching { tabFocus.requestFocus() }
     }
     LazyColumn(
+        state = listState,
         modifier = Modifier.fillMaxSize().background(NuvioTheme.colors.Background),
         contentPadding = PaddingValues(start = NuvioTheme.spacing.xxxl, end = NuvioTheme.spacing.xxxl, top = NuvioTheme.spacing.xl, bottom = NuvioTheme.spacing.xxl),
         verticalArrangement = Arrangement.spacedBy(6.dp)
@@ -116,11 +132,11 @@ fun JournalScreen(
         }
         val loaded = journal ?: return@LazyColumn
         when (tab) {
-            JournalTab.Diary -> diary(loaded.diary, onNavigateToDetail)
-            JournalTab.Ratings -> ratings(loaded, onNavigateToDetail)
-            JournalTab.ToRate -> toRate(loaded.toRate, onNavigateToDetail)
+            JournalTab.Diary -> diary(loaded.diary, rows, onNavigateToDetail)
+            JournalTab.Ratings -> ratings(loaded, rows, onNavigateToDetail)
+            JournalTab.ToRate -> toRate(loaded.toRate, rows, onNavigateToDetail)
             JournalTab.Stats -> {
-                favourites(favourites, onNavigateToDetail)
+                favourites(favourites, rows, onNavigateToDetail)
                 item { Stats(loaded.stats) }
             }
         }
@@ -148,7 +164,7 @@ fun JournalScreen(
     }
 }
 
-private fun LazyListScope.diary(diary: List<DiaryEntry>, onOpen: (String, String, String?) -> Unit) {
+private fun LazyListScope.diary(diary: List<DiaryEntry>, rows: RowFocus, onOpen: (String, String, String?) -> Unit) {
     if (diary.isEmpty()) {
         item { Empty(stringResource(R.string.interval_journal_empty_diary)) }
         return
@@ -164,6 +180,8 @@ private fun LazyListScope.diary(diary: List<DiaryEntry>, onOpen: (String, String
         }
         items(entries, key = { "${it.contentId}:${it.season}:${it.episode}:${it.watchedAt}" }) { entry ->
             JournalRow(
+                rows = rows,
+                rowKey = "${entry.contentId}:${entry.season}:${entry.episode}:${entry.watchedAt}",
                 poster = entry.poster,
                 title = entry.title,
                 detail = listOfNotNull(
@@ -177,7 +195,7 @@ private fun LazyListScope.diary(diary: List<DiaryEntry>, onOpen: (String, String
     }
 }
 
-private fun LazyListScope.favourites(favourites: List<Favourite>, onOpen: (String, String, String?) -> Unit) {
+private fun LazyListScope.favourites(favourites: List<Favourite>, rows: RowFocus, onOpen: (String, String, String?) -> Unit) {
     if (favourites.isEmpty()) {
         item { Empty(stringResource(R.string.interval_journal_favourites_empty)) }
         return
@@ -188,6 +206,8 @@ private fun LazyListScope.favourites(favourites: List<Favourite>, onOpen: (Strin
         }
         items(group, key = { "fav:${it.contentId}" }) { favourite ->
             JournalRow(
+                rows = rows,
+                rowKey = "fav:${favourite.contentId}",
                 poster = favourite.poster,
                 title = favourite.title,
                 detail = favourite.year.orEmpty(),
@@ -198,13 +218,15 @@ private fun LazyListScope.favourites(favourites: List<Favourite>, onOpen: (Strin
     }
 }
 
-private fun LazyListScope.toRate(films: List<DiaryEntry>, onOpen: (String, String, String?) -> Unit) {
+private fun LazyListScope.toRate(films: List<DiaryEntry>, rows: RowFocus, onOpen: (String, String, String?) -> Unit) {
     if (films.isEmpty()) {
         item { Empty(stringResource(R.string.interval_journal_empty_to_rate)) }
         return
     }
     items(films, key = { "rate:${it.contentId}" }) { film ->
         JournalRow(
+            rows = rows,
+            rowKey = "rate:${film.contentId}",
             poster = film.poster,
             title = film.title,
             detail = film.watchedAt.date().format(dayFormat),
@@ -214,13 +236,15 @@ private fun LazyListScope.toRate(films: List<DiaryEntry>, onOpen: (String, Strin
     }
 }
 
-private fun LazyListScope.ratings(journal: Journal, onOpen: (String, String, String?) -> Unit) {
+private fun LazyListScope.ratings(journal: Journal, rows: RowFocus, onOpen: (String, String, String?) -> Unit) {
     if (journal.ratings.isEmpty()) {
         item { Empty(stringResource(R.string.interval_journal_empty_ratings)) }
         return
     }
     items(journal.ratings, key = { "${it.contentId}:${it.season}:${it.episode}:${it.ratedAt}" }) { rating ->
         JournalRow(
+            rows = rows,
+            rowKey = "${rating.contentId}:${rating.season}:${rating.episode}:${rating.ratedAt}",
             poster = rating.posterUrl,
             title = rating.title.orEmpty(),
             detail = listOfNotNull(
@@ -236,14 +260,41 @@ private fun LazyListScope.ratings(journal: Journal, onOpen: (String, String, Str
     }
 }
 
+/** Which row was last opened, so Back from Details can put focus back on it. */
+private class RowFocus {
+    var opened: String? = null
+    var onOpened: (String) -> Unit = {}
+    var attached = false
+    val requester = FocusRequester()
+}
+
 @Composable
-private fun JournalRow(poster: String?, title: String, detail: String, rating: Int?, onClick: () -> Unit) {
+private fun JournalRow(
+    rows: RowFocus,
+    rowKey: String,
+    poster: String?,
+    title: String,
+    detail: String,
+    rating: Int?,
+    onClick: () -> Unit
+) {
+    if (rows.opened == rowKey) {
+        DisposableEffect(rowKey) {
+            rows.attached = true
+            onDispose { rows.attached = false }
+        }
+    }
     LightweightCard(
-        onClick = onClick,
+        onClick = {
+            rows.onOpened(rowKey)
+            onClick()
+        },
         shape = RowShape,
         containerColor = NuvioTheme.colors.BackgroundCard,
         focusedBorder = Border(border = NuvioTheme.focusRing.border(2.dp), shape = RowShape),
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth().then(
+            if (rows.opened == rowKey) Modifier.focusRequester(rows.requester) else Modifier
+        )
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
