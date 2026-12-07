@@ -3572,4 +3572,7 @@
     <string name="interval_stream_show_all">Összes forrás megjelenítése</string>
     <string name="interval_stream_nothing_title">Nem található forrás ehhez a címhez</string>
     <string name="interval_stream_nothing_hint">A bővítményeid nem találtak semmit. Próbáld újra, vagy adj hozzá egy másik streambővítményt.</string>
+    <string name="interval_advanced_extras">Extrák</string>
+    <string name="interval_calendar_tab">Naptár lap</string>
+    <string name="interval_calendar_tab_subtitle">A közelgő epizódok megjelenítése lapként a felső sávban</string>
 </resources>

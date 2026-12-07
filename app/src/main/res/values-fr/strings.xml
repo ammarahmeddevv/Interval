@@ -3607,4 +3607,7 @@
     <string name="interval_stream_show_all">Afficher toutes les sources</string>
     <string name="interval_stream_nothing_title">Aucune source trouvée pour ce titre</string>
     <string name="interval_stream_nothing_hint">Vos modules n\'ont rien trouvé. Réessayez ou ajoutez un autre module de streaming.</string>
+    <string name="interval_advanced_extras">Extras</string>
+    <string name="interval_calendar_tab">Onglet Calendrier</string>
+    <string name="interval_calendar_tab_subtitle">Afficher les prochains épisodes dans un onglet de la barre du haut</string>
 </resources>

@@ -3656,4 +3656,7 @@
     <string name="interval_stream_show_all">عرض كل المصادر</string>
     <string name="interval_stream_nothing_title">لم يُعثر على مصادر لهذا العنوان</string>
     <string name="interval_stream_nothing_hint">لم تجد إضافاتك شيئًا له. حاول مرة أخرى، أو أضف إضافة بث أخرى.</string>
+    <string name="interval_advanced_extras">إضافات</string>
+    <string name="interval_calendar_tab">تبويب التقويم</string>
+    <string name="interval_calendar_tab_subtitle">عرض الحلقات القادمة كتبويب في الشريط العلوي</string>
 </resources>

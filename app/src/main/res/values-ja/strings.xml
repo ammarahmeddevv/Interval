@@ -3442,4 +3442,7 @@
     <string name="interval_stream_show_all">すべてのソースを表示</string>
     <string name="interval_stream_nothing_title">このタイトルのソースが見つかりません</string>
     <string name="interval_stream_nothing_hint">アドオンでは何も見つかりませんでした。もう一度試すか、別のストリームアドオンを追加してください。</string>
+    <string name="interval_advanced_extras">その他</string>
+    <string name="interval_calendar_tab">カレンダータブ</string>
+    <string name="interval_calendar_tab_subtitle">今後のエピソードを上部バーのタブとして表示</string>
 </resources>

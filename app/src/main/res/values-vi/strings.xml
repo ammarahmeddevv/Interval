@@ -3607,4 +3607,7 @@
     <string name="interval_stream_show_all">Hiện tất cả nguồn</string>
     <string name="interval_stream_nothing_title">Không tìm thấy nguồn cho tựa này</string>
     <string name="interval_stream_nothing_hint">Các tiện ích của bạn không tìm thấy gì. Hãy thử lại hoặc thêm một tiện ích phát trực tuyến khác.</string>
+    <string name="interval_advanced_extras">Bổ sung</string>
+    <string name="interval_calendar_tab">Thẻ Lịch</string>
+    <string name="interval_calendar_tab_subtitle">Hiện các tập sắp tới thành một thẻ trên thanh trên cùng</string>
 </resources>

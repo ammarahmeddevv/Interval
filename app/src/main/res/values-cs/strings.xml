@@ -2845,6 +2845,9 @@
     <string name="interval_stream_show_all">Zobrazit všechny zdroje</string>
     <string name="interval_stream_nothing_title">Pro tento titul nebyly nalezeny žádné zdroje</string>
     <string name="interval_stream_nothing_hint">Vaše doplňky nic nenašly. Zkuste to znovu nebo přidejte další doplněk pro streamování.</string>
+    <string name="interval_advanced_extras">Doplňky</string>
+    <string name="interval_calendar_tab">Karta Kalendář</string>
+    <string name="interval_calendar_tab_subtitle">Zobrazit nadcházející epizody jako kartu v horní liště</string>
     <string name="layout_section_sidebar">Navigace</string>
     <string name="layout_section_sidebar_desc">Kde se zobrazuje Objevovat.</string>
 </resources>

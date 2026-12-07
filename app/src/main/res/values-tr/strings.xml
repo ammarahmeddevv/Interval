@@ -3609,4 +3609,7 @@
     <string name="interval_stream_show_all">Tüm kaynakları göster</string>
     <string name="interval_stream_nothing_title">Bu başlık için kaynak bulunamadı</string>
     <string name="interval_stream_nothing_hint">Eklentileriniz bir şey bulamadı. Tekrar deneyin veya başka bir yayın eklentisi ekleyin.</string>
+    <string name="interval_advanced_extras">Ekstralar</string>
+    <string name="interval_calendar_tab">Takvim sekmesi</string>
+    <string name="interval_calendar_tab_subtitle">Yaklaşan bölümleri üst çubukta bir sekme olarak göster</string>
 </resources>

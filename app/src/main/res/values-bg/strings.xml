@@ -3413,4 +3413,7 @@
     <string name="interval_stream_show_all">Покажи всички източници</string>
     <string name="interval_stream_nothing_title">Няма намерени източници за това заглавие</string>
     <string name="interval_stream_nothing_hint">Добавките ви не намериха нищо. Опитайте отново или добавете друга добавка за стрийминг.</string>
+    <string name="interval_advanced_extras">Допълнителни</string>
+    <string name="interval_calendar_tab">Раздел „Календар“</string>
+    <string name="interval_calendar_tab_subtitle">Показване на предстоящите епизоди като раздел в горната лента</string>
 </resources>

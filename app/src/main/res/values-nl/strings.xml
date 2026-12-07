@@ -3582,4 +3582,7 @@
     <string name="interval_stream_show_all">Alle bronnen tonen</string>
     <string name="interval_stream_nothing_title">Geen bronnen gevonden voor deze titel</string>
     <string name="interval_stream_nothing_hint">Je add-ons vonden niets. Probeer het opnieuw of voeg nog een stream-add-on toe.</string>
+    <string name="interval_advanced_extras">Extra\'s</string>
+    <string name="interval_calendar_tab">Tabblad Kalender</string>
+    <string name="interval_calendar_tab_subtitle">Komende afleveringen als tabblad in de bovenste balk tonen</string>
 </resources>

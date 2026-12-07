@@ -3358,4 +3358,7 @@
     <string name="interval_stream_show_all">Rodyti visus šaltinius</string>
     <string name="interval_stream_nothing_title">Šiam pavadinimui šaltinių nerasta</string>
     <string name="interval_stream_nothing_hint">Jūsų priedai nieko nerado. Bandykite dar kartą arba pridėkite kitą srautinio perdavimo priedą.</string>
+    <string name="interval_advanced_extras">Papildomai</string>
+    <string name="interval_calendar_tab">Kalendoriaus skirtukas</string>
+    <string name="interval_calendar_tab_subtitle">Rodyti būsimas serijas kaip skirtuką viršutinėje juostoje</string>
 </resources>

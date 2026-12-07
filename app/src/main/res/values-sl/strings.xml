@@ -2184,6 +2184,9 @@
     <string name="interval_stream_show_all">Prikaži vse vire</string>
     <string name="interval_stream_nothing_title">Za ta naslov ni najdenih virov</string>
     <string name="interval_stream_nothing_hint">Vaši dodatki niso našli ničesar. Poskusite znova ali dodajte še en dodatek za pretakanje.</string>
+    <string name="interval_advanced_extras">Dodatno</string>
+    <string name="interval_calendar_tab">Zavihek Koledar</string>
+    <string name="interval_calendar_tab_subtitle">Prikaži prihajajoče epizode kot zavihek v zgornji vrstici</string>
     <string name="layout_section_sidebar">Navigacija</string>
     <string name="layout_section_sidebar_desc">Kje se prikaže Odkrivanje.</string>
 </resources>

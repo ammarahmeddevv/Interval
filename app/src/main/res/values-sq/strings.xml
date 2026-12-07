@@ -2901,6 +2901,9 @@
     <string name="interval_stream_show_all">Shfaq të gjitha burimet</string>
     <string name="interval_stream_nothing_title">Nuk u gjetën burime për këtë titull</string>
     <string name="interval_stream_nothing_hint">Shtesat tuaja nuk gjetën asgjë. Provoni përsëri ose shtoni një shtesë tjetër transmetimi.</string>
+    <string name="interval_advanced_extras">Shtesa</string>
+    <string name="interval_calendar_tab">Skeda Kalendar</string>
+    <string name="interval_calendar_tab_subtitle">Shfaq episodet e ardhshme si skedë në shiritin e sipërm</string>
     <string name="layout_section_sidebar">Navigimi</string>
     <string name="layout_section_sidebar_desc">Ku shfaqet Zbulo.</string>
 </resources>

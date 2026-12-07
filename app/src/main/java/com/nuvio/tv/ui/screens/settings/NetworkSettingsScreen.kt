@@ -453,6 +453,22 @@ fun AdvancedSettingsContent(
             }
         }
 
+        item(key = "interval_extras") {
+            SettingsGroupCard(
+                modifier = Modifier.fillMaxWidth(),
+                title = stringResource(R.string.interval_advanced_extras)
+            ) {
+                SettingsToggleRow(
+                    title = stringResource(R.string.interval_calendar_tab),
+                    subtitle = stringResource(R.string.interval_calendar_tab_subtitle),
+                    checked = uiState.calendarTabEnabled,
+                    onToggle = {
+                        viewModel.onEvent(AdvancedSettingsEvent.SetCalendarTabEnabled(!uiState.calendarTabEnabled))
+                    }
+                )
+            }
+        }
+
         item(key = "performance_settings") {
             SettingsGroupCard(
                 modifier = Modifier.fillMaxWidth(),

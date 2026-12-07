@@ -3592,4 +3592,7 @@
     <string name="interval_stream_show_all">Arată toate sursele</string>
     <string name="interval_stream_nothing_title">Nu s-au găsit surse pentru acest titlu</string>
     <string name="interval_stream_nothing_hint">Suplimentele tale nu au găsit nimic. Încearcă din nou sau adaugă alt supliment de streaming.</string>
+    <string name="interval_advanced_extras">Extra</string>
+    <string name="interval_calendar_tab">Fila Calendar</string>
+    <string name="interval_calendar_tab_subtitle">Arată episoadele viitoare ca filă în bara de sus</string>
 </resources>

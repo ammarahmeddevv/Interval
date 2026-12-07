@@ -1008,6 +1008,9 @@
     <string name="interval_stream_show_all">सभी सोर्स दिखाएँ</string>
     <string name="interval_stream_nothing_title">इस टाइटल के लिए कोई सोर्स नहीं मिला</string>
     <string name="interval_stream_nothing_hint">आपके ऐडऑन को कुछ नहीं मिला। फिर से कोशिश करें, या कोई और स्ट्रीम ऐडऑन जोड़ें।</string>
+    <string name="interval_advanced_extras">अतिरिक्त</string>
+    <string name="interval_calendar_tab">कैलेंडर टैब</string>
+    <string name="interval_calendar_tab_subtitle">आने वाले एपिसोड को ऊपर की बार में एक टैब के रूप में दिखाएँ</string>
     <string name="layout_section_sidebar">नेविगेशन</string>
     <string name="layout_section_sidebar_desc">डिस्कवर कहाँ दिखे।</string>
     <string name="layout_discover_location_in_sidebar">ऊपर की बार में दिखाएँ</string>

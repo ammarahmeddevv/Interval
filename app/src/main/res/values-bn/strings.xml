@@ -3234,4 +3234,7 @@
     <string name="interval_stream_show_all">সব সোর্স দেখান</string>
     <string name="interval_stream_nothing_title">এই টাইটেলের জন্য কোনো সোর্স পাওয়া যায়নি</string>
     <string name="interval_stream_nothing_hint">আপনার অ্যাডঅনগুলো কিছু পায়নি। আবার চেষ্টা করুন, বা আরেকটি স্ট্রিম অ্যাডঅন যোগ করুন।</string>
+    <string name="interval_advanced_extras">অতিরিক্ত</string>
+    <string name="interval_calendar_tab">ক্যালেন্ডার ট্যাব</string>
+    <string name="interval_calendar_tab_subtitle">আসন্ন পর্বগুলো উপরের বারে একটি ট্যাব হিসেবে দেখান</string>
 </resources>

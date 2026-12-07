@@ -628,6 +628,7 @@ open class MainActivity : ComponentActivity() {
                 }.collectAsState(initial = null)
             }
             val discoverLocation = mainUiPrefs.discoverLocation
+            val calendarTabEnabled by layoutPreferenceDataStore.calendarTabEnabled.collectAsState(initial = false)
 
             NuvioTheme(
                 appTheme = mainUiPrefs.theme,
@@ -1113,12 +1114,12 @@ open class MainActivity : ComponentActivity() {
                         }
                     }
 
-                    val rootRoutes = remember(discoverLocation) {
+                    val rootRoutes = remember(discoverLocation, calendarTabEnabled) {
                         buildSet {
                             add(Screen.Home.route)
                             add(Screen.Search.route)
                             add(Screen.Library.route)
-                            add(Screen.Calendar.route)
+                            if (calendarTabEnabled) add(Screen.Calendar.route)
                             add(Screen.Settings.route)
                             if (discoverLocation == DiscoverLocation.IN_SIDEBAR) {
                                 add(Screen.Discover.route)
@@ -1139,7 +1140,8 @@ open class MainActivity : ComponentActivity() {
                         strNavLibrary,
                         strNavCalendar,
                         strNavSettings,
-                        discoverLocation
+                        discoverLocation,
+                        calendarTabEnabled
                     ) {
                         buildList {
                             add(
@@ -1172,13 +1174,15 @@ open class MainActivity : ComponentActivity() {
                                     iconRes = R.raw.sidebar_library
                                 )
                             )
-                            add(
-                                DrawerItem(
-                                    route = Screen.Calendar.route,
-                                    label = strNavCalendar,
-                                    icon = Icons.Default.CalendarMonth
+                            if (calendarTabEnabled) {
+                                add(
+                                    DrawerItem(
+                                        route = Screen.Calendar.route,
+                                        label = strNavCalendar,
+                                        icon = Icons.Default.CalendarMonth
+                                    )
                                 )
-                            )
+                            }
                             add(
                                 DrawerItem(
                                     route = Screen.Settings.route,

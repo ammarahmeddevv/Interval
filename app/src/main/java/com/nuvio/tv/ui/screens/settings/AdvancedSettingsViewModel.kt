@@ -22,6 +22,7 @@ import kotlinx.coroutines.launch
 
 data class AdvancedSettingsUiState(
     val fastHorizontalNavigationEnabled: Boolean = false,
+    val calendarTabEnabled: Boolean = false,
     val smoothBringIntoViewEnabled: Boolean = true,
     val composeHighlighterEnabled: Boolean = false,
     val playbackIssueReportsEnabled: Boolean = false,
@@ -35,6 +36,7 @@ data class AdvancedSettingsUiState(
 sealed class AdvancedSettingsEvent {
     data class SetUsenet(val configuration: com.nuvio.tv.core.usenet.UsenetConfiguration) : AdvancedSettingsEvent()
     data class SetFastHorizontalNavigationEnabled(val enabled: Boolean) : AdvancedSettingsEvent()
+    data class SetCalendarTabEnabled(val enabled: Boolean) : AdvancedSettingsEvent()
     data class SetSmoothBringIntoViewEnabled(val enabled: Boolean) : AdvancedSettingsEvent()
     data class SetComposeHighlighterEnabled(val enabled: Boolean) : AdvancedSettingsEvent()
     data class SetPlaybackIssueReportsEnabled(val enabled: Boolean) : AdvancedSettingsEvent()
@@ -67,6 +69,11 @@ class AdvancedSettingsViewModel @Inject constructor(
                 rgb565Enabled = imagePerformancePreferences.rgb565Enabled,
                 hardwareBitmapsEnabled = imagePerformancePreferences.hardwareBitmapsEnabled
             )
+        }
+        viewModelScope.launch {
+            layoutPreferenceDataStore.calendarTabEnabled.collectLatest { enabled ->
+                _uiState.update { it.copy(calendarTabEnabled = enabled) }
+            }
         }
         viewModelScope.launch {
             layoutPreferenceDataStore.fastHorizontalNavigationEnabled.collectLatest { enabled ->
@@ -103,6 +110,9 @@ class AdvancedSettingsViewModel @Inject constructor(
     fun onEvent(event: AdvancedSettingsEvent) {
         when (event) {
             is AdvancedSettingsEvent.SetUsenet -> usenetSettings.update(event.configuration)
+            is AdvancedSettingsEvent.SetCalendarTabEnabled -> {
+                viewModelScope.launch { layoutPreferenceDataStore.setCalendarTabEnabled(event.enabled) }
+            }
             is AdvancedSettingsEvent.SetFastHorizontalNavigationEnabled -> {
                 viewModelScope.launch {
                     layoutPreferenceDataStore.setFastHorizontalNavigationEnabled(event.enabled)

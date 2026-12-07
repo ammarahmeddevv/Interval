@@ -1133,6 +1133,9 @@
     <string name="interval_stream_show_all">Vis alle kilder</string>
     <string name="interval_stream_nothing_title">Fant ingen kilder for denne tittelen</string>
     <string name="interval_stream_nothing_hint">Tilleggene dine fant ingenting. Prøv igjen, eller legg til et annet strømmetillegg.</string>
+    <string name="interval_advanced_extras">Ekstra</string>
+    <string name="interval_calendar_tab">Kalender-fane</string>
+    <string name="interval_calendar_tab_subtitle">Vis kommende episoder som en fane i topplinjen</string>
     <string name="layout_section_sidebar">Navigasjon</string>
     <string name="layout_section_sidebar_desc">Hvor Utforsk vises.</string>
     <string name="layout_discover_location_in_sidebar">Vis i topplinjen</string>

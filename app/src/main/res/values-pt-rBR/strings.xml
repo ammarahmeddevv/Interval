@@ -3449,4 +3449,7 @@
     <string name="interval_stream_show_all">Mostrar todas as fontes</string>
     <string name="interval_stream_nothing_title">Nenhuma fonte encontrada para este título</string>
     <string name="interval_stream_nothing_hint">Seus complementos não encontraram nada. Tente de novo ou adicione outro complemento de streaming.</string>
+    <string name="interval_advanced_extras">Extras</string>
+    <string name="interval_calendar_tab">Aba Calendário</string>
+    <string name="interval_calendar_tab_subtitle">Mostrar os próximos episódios como uma aba na barra superior</string>
 </resources>

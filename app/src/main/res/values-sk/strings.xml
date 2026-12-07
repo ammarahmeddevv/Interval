@@ -3621,4 +3621,7 @@
     <string name="interval_stream_show_all">Zobraziť všetky zdroje</string>
     <string name="interval_stream_nothing_title">Pre tento titul sa nenašli žiadne zdroje</string>
     <string name="interval_stream_nothing_hint">Vaše doplnky nič nenašli. Skúste to znova alebo pridajte ďalší doplnok na streamovanie.</string>
+    <string name="interval_advanced_extras">Doplnky</string>
+    <string name="interval_calendar_tab">Karta Kalendár</string>
+    <string name="interval_calendar_tab_subtitle">Zobraziť nadchádzajúce epizódy ako kartu v hornej lište</string>
 </resources>

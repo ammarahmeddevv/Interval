@@ -1502,6 +1502,9 @@
     <string name="interval_stream_show_all">Prikaži sve izvore</string>
     <string name="interval_stream_nothing_title">Nema izvora za ovaj naslov</string>
     <string name="interval_stream_nothing_hint">Vaši dodaci nisu ništa pronašli. Pokušajte ponovo ili dodajte još jedan dodatak za strimanje.</string>
+    <string name="interval_advanced_extras">Dodatno</string>
+    <string name="interval_calendar_tab">Kartica Kalendar</string>
+    <string name="interval_calendar_tab_subtitle">Prikaži nadolazeće epizode kao karticu u gornjoj traci</string>
     <string name="layout_section_sidebar">Navigacija</string>
     <string name="layout_section_sidebar_desc">Gdje se prikazuje Otkrivanje.</string>
     <string name="layout_discover_location_in_sidebar">Prikaži na gornjoj traci</string>

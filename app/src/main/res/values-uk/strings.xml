@@ -2742,6 +2742,9 @@
     <string name="interval_stream_show_all">Показати всі джерела</string>
     <string name="interval_stream_nothing_title">Джерел для цієї назви не знайдено</string>
     <string name="interval_stream_nothing_hint">Ваші доповнення нічого не знайшли. Спробуйте ще раз або додайте інше доповнення для стримінгу.</string>
+    <string name="interval_advanced_extras">Додатково</string>
+    <string name="interval_calendar_tab">Вкладка «Календар»</string>
+    <string name="interval_calendar_tab_subtitle">Показувати майбутні серії окремою вкладкою у верхній панелі</string>
     <string name="layout_section_sidebar">Навігація</string>
     <string name="layout_section_sidebar_desc">Де показувати «Огляд».</string>
 </resources>

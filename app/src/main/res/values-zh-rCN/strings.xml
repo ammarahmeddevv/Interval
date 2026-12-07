@@ -3239,6 +3239,9 @@
     <string name="interval_stream_show_all">显示全部来源</string>
     <string name="interval_stream_nothing_title">没有找到这部作品的来源</string>
     <string name="interval_stream_nothing_hint">你的插件什么也没找到。请重试，或添加另一个串流插件。</string>
+    <string name="interval_advanced_extras">附加功能</string>
+    <string name="interval_calendar_tab">日历标签页</string>
+    <string name="interval_calendar_tab_subtitle">在顶部栏中以标签页显示即将播出的剧集</string>
     <string name="layout_section_sidebar">导航</string>
     <string name="layout_section_sidebar_desc">“发现”显示的位置。</string>
 </resources>

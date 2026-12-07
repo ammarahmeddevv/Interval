@@ -3595,4 +3595,7 @@
     <string name="interval_stream_show_all">Mostra tutte le fonti</string>
     <string name="interval_stream_nothing_title">Nessuna fonte trovata per questo titolo</string>
     <string name="interval_stream_nothing_hint">I tuoi componenti non hanno trovato nulla. Riprova o aggiungi un altro componente di streaming.</string>
+    <string name="interval_advanced_extras">Extra</string>
+    <string name="interval_calendar_tab">Scheda Calendario</string>
+    <string name="interval_calendar_tab_subtitle">Mostra i prossimi episodi come scheda nella barra in alto</string>
 </resources>

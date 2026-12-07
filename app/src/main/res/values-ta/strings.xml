@@ -2269,6 +2269,9 @@
     <string name="interval_stream_show_all">எல்லா மூலங்களையும் காட்டு</string>
     <string name="interval_stream_nothing_title">இந்தத் தலைப்புக்கு மூலங்கள் கிடைக்கவில்லை</string>
     <string name="interval_stream_nothing_hint">உங்கள் ஆட்-ஆன்களுக்கு எதுவும் கிடைக்கவில்லை. மீண்டும் முயற்சிக்கவும், அல்லது வேறு ஸ்ட்ரீம் ஆட்-ஆனைச் சேர்க்கவும்.</string>
+    <string name="interval_advanced_extras">கூடுதல்</string>
+    <string name="interval_calendar_tab">நாட்காட்டி தாவல்</string>
+    <string name="interval_calendar_tab_subtitle">வரவிருக்கும் எபிசோடுகளை மேல் பட்டியில் ஒரு தாவலாகக் காட்டு</string>
     <string name="layout_section_sidebar">வழிசெலுத்தல்</string>
     <string name="layout_section_sidebar_desc">கண்டறி எங்கே தோன்றும்.</string>
 </resources>

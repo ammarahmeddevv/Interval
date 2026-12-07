@@ -3675,4 +3675,7 @@
     <string name="interval_stream_show_all">Pokaż wszystkie źródła</string>
     <string name="interval_stream_nothing_title">Nie znaleziono źródeł dla tego tytułu</string>
     <string name="interval_stream_nothing_hint">Twoje dodatki niczego nie znalazły. Spróbuj ponownie lub dodaj inny dodatek do streamingu.</string>
+    <string name="interval_advanced_extras">Dodatki</string>
+    <string name="interval_calendar_tab">Karta Kalendarz</string>
+    <string name="interval_calendar_tab_subtitle">Pokazuj nadchodzące odcinki jako kartę na górnym pasku</string>
 </resources>

@@ -3562,4 +3562,7 @@
     <string name="interval_stream_show_all">Mostrar todas as fontes</string>
     <string name="interval_stream_nothing_title">Nenhuma fonte encontrada para este título</string>
     <string name="interval_stream_nothing_hint">Os seus extras não encontraram nada. Tente novamente ou adicione outro extra de streaming.</string>
+    <string name="interval_advanced_extras">Extras</string>
+    <string name="interval_calendar_tab">Separador Calendário</string>
+    <string name="interval_calendar_tab_subtitle">Mostrar os próximos episódios como um separador na barra superior</string>
 </resources>

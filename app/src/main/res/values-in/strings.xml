@@ -3489,4 +3489,7 @@
     <string name="interval_stream_show_all">Tampilkan semua sumber</string>
     <string name="interval_stream_nothing_title">Tidak ada sumber untuk judul ini</string>
     <string name="interval_stream_nothing_hint">Add-on Anda tidak menemukan apa pun. Coba lagi, atau tambahkan add-on streaming lain.</string>
+    <string name="interval_advanced_extras">Ekstra</string>
+    <string name="interval_calendar_tab">Tab Kalender</string>
+    <string name="interval_calendar_tab_subtitle">Tampilkan episode mendatang sebagai tab di bilah atas</string>
 </resources>

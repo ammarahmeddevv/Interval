@@ -2710,6 +2710,9 @@
     <string name="interval_stream_show_all">Vis alle kilder</string>
     <string name="interval_stream_nothing_title">Ingen kilder fundet til denne titel</string>
     <string name="interval_stream_nothing_hint">Dine tilføjelser fandt intet. Prøv igen, eller tilføj en anden stream-tilføjelse.</string>
+    <string name="interval_advanced_extras">Ekstra</string>
+    <string name="interval_calendar_tab">Fanen Kalender</string>
+    <string name="interval_calendar_tab_subtitle">Vis kommende afsnit som en fane i topbjælken</string>
     <string name="layout_section_sidebar">Navigation</string>
     <string name="layout_section_sidebar_desc">Hvor Udforsk vises.</string>
 </resources>
