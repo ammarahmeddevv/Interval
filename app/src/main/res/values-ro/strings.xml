@@ -3601,4 +3601,5 @@
     <string name="interval_addon_answered_in">A răspuns în %1$d ms</string>
     <string name="interval_addon_not_responding">Nu răspunde</string>
     <string name="interval_player_speed">Viteză</string>
+    <string name="interval_rating_kept_on_tv">Păstrată pentru acest profil pe acest televizor</string>
 </resources>

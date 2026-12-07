@@ -1,6 +1,7 @@
 package com.nuvio.tv.core.tracking
 
 import com.nuvio.tv.core.profile.ProfileManager
+import com.nuvio.tv.data.local.LocalRatingsStore
 import com.nuvio.tv.data.local.TraktSettingsDataStore
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -31,10 +32,12 @@ interface TrackingRatingProvider {
 
 data class TrackingRatingState(
     val provider: TrackingProviderId? = null,
-    val rating: Double? = null
+    val rating: Double? = null,
+    /** No tracking service rates this title, so the rating is kept for the profile on this TV. */
+    val isLocal: Boolean = false
 ) {
     val isAvailable: Boolean
-        get() = provider != null
+        get() = provider != null || isLocal
 }
 
 @Singleton
@@ -42,7 +45,8 @@ class TrackingRatings @Inject constructor(
     providers: Set<@JvmSuppressWildcards TrackingRatingProvider>,
     private val trackingProviders: TrackingProviderRegistry,
     private val settings: TraktSettingsDataStore,
-    private val profiles: ProfileManager
+    private val profiles: ProfileManager,
+    private val local: LocalRatingsStore
 ) {
     private val providersById = providers.associateBy(TrackingRatingProvider::providerId)
     private val recent = MutableStateFlow<Map<String, Double?>>(emptyMap())
@@ -51,13 +55,14 @@ class TrackingRatings @Inject constructor(
 
     fun observe(media: TrackingMediaReference): Flow<TrackingRatingState> =
         combine(
-            listOf(source, recent) +
+            listOf(source, recent, local.ratings) +
                 trackingProviders.providers().map(TrackingProvider::isAuthenticated) +
                 providersById.values.map(TrackingRatingProvider::changes)
         ) { current(media) }.distinctUntilChanged()
 
     fun current(media: TrackingMediaReference): TrackingRatingState {
-        val provider = provider(media) ?: return TrackingRatingState()
+        val provider = provider(media)
+            ?: return TrackingRatingState(rating = local.rating(media)?.toDouble(), isLocal = true)
         val key = media.ratingKey(provider.providerId)
         val stored = provider.rating(media)
         val overrides = recent.value
@@ -72,7 +77,7 @@ class TrackingRatings @Inject constructor(
 
     suspend fun rate(media: TrackingMediaReference, rating: Int?): Boolean = withContext(NonCancellable) {
         require(rating == null || rating in 1..MAX)
-        val provider = provider(media) ?: return@withContext false
+        val provider = provider(media) ?: return@withContext runCatching { local.rate(media, rating) }.isSuccess
         val saved = try {
             provider.rate(profiles.activeProfileId.value, media, rating).isComplete
         } catch (error: CancellationException) {

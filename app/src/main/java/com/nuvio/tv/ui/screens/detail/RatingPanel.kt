@@ -147,7 +147,7 @@ internal fun RatingPanel(
         )
         Spacer(modifier = Modifier.height(16.dp))
         Text(
-            text = stringResource(R.string.rating_syncs_to, provider),
+            text = if (state.isLocal) stringResource(R.string.interval_rating_kept_on_tv) else stringResource(R.string.rating_syncs_to, provider),
             style = MaterialTheme.typography.bodySmall,
             color = NuvioTheme.colors.TextTertiary,
             textAlign = TextAlign.Center

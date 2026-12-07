@@ -1142,6 +1142,7 @@
     <string name="interval_addon_answered_in">Svarte på %1$d ms</string>
     <string name="interval_addon_not_responding">Svarer ikke</string>
     <string name="interval_player_speed">Hastighet</string>
+    <string name="interval_rating_kept_on_tv">Lagres for denne profilen på denne TV-en</string>
     <string name="layout_section_sidebar">Navigasjon</string>
     <string name="layout_section_sidebar_desc">Hvor Utforsk vises.</string>
     <string name="layout_discover_location_in_sidebar">Vis i topplinjen</string>

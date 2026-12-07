@@ -3134,6 +3134,7 @@
     <string name="interval_addon_answered_in">Ответ за %1$d мс</string>
     <string name="interval_addon_not_responding">Не отвечает</string>
     <string name="interval_player_speed">Скорость</string>
+    <string name="interval_rating_kept_on_tv">Хранится для этого профиля на этом телевизоре</string>
     <string name="layout_section_sidebar">Навигация</string>
     <string name="layout_section_sidebar_desc">Где показывать «Обзор».</string>
 </resources>

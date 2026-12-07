@@ -3187,6 +3187,7 @@
     <string name="interval_addon_answered_in">Odgovorio za %1$d ms</string>
     <string name="interval_addon_not_responding">Ne odgovara</string>
     <string name="interval_player_speed">Brzina</string>
+    <string name="interval_rating_kept_on_tv">Čuva se za ovaj profil na ovom TV-u</string>
     <string name="layout_section_sidebar">Navigacija</string>
     <string name="layout_section_sidebar_desc">Gde se prikazuje Otkrivanje.</string>
 </resources>

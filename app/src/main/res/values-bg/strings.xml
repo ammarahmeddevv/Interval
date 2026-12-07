@@ -3422,4 +3422,5 @@
     <string name="interval_addon_answered_in">Отговори за %1$d ms</string>
     <string name="interval_addon_not_responding">Не отговаря</string>
     <string name="interval_player_speed">Скорост</string>
+    <string name="interval_rating_kept_on_tv">Пази се за този профил на този телевизор</string>
 </resources>

@@ -3513,4 +3513,5 @@
     <string name="interval_addon_answered_in">Απάντησε σε %1$d ms</string>
     <string name="interval_addon_not_responding">Δεν αποκρίνεται</string>
     <string name="interval_player_speed">Ταχύτητα</string>
+    <string name="interval_rating_kept_on_tv">Αποθηκεύεται για αυτό το προφίλ σε αυτή την τηλεόραση</string>
 </resources>

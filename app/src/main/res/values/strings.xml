@@ -3652,4 +3652,5 @@
     <string name="interval_addon_answered_in">Answered in %1$d ms</string>
     <string name="interval_addon_not_responding">Not responding</string>
     <string name="interval_player_speed">Speed</string>
+    <string name="interval_rating_kept_on_tv">Kept for this profile on this TV</string>
 </resources>

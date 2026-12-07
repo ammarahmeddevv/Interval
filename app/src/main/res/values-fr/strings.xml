@@ -3616,4 +3616,5 @@
     <string name="interval_addon_answered_in">Réponse en %1$d ms</string>
     <string name="interval_addon_not_responding">Ne répond pas</string>
     <string name="interval_player_speed">Vitesse</string>
+    <string name="interval_rating_kept_on_tv">Conservée pour ce profil sur ce téléviseur</string>
 </resources>

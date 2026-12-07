@@ -2751,6 +2751,7 @@
     <string name="interval_addon_answered_in">Відповідь за %1$d мс</string>
     <string name="interval_addon_not_responding">Не відповідає</string>
     <string name="interval_player_speed">Швидкість</string>
+    <string name="interval_rating_kept_on_tv">Зберігається для цього профілю на цьому телевізорі</string>
     <string name="layout_section_sidebar">Навігація</string>
     <string name="layout_section_sidebar_desc">Де показувати «Огляд».</string>
 </resources>

@@ -3448,4 +3448,5 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="interval_addon_answered_in">Respondió en %1$d ms</string>
     <string name="interval_addon_not_responding">No responde</string>
     <string name="interval_player_speed">Velocidad</string>
+    <string name="interval_rating_kept_on_tv">Se guarda para este perfil en este televisor</string>
 </resources>

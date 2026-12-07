@@ -3498,4 +3498,5 @@
     <string name="interval_addon_answered_in">Merespons dalam %1$d ms</string>
     <string name="interval_addon_not_responding">Tidak merespons</string>
     <string name="interval_player_speed">Kecepatan</string>
+    <string name="interval_rating_kept_on_tv">Disimpan untuk profil ini di TV ini</string>
 </resources>

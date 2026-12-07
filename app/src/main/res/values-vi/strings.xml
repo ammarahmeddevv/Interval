@@ -3616,4 +3616,5 @@
     <string name="interval_addon_answered_in">Phản hồi trong %1$d ms</string>
     <string name="interval_addon_not_responding">Không phản hồi</string>
     <string name="interval_player_speed">Tốc độ</string>
+    <string name="interval_rating_kept_on_tv">Lưu cho hồ sơ này trên TV này</string>
 </resources>

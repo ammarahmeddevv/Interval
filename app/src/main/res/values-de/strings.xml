@@ -2291,6 +2291,7 @@
     <string name="interval_addon_answered_in">Antwort in %1$d ms</string>
     <string name="interval_addon_not_responding">Antwortet nicht</string>
     <string name="interval_player_speed">Tempo</string>
+    <string name="interval_rating_kept_on_tv">Für dieses Profil auf diesem Fernseher gespeichert</string>
     <string name="layout_section_sidebar">Navigation</string>
     <string name="layout_section_sidebar_desc">Wo Entdecken erscheint.</string>
 </resources>

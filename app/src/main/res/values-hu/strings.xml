@@ -3581,4 +3581,5 @@
     <string name="interval_addon_answered_in">Válaszidő: %1$d ms</string>
     <string name="interval_addon_not_responding">Nem válaszol</string>
     <string name="interval_player_speed">Sebesség</string>
+    <string name="interval_rating_kept_on_tv">Ehhez a profilhoz mentve ezen a tévén</string>
 </resources>
