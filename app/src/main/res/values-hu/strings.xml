@@ -3628,6 +3628,7 @@
     <string name="interval_history_episodes">Megnézett epizódok: %1$d, utoljára %2$s</string>
     <string name="interval_stream_copy_link">Link másolása</string>
     <string name="interval_stream_link_copied">Link másolva</string>
+    <string name="interval_source_played_last">Legutóbb ezt játszottad</string>
     <string name="interval_nav_movies">Filmek</string>
     <string name="interval_nav_shows">Sorozatok</string>
     <string name="interval_addon_answered_in">Válaszidő: %1$d ms</string>

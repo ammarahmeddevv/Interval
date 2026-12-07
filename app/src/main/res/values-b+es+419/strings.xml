@@ -3656,6 +3656,7 @@
     <string name="interval_history_episodes">Episodios vistos: %1$d, el último el %2$s</string>
     <string name="interval_stream_copy_link">Copiar enlace</string>
     <string name="interval_stream_link_copied">Enlace copiado</string>
+    <string name="interval_source_played_last">Reproducido la última vez</string>
     <string name="interval_nav_movies">Películas</string>
     <string name="interval_nav_shows">Series</string>
     <string name="interval_addon_answered_in">Respondió en %1$d ms</string>

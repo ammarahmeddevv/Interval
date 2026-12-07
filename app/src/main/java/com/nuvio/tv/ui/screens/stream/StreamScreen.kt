@@ -518,6 +518,7 @@ fun StreamScreen(
                     onRefresh = { viewModel.onEvent(StreamScreenEvent.OnRefresh) },
                     sharedStream = sharedStream,
                     partySource = partySource,
+                    lastUsedLink = uiState.lastUsedLink,
                     onSharedStreamSelected = { stream ->
                         scope.coroutineLaunch {
                             val playbackInfo = viewModel.resolveStreamForPlayback(
@@ -836,6 +837,7 @@ private fun RightStreamSection(
     onRefresh: () -> Unit,
     sharedStream: SharedStream?,
     partySource: PartySource?,
+    lastUsedLink: com.nuvio.tv.data.local.CachedStreamLink? = null,
     onSharedStreamSelected: (Stream) -> Unit,
     onStreamSelected: (Stream) -> Unit,
     focusedStreamIndex: Int,
@@ -1033,6 +1035,7 @@ private fun RightStreamSection(
                                 streams = streams,
                                 sharedStream = sharedStream,
                                 partySource = partySource,
+                                lastUsedLink = lastUsedLink,
                                 onSharedStreamSelected = onSharedStreamSelected,
                                 onStreamSelected = onStreamSelected,
                                 focusedStreamIndex = focusedStreamIndex,
@@ -1186,6 +1189,7 @@ private fun StreamsList(
     streams: List<Stream>,
     sharedStream: SharedStream?,
     partySource: PartySource?,
+    lastUsedLink: com.nuvio.tv.data.local.CachedStreamLink? = null,
     onSharedStreamSelected: (Stream) -> Unit,
     onStreamSelected: (Stream) -> Unit,
     focusedStreamIndex: Int = 0,
@@ -1231,6 +1235,7 @@ private fun StreamsList(
     val sharedFocusRequester = remember { FocusRequester() }
     var sharedCardHasFocus by remember { mutableStateOf(false) }
     val partySourceLabel = stringResource(R.string.party_source)
+    val lastUsedLabel = stringResource(R.string.interval_source_played_last)
 
     var focusedStreamKey by remember { mutableStateOf<String?>(null) }
     val prevStreamKeysRef = remember { mutableStateOf(streamKeys) }
@@ -1403,7 +1408,8 @@ private fun StreamsList(
                     showAddonLogo = showAddonLogo,
                     badgePlacement = badgePlacement,
                     reserveBadgeSpace = hasBadgeRules && stream.badges.isEmpty(),
-                    label = partySourceLabel.takeIf { isPartySource },
+                    label = partySourceLabel.takeIf { isPartySource }
+                        ?: lastUsedLabel.takeIf { index == 0 && lastUsedLink?.let { matchesLastUsed(stream, it) } == true },
                     onClick = { onStreamSelected(stream) },
                     onLongClick = { streamDetails = stream },
                     focusRequester = when {

@@ -3677,6 +3677,7 @@
     <string name="interval_history_episodes">Pozreté diely: %1$d, naposledy %2$s</string>
     <string name="interval_stream_copy_link">Kopírovať odkaz</string>
     <string name="interval_stream_link_copied">Odkaz skopírovaný</string>
+    <string name="interval_source_played_last">Prehrané minule</string>
     <string name="interval_nav_movies">Filmy</string>
     <string name="interval_nav_shows">Seriály</string>
     <string name="interval_addon_answered_in">Odpoveď za %1$d ms</string>

@@ -50,6 +50,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.launch
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
@@ -78,6 +79,10 @@ class StreamRepositoryImpl @Inject constructor(
 
     override fun setLocalPluginSearchPaused(paused: Boolean) {
         localPluginSearchPaused.value = paused
+    }
+
+    private companion object Timeouts {
+        const val ADDON_STREAM_TIMEOUT_MS = 12_000L
     }
 
     private enum class StreamFailureKind {
@@ -315,8 +320,16 @@ class StreamRepositoryImpl @Inject constructor(
                 streamAddons.forEach { addon ->
                     launch {
                         try {
-                            val streamsResult = getStreamsFromAddon(addon, type, videoId)
+                            // Spec 4.7: one slow addon must not hold the picker; it shows as timed out.
+                            val streamsResult = withTimeoutOrNull(ADDON_STREAM_TIMEOUT_MS) {
+                                getStreamsFromAddon(addon, type, videoId)
+                            }
                             when (streamsResult) {
+                                null -> attemptedFailures += StreamAttemptFailure(
+                                    addonName = addon.displayName,
+                                    kind = StreamFailureKind.REQUEST_FAILED,
+                                    detail = context.getString(com.nuvio.tv.R.string.stream_error_detail_addon_timeout)
+                                )
                                 is NetworkResult.Success -> {
                                     if (streamsResult.data.isNotEmpty()) {
                                         val namedStreams = streamsResult.data.map {

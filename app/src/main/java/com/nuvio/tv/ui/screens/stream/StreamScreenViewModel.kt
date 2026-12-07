@@ -269,7 +269,7 @@ class StreamScreenViewModel @Inject constructor(
                             )
                         }
                         val updatedAllStreams = updatedAddonStreams.flatMap { it.streams }
-                        val fullFiltered = groupStreamsByProvider(visibleStreams(updatedAllStreams, state))
+                        val fullFiltered = orderedStreams(updatedAllStreams, state)
                         streamFilterFullList = fullFiltered
                         val pageEnd = state.filteredStreams.size
                             .coerceAtLeast(STREAM_FILTER_PAGE_SIZE.coerceAtMost(fullFiltered.size))
@@ -292,6 +292,10 @@ class StreamScreenViewModel @Inject constructor(
     }
 
     init {
+        viewModelScope.launch {
+            val last = runCatching { streamLinkCacheDataStore.getValid(streamCacheKey, LAST_USED_SOURCE_MAX_AGE_MS) }.getOrNull()
+            if (last != null) refilter { it.copy(lastUsedLink = last) }
+        }
         viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
             // Links kept by earlier versions still hold their indexer's API key: take it out.
             runCatching {
@@ -717,7 +721,7 @@ class StreamScreenViewModel @Inject constructor(
                     resolvedAutoPlayTarget = true
                 }
 
-                val fullFiltered = groupStreamsByProvider(visibleStreams(allStreams, _uiState.value))
+                val fullFiltered = orderedStreams(allStreams, _uiState.value)
                 streamFilterFullList = fullFiltered
                 val currentPageSize = _uiState.value.filteredStreams.size
                 val isFirstLoad = currentPageSize == 0
@@ -826,7 +830,7 @@ class StreamScreenViewModel @Inject constructor(
                                 val updatedAllStreams = updatedGroups.flatMap { addonStreams ->
                                     addonStreams.streams
                                 }
-                                val fullFiltered = groupStreamsByProvider(visibleStreams(updatedAllStreams, state))
+                                val fullFiltered = orderedStreams(updatedAllStreams, state)
                                 streamFilterFullList = fullFiltered
                                 val pageEnd = state.filteredStreams.size
                                     .coerceAtLeast(STREAM_FILTER_PAGE_SIZE.coerceAtMost(fullFiltered.size))
@@ -1352,7 +1356,7 @@ class StreamScreenViewModel @Inject constructor(
         streamFilterExpandJob?.cancel()
         updateUiStateIfChanged { old ->
             val state = change(old)
-            val fullFiltered = groupStreamsByProvider(visibleStreams(state.allStreams, state))
+            val fullFiltered = orderedStreams(state.allStreams, state)
             streamFilterFullList = fullFiltered
             val paginatedStreams = if (fullFiltered.size > STREAM_FILTER_PAGE_SIZE) {
                 fullFiltered.subList(0, STREAM_FILTER_PAGE_SIZE)
@@ -1364,6 +1368,10 @@ class StreamScreenViewModel @Inject constructor(
     }
 
     /** The sources the chosen addon chip and quality chips leave. */
+    /** The visible sources grouped by provider, with the release played last time first. */
+    private fun orderedStreams(all: List<Stream>, state: StreamScreenUiState): List<Stream> =
+        lastUsedFirst(groupStreamsByProvider(visibleStreams(all, state)), state.lastUsedLink)
+
     private fun visibleStreams(all: List<Stream>, state: StreamScreenUiState): List<Stream> {
         val addon = state.selectedAddonFilter
         return StreamQualityFilter.apply(if (addon == null) all else all.filter { it.addonName == addon }, state.qualityFilters)

@@ -7,6 +7,8 @@ import com.nuvio.tv.ui.components.SourceChipStatus
 
 data class StreamScreenUiState(
     val isLoading: Boolean = true,
+    /** This title's last-played link, so its release can be put first and labelled. */
+    val lastUsedLink: com.nuvio.tv.data.local.CachedStreamLink? = null,
     val isDirectAutoPlayFlow: Boolean = false,
     val showDirectAutoPlayOverlay: Boolean = false,
     val autoPlayDecided: Boolean = false,

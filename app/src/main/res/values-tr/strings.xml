@@ -3665,6 +3665,7 @@
     <string name="interval_history_episodes">İzlenen bölüm: %1$d, sonuncusu %2$s</string>
     <string name="interval_stream_copy_link">Bağlantıyı kopyala</string>
     <string name="interval_stream_link_copied">Bağlantı kopyalandı</string>
+    <string name="interval_source_played_last">Geçen sefer oynatıldı</string>
     <string name="interval_nav_movies">Filmler</string>
     <string name="interval_nav_shows">Diziler</string>
     <string name="interval_addon_answered_in">%1$d ms içinde yanıt verdi</string>

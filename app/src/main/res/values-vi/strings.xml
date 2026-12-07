@@ -3663,6 +3663,7 @@
     <string name="interval_history_episodes">Số tập đã xem: %1$d, gần nhất %2$s</string>
     <string name="interval_stream_copy_link">Sao chép liên kết</string>
     <string name="interval_stream_link_copied">Đã sao chép liên kết</string>
+    <string name="interval_source_played_last">Đã phát lần trước</string>
     <string name="interval_nav_movies">Phim</string>
     <string name="interval_nav_shows">Chương trình</string>
     <string name="interval_addon_answered_in">Phản hồi trong %1$d ms</string>

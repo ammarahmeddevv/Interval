@@ -2240,6 +2240,7 @@
     <string name="interval_history_episodes">Ogledane epizode: %1$d, zadnja %2$s</string>
     <string name="interval_stream_copy_link">Kopiraj povezavo</string>
     <string name="interval_stream_link_copied">Povezava kopirana</string>
+    <string name="interval_source_played_last">Predvajano zadnjič</string>
     <string name="interval_nav_movies">Filmi</string>
     <string name="interval_nav_shows">Serije</string>
     <string name="interval_addon_answered_in">Odgovor v %1$d ms</string>

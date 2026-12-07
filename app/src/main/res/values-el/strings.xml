@@ -3560,6 +3560,7 @@
     <string name="interval_history_episodes">Επεισόδια που είδες: %1$d, τελευταίο στις %2$s</string>
     <string name="interval_stream_copy_link">Αντιγραφή συνδέσμου</string>
     <string name="interval_stream_link_copied">Ο σύνδεσμος αντιγράφηκε</string>
+    <string name="interval_source_played_last">Παίχτηκε την προηγούμενη φορά</string>
     <string name="interval_nav_movies">Ταινίες</string>
     <string name="interval_nav_shows">Σειρές</string>
     <string name="interval_addon_answered_in">Απάντησε σε %1$d ms</string>

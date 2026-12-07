@@ -3638,6 +3638,7 @@
     <string name="interval_history_episodes">Afleveringen gezien: %1$d, laatst op %2$s</string>
     <string name="interval_stream_copy_link">Link kopiëren</string>
     <string name="interval_stream_link_copied">Link gekopieerd</string>
+    <string name="interval_source_played_last">Vorige keer afgespeeld</string>
     <string name="interval_nav_movies">Films</string>
     <string name="interval_nav_shows">Series</string>
     <string name="interval_addon_answered_in">Antwoord in %1$d ms</string>

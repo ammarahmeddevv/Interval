@@ -2798,6 +2798,7 @@
     <string name="interval_history_episodes">Переглянуто серій: %1$d, остання %2$s</string>
     <string name="interval_stream_copy_link">Копіювати посилання</string>
     <string name="interval_stream_link_copied">Посилання скопійовано</string>
+    <string name="interval_source_played_last">Відтворювалося минулого разу</string>
     <string name="interval_nav_movies">Фільми</string>
     <string name="interval_nav_shows">Серіали</string>
     <string name="interval_addon_answered_in">Відповідь за %1$d мс</string>

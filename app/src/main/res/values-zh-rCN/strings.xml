@@ -3295,6 +3295,7 @@
     <string name="interval_history_episodes">已看 %1$d 集，最近一次是 %2$s</string>
     <string name="interval_stream_copy_link">复制链接</string>
     <string name="interval_stream_link_copied">链接已复制</string>
+    <string name="interval_source_played_last">上次播放</string>
     <string name="interval_nav_movies">电影</string>
     <string name="interval_nav_shows">剧集</string>
     <string name="interval_addon_answered_in">%1$d 毫秒内响应</string>

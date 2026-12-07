@@ -3701,6 +3701,7 @@
     <string name="interval_history_episodes">%1$d episodes watched, last on %2$s</string>
     <string name="interval_stream_copy_link">Copy link</string>
     <string name="interval_stream_link_copied">Link copied</string>
+    <string name="interval_source_played_last">Played last time</string>
     <string name="interval_nav_movies">Movies</string>
     <string name="interval_nav_shows">Shows</string>
     <string name="interval_addon_answered_in">Answered in %1$d ms</string>
