@@ -972,6 +972,8 @@ fun MetaDetailsScreen(
                     detailImdbRatingsVisibility = uiState.detailImdbRatingsVisibility,
                     isMovieWatched = uiState.isMovieWatched,
                     isMovieWatchedPending = uiState.isMovieWatchedPending,
+                    ratingPrompt = uiState.ratingPrompt,
+                    onRatingPromptHandled = { viewModel.onEvent(MetaDetailsEvent.OnRatingPromptHandled) },
                     moreLikeThis = uiState.moreLikeThis,
                     moreLikeThisSource = uiState.moreLikeThisSource,
                     posterCardCornerRadiusDp = posterCardCornerRadiusDp,
@@ -1324,6 +1326,8 @@ private fun MetaDetailsContent(
     detailImdbRatingsVisibility: DetailImdbRatingsVisibility,
     isMovieWatched: Boolean,
     isMovieWatchedPending: Boolean,
+    ratingPrompt: Boolean = false,
+    onRatingPromptHandled: () -> Unit = {},
     moreLikeThis: List<MetaPreview>,
     moreLikeThisSource: MoreLikeThisSource?,
     posterCardCornerRadiusDp: Int = 12,
@@ -1503,6 +1507,11 @@ private fun MetaDetailsContent(
     var showRatingDialog by rememberSaveable(meta.id) { mutableStateOf(false) }
     val titleRatingMedia = remember(meta) { meta.ratingReference() }
     val titleRatingState by rememberRatingState(titleRatingMedia)
+    LaunchedEffect(ratingPrompt) {
+        if (!ratingPrompt) return@LaunchedEffect
+        if (titleRatingState.isAvailable && titleRatingState.rating == null) showRatingDialog = true
+        onRatingPromptHandled()
+    }
     var showSynopsisOverlay by rememberSaveable(meta.id) { mutableStateOf(false) }
     var showRandomEpisodeOverlay by rememberSaveable(meta.id) { mutableStateOf(false) }
     var randomEpisodePlaybackPending by rememberSaveable(meta.id) { mutableStateOf(false) }

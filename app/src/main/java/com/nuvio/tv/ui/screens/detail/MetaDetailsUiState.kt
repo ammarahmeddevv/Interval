@@ -62,6 +62,8 @@ data class MetaDetailsUiState(
     val removalConfirmations: List<TrackingMembershipRemovalConfirmation> = emptyList(),
     val isMovieWatched: Boolean = false,
     val isMovieWatchedPending: Boolean = false,
+    /** Spec 4.9: the film just became watched here (finished in the player or marked), so offer a rating once. */
+    val ratingPrompt: Boolean = false,
     val watchedEpisodes: Set<Pair<Int, Int>> = emptySet(),
     /**
      * The episodes the running rewatch of this item has covered, empty when no run is open. The
@@ -142,6 +144,7 @@ sealed class MetaDetailsEvent {
     data object OnRemovalConfirmed : MetaDetailsEvent()
     data object OnRemovalCancelled : MetaDetailsEvent()
     data class OnShowMessage(val message: String, val isError: Boolean) : MetaDetailsEvent()
+    data object OnRatingPromptHandled : MetaDetailsEvent()
     data object OnClearMessage : MetaDetailsEvent()
     data object OnLifecyclePause : MetaDetailsEvent()
 }

@@ -452,6 +452,7 @@ class MetaDetailsViewModel @Inject constructor(
             MetaDetailsEvent.OnRemovalConfirmed -> confirmPickerRemoval()
             MetaDetailsEvent.OnRemovalCancelled -> cancelPickerRemoval()
             is MetaDetailsEvent.OnShowMessage -> showMessage(event.message, event.isError)
+            MetaDetailsEvent.OnRatingPromptHandled -> _uiState.update { it.copy(ratingPrompt = false) }
             MetaDetailsEvent.OnClearMessage -> clearMessage()
             MetaDetailsEvent.OnLifecyclePause -> handleLifecyclePause()
         }
@@ -679,6 +680,8 @@ class MetaDetailsViewModel @Inject constructor(
         }
     }
 
+    private var lastMovieWatched: Triple<String, String?, Boolean>? = null
+
     @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
     private fun observeMovieWatched() {
         if (isSeriesLikeType(itemType)) return
@@ -687,13 +690,16 @@ class MetaDetailsViewModel @Inject constructor(
                 _uiState.map { it.meta?.imdbId?.takeIf { id -> id != cid && id.isNotBlank() } }
                     .distinctUntilChanged()
                     .flatMapLatest { videoId ->
-                        watchProgressRepository.isWatched(cid, videoId = videoId)
+                        watchProgressRepository.isWatched(cid, videoId = videoId).map { Triple(cid, videoId, it) }
                     }
             }
                 .distinctUntilChanged()
-                .collectLatest { watched ->
+                .collectLatest { (cid, videoId, watched) ->
+                // Only a change seen for the same ids counts; the first answer for an id is just the state it was in.
+                val becameWatched = shouldPromptRating(lastMovieWatched, cid to videoId, watched)
+                lastMovieWatched = Triple(cid, videoId, watched)
                 _uiState.update { state ->
-                    if (state.isMovieWatched == watched) state else state.copy(isMovieWatched = watched)
+                    state.copy(isMovieWatched = watched, ratingPrompt = state.ratingPrompt || becameWatched)
                 }
             }
         }
@@ -3552,3 +3558,10 @@ class MetaDetailsViewModel @Inject constructor(
         nextToWatchJob?.cancel()
     }
 }
+
+/** True when the same title's watched state went from false to true, not on the first answer for it. */
+internal fun shouldPromptRating(
+    last: Triple<String, String?, Boolean>?,
+    ids: Pair<String, String?>,
+    watched: Boolean
+): Boolean = watched && last != null && last.first == ids.first && last.second == ids.second && !last.third
