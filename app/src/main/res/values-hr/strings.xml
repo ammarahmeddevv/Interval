@@ -3558,4 +3558,8 @@
     <string name="interval_back_to_sources">Natrag na izvore</string>
     <string name="interval_added_on">Dodano %1$s</string>
     <string name="interval_on_your_watchlist">Na tvojem popisu za gledanje</string>
+    <string name="interval_profile_continue">Nastavi: %1$s</string>
+    <string name="interval_stop_watching_title">Prekinuti gledanje?</string>
+    <string name="interval_stop_watching_message">Interval pamti gdje si stao pa možeš nastaviti odavde.</string>
+    <string name="interval_stop_watching_confirm">Prekini</string>
 </resources>

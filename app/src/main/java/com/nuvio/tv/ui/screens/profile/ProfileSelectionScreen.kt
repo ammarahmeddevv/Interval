@@ -263,6 +263,7 @@ fun ProfileSelectionScreen(
     }
     val focusedProfile = profiles.firstOrNull { it.id == focusedProfileId }
     val profileThemes by viewModel.profileThemes.collectAsState()
+    val continueTitles by viewModel.continueTitles.collectAsState()
     val focusedBrandWordmarkRes = remember(focusedProfileId, profileThemes) {
         val pid = focusedProfileId ?: return@remember null
         val theme = profileThemes[pid]
@@ -412,6 +413,7 @@ fun ProfileSelectionScreen(
                     avatarImageUrlsById = avatarImageUrlsById,
                     brandWordmarkRes = focusedBrandWordmarkRes,
                     profileThemes = profileThemes,
+                    continueTitles = continueTitles,
                     onProfileFocused = onProfileFocusedChange,
                     onProfileSelected = { profile ->
                         if (isManagementMode) {
@@ -914,6 +916,7 @@ private fun ProfileSelectionMainContent(
     avatarImageUrlsById: Map<String, String>,
     brandWordmarkRes: Int? = null,
     profileThemes: Map<Int, com.nuvio.tv.domain.model.AppTheme> = emptyMap(),
+    continueTitles: Map<Int, String> = emptyMap(),
     onProfileFocused: (UserProfile?) -> Unit,
     onProfileSelected: (UserProfile) -> Unit,
     onProfileLongPress: (UserProfile) -> Unit,
@@ -964,6 +967,7 @@ private fun ProfileSelectionMainContent(
             profilePinEnabled = profilePinEnabled,
             avatarImageUrlsById = avatarImageUrlsById,
             profileThemes = profileThemes,
+            continueTitles = continueTitles,
             onProfileFocused = onProfileFocused,
             onProfileSelected = onProfileSelected,
             onProfileLongPress = onProfileLongPress,
@@ -991,6 +995,7 @@ internal fun ProfileGrid(
     profilePinEnabled: Map<Int, Boolean>,
     avatarImageUrlsById: Map<String, String>,
     profileThemes: Map<Int, com.nuvio.tv.domain.model.AppTheme> = emptyMap(),
+    continueTitles: Map<Int, String> = emptyMap(),
     onProfileFocused: (UserProfile?) -> Unit,
     onProfileSelected: (UserProfile) -> Unit,
     onProfileLongPress: (UserProfile) -> Unit,
@@ -1057,6 +1062,7 @@ internal fun ProfileGrid(
                         enabled = enabled,
                         compact = useCompactCards,
                         profileTheme = profileThemes[profile.id],
+                        continueTitle = continueTitles[profile.id],
                         onFocused = {
                             lastFocusedIndex = index
                             onProfileFocused(profile)
@@ -1100,6 +1106,7 @@ private fun ProfileCard(
     enabled: Boolean,
     compact: Boolean,
     profileTheme: com.nuvio.tv.domain.model.AppTheme? = null,
+    continueTitle: String? = null,
     onFocused: () -> Unit,
     onClick: () -> Unit,
     onLongPress: () -> Unit
@@ -1285,6 +1292,19 @@ private fun ProfileCard(
                     letterSpacing = 0.8.sp
                 )
             }
+        }
+
+        if (continueTitle != null) {
+            Text(
+                text = stringResource(R.string.interval_profile_continue, continueTitle),
+                color = NuvioTheme.colors.TextSecondary,
+                fontSize = if (compact) 12.sp else 13.sp,
+                lineHeight = if (compact) 15.sp else 17.sp,
+                textAlign = TextAlign.Center,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.width(if (compact) ProfileSelectionSpacing.CompactCardWidth else ProfileSelectionSpacing.CardWidth)
+            )
         }
     }
 }

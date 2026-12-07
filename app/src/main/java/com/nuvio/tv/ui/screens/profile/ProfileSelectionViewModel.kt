@@ -51,10 +51,26 @@ class ProfileSelectionViewModel @Inject constructor(
     private val profileBackgroundRepository: ProfileBackgroundRepository,
     memberAccessRepository: MemberAccessRepository,
     private val profileLockStateDataStore: ProfileLockStateDataStore,
-    private val themeDataStore: com.nuvio.tv.data.local.ThemeDataStore
+    private val themeDataStore: com.nuvio.tv.data.local.ThemeDataStore,
+    private val watchProgressPreferences: com.nuvio.tv.data.local.WatchProgressPreferences
 ) : ViewModel() {
     val activeProfileId: StateFlow<Int> = profileManager.activeProfileId
     val profiles: StateFlow<List<UserProfile>> = profileManager.profiles
+
+    /**
+     * Spec 4.2: each profile's latest unfinished title, "The Bear S3 E4", keyed by profile id.
+     * shortcut: reads the profile's synced local progress, so a Trakt-only history isn't shown; read the provider if that matters.
+     */
+    val continueTitles: StateFlow<Map<Int, String>> = profiles
+        .flatMapLatest { list ->
+            if (list.isEmpty()) return@flatMapLatest flowOf(emptyMap())
+            combine(list.map { profile ->
+                watchProgressPreferences.observeAllProgress(profile.id).map { progress ->
+                    profile.id to progress.filter { it.isInProgress() }.maxByOrNull { it.lastWatched }?.let(::continueTitle)
+                }
+            }) { pairs -> pairs.mapNotNull { (id, title) -> title?.let { id to it } }.toMap() }
+        }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
 
     val canAddProfile: Boolean
         get() = profileManager.canCreateProfile
@@ -333,4 +349,11 @@ class ProfileSelectionViewModel @Inject constructor(
             onComplete(result)
         }
     }
+}
+
+internal fun continueTitle(progress: com.nuvio.tv.domain.model.WatchProgress): String? {
+    val name = progress.name.takeIf { it.isNotBlank() } ?: return null
+    val season = progress.season
+    val episode = progress.episode
+    return if (season != null && episode != null) "$name S$season E$episode" else name
 }

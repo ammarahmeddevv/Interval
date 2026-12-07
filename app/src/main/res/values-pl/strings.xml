@@ -3664,4 +3664,8 @@
     <string name="interval_back_to_sources">Wróć do źródeł</string>
     <string name="interval_added_on">Dodano %1$s</string>
     <string name="interval_on_your_watchlist">Na twojej liście do obejrzenia</string>
+    <string name="interval_profile_continue">Kontynuuj: %1$s</string>
+    <string name="interval_stop_watching_title">Przestać oglądać?</string>
+    <string name="interval_stop_watching_message">Interval zapamięta miejsce, więc wrócisz do niego później.</string>
+    <string name="interval_stop_watching_confirm">Zatrzymaj</string>
 </resources>

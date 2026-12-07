@@ -3584,4 +3584,8 @@
     <string name="interval_back_to_sources">Torna alle fonti</string>
     <string name="interval_added_on">Aggiunto il %1$s</string>
     <string name="interval_on_your_watchlist">Nella tua watchlist</string>
+    <string name="interval_profile_continue">Continua: %1$s</string>
+    <string name="interval_stop_watching_title">Interrompere la visione?</string>
+    <string name="interval_stop_watching_message">Interval ricorda il punto, così puoi riprendere da qui.</string>
+    <string name="interval_stop_watching_confirm">Interrompi</string>
 </resources>

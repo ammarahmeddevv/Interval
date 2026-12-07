@@ -3223,4 +3223,8 @@
     <string name="interval_back_to_sources">সোর্সে ফিরে যান</string>
     <string name="interval_added_on">যোগ করা হয়েছে %1$s</string>
     <string name="interval_on_your_watchlist">আপনার ওয়াচলিস্টে</string>
+    <string name="interval_profile_continue">চালিয়ে যান: %1$s</string>
+    <string name="interval_stop_watching_title">দেখা বন্ধ করবেন?</string>
+    <string name="interval_stop_watching_message">Interval আপনার জায়গা মনে রাখে, পরে এখান থেকেই দেখতে পারবেন।</string>
+    <string name="interval_stop_watching_confirm">বন্ধ করুন</string>
 </resources>

@@ -3632,4 +3632,8 @@
     <string name="interval_back_to_sources">Back to sources</string>
     <string name="interval_added_on">Added %1$s</string>
     <string name="interval_on_your_watchlist">On your watchlist</string>
+    <string name="interval_profile_continue">Continue: %1$s</string>
+    <string name="interval_stop_watching_title">Stop watching?</string>
+    <string name="interval_stop_watching_message">Interval keeps your place, so you can pick up from here.</string>
+    <string name="interval_stop_watching_confirm">Stop</string>
 </resources>

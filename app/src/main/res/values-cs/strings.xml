@@ -2834,6 +2834,10 @@
     <string name="interval_back_to_sources">Zpět na zdroje</string>
     <string name="interval_added_on">Přidáno %1$s</string>
     <string name="interval_on_your_watchlist">Ve tvém seznamu ke zhlédnutí</string>
+    <string name="interval_profile_continue">Pokračovat: %1$s</string>
+    <string name="interval_stop_watching_title">Přestat sledovat?</string>
+    <string name="interval_stop_watching_message">Interval si pamatuje, kde jsi skončil, takže můžeš pokračovat odsud.</string>
+    <string name="interval_stop_watching_confirm">Zastavit</string>
     <string name="layout_section_sidebar">Navigace</string>
     <string name="layout_section_sidebar_desc">Kde se zobrazuje Objevovat.</string>
 </resources>

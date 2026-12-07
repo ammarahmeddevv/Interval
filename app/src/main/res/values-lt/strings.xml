@@ -3347,4 +3347,8 @@
     <string name="interval_back_to_sources">Atgal į šaltinius</string>
     <string name="interval_added_on">Pridėta %1$s</string>
     <string name="interval_on_your_watchlist">Tavo žiūrėjimo sąraše</string>
+    <string name="interval_profile_continue">Tęsti: %1$s</string>
+    <string name="interval_stop_watching_title">Nustoti žiūrėti?</string>
+    <string name="interval_stop_watching_message">Interval įsimena vietą, todėl galėsi tęsti nuo čia.</string>
+    <string name="interval_stop_watching_confirm">Sustabdyti</string>
 </resources>

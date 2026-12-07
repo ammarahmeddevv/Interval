@@ -2258,6 +2258,10 @@
     <string name="interval_back_to_sources">மூலங்களுக்குத் திரும்பு</string>
     <string name="interval_added_on">%1$s அன்று சேர்க்கப்பட்டது</string>
     <string name="interval_on_your_watchlist">உங்கள் பார்வைப் பட்டியலில்</string>
+    <string name="interval_profile_continue">தொடர்க: %1$s</string>
+    <string name="interval_stop_watching_title">பார்ப்பதை நிறுத்தவா?</string>
+    <string name="interval_stop_watching_message">Interval உங்கள் இடத்தை நினைவில் வைக்கும், இங்கிருந்தே தொடரலாம்.</string>
+    <string name="interval_stop_watching_confirm">நிறுத்து</string>
     <string name="layout_section_sidebar">வழிசெலுத்தல்</string>
     <string name="layout_section_sidebar_desc">கண்டறி எங்கே தோன்றும்.</string>
 </resources>

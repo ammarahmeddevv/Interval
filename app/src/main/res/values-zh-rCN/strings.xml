@@ -3228,6 +3228,10 @@
     <string name="interval_back_to_sources">返回来源列表</string>
     <string name="interval_added_on">添加于 %1$s</string>
     <string name="interval_on_your_watchlist">已在你的片单中</string>
+    <string name="interval_profile_continue">继续观看：%1$s</string>
+    <string name="interval_stop_watching_title">停止观看？</string>
+    <string name="interval_stop_watching_message">Interval 会记住播放位置，下次可从这里继续。</string>
+    <string name="interval_stop_watching_confirm">停止</string>
     <string name="layout_section_sidebar">导航</string>
     <string name="layout_section_sidebar_desc">“发现”显示的位置。</string>
 </resources>

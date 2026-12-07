@@ -3610,4 +3610,8 @@
     <string name="interval_back_to_sources">Späť na zdroje</string>
     <string name="interval_added_on">Pridané %1$s</string>
     <string name="interval_on_your_watchlist">V tvojom zozname na pozretie</string>
+    <string name="interval_profile_continue">Pokračovať: %1$s</string>
+    <string name="interval_stop_watching_title">Prestať pozerať?</string>
+    <string name="interval_stop_watching_message">Interval si pamätá, kde si skončil, takže môžeš pokračovať odtiaľto.</string>
+    <string name="interval_stop_watching_confirm">Zastaviť</string>
 </resources>

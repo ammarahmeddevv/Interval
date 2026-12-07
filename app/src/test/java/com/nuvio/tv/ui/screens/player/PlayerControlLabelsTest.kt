@@ -26,3 +26,13 @@ class PlayerControlLabelsTest {
         assertNull(PlayerControlLabels.subtitle(state.copy(selectedSubtitleTrackIndex = -1)))
     }
 }
+
+class StopWatchingConfirmTest {
+    @Test
+    fun `asks only when more than five minutes are left on demand`() {
+        org.junit.Assert.assertTrue(shouldConfirmStopWatching(false, 100 * 60_000L, 10 * 60_000L))
+        org.junit.Assert.assertFalse(shouldConfirmStopWatching(false, 100 * 60_000L, 96 * 60_000L))
+        org.junit.Assert.assertFalse(shouldConfirmStopWatching(true, 100 * 60_000L, 0L))
+        org.junit.Assert.assertFalse(shouldConfirmStopWatching(false, 0L, 0L))
+    }
+}

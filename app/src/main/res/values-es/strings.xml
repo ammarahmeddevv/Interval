@@ -3428,4 +3428,8 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="interval_back_to_sources">Volver a las fuentes</string>
     <string name="interval_added_on">Añadida el %1$s</string>
     <string name="interval_on_your_watchlist">En tu lista</string>
+    <string name="interval_profile_continue">Continuar: %1$s</string>
+    <string name="interval_stop_watching_title">¿Dejar de ver?</string>
+    <string name="interval_stop_watching_message">Interval guarda tu sitio para que sigas desde aquí.</string>
+    <string name="interval_stop_watching_confirm">Detener</string>
 </resources>

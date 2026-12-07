@@ -263,6 +263,7 @@ fun PlayerScreen(
     var subtitleTimingConsumeNextConfirmKeyUp by remember { mutableStateOf(false) }
     var reportCodeVisible by remember { mutableStateOf(false) }
     var exitDispatched by remember { mutableStateOf(false) }
+    var showStopConfirm by remember { mutableStateOf(false) }
     var externalHandoffInProgress by remember { mutableStateOf(false) }
     val autoPlayEnabledForBack = playerBackTreatsSkipAsAutoPlay(
         streamAutoPlayMode = uiState.streamAutoPlayMode,
@@ -424,12 +425,30 @@ fun PlayerScreen(
         } else if (uiState.showControls) {
             viewModel.hideControls()
         } else {
-            exitPlayer()
+            val timeline = viewModel.playbackTimeline.value
+            if (shouldConfirmStopWatching(timeline.isLive, timeline.duration, timeline.currentPosition)) {
+                showStopConfirm = true
+            } else {
+                exitPlayer()
+            }
         }
     }
 
     BackHandler {
         handleBackPress()
+    }
+
+    if (showStopConfirm) {
+        com.nuvio.tv.ui.screens.party.ConfirmDialog(
+            title = stringResource(R.string.interval_stop_watching_title),
+            message = stringResource(R.string.interval_stop_watching_message),
+            confirmLabel = stringResource(R.string.interval_stop_watching_confirm),
+            onConfirm = {
+                showStopConfirm = false
+                exitPlayer()
+            },
+            onDismiss = { showStopConfirm = false }
+        )
     }
 
     LaunchedEffect(
@@ -4794,3 +4813,7 @@ private fun PlayerBufferingIndicator(
         }
     }
 }
+
+/** Spec 4.8: a second Back asks "Stop watching?" only when more than 5 minutes are left. */
+internal fun shouldConfirmStopWatching(isLive: Boolean, durationMs: Long, positionMs: Long): Boolean =
+    !isLive && durationMs > 0L && durationMs - positionMs > 5 * 60_000L

@@ -3167,6 +3167,10 @@
     <string name="interval_back_to_sources">Nazad na izvore</string>
     <string name="interval_added_on">Dodato %1$s</string>
     <string name="interval_on_your_watchlist">Na tvojoj listi za gledanje</string>
+    <string name="interval_profile_continue">Nastavi: %1$s</string>
+    <string name="interval_stop_watching_title">Prekinuti gledanje?</string>
+    <string name="interval_stop_watching_message">Interval pamti gde si stao, pa možeš da nastaviš odavde.</string>
+    <string name="interval_stop_watching_confirm">Prekini</string>
     <string name="layout_section_sidebar">Navigacija</string>
     <string name="layout_section_sidebar_desc">Gde se prikazuje Otkrivanje.</string>
 </resources>

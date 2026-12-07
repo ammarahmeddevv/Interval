@@ -2731,6 +2731,10 @@
     <string name="interval_back_to_sources">Назад до джерел</string>
     <string name="interval_added_on">Додано %1$s</string>
     <string name="interval_on_your_watchlist">У вашому списку перегляду</string>
+    <string name="interval_profile_continue">Продовжити: %1$s</string>
+    <string name="interval_stop_watching_title">Припинити перегляд?</string>
+    <string name="interval_stop_watching_message">Interval запам’ятає місце, і ви продовжите звідси.</string>
+    <string name="interval_stop_watching_confirm">Зупинити</string>
     <string name="layout_section_sidebar">Навігація</string>
     <string name="layout_section_sidebar_desc">Де показувати «Огляд».</string>
 </resources>

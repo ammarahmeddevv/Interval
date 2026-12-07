@@ -3431,4 +3431,8 @@
     <string name="interval_back_to_sources">ソースに戻る</string>
     <string name="interval_added_on">%1$sに追加</string>
     <string name="interval_on_your_watchlist">ウォッチリストに追加済み</string>
+    <string name="interval_profile_continue">続きから: %1$s</string>
+    <string name="interval_stop_watching_title">視聴をやめますか？</string>
+    <string name="interval_stop_watching_message">Interval が再生位置を保存するので、ここから続きを再生できます。</string>
+    <string name="interval_stop_watching_confirm">停止</string>
 </resources>
