@@ -2238,6 +2238,7 @@
     <string name="interval_home_from_watchlist">S tvojega seznama za ogled</string>
     <string name="interval_home_because_you_gave">Ker si dal %1$s %2$s★</string>
     <string name="interval_home_offline">Brez povezave, prikazani so shranjeni rezultati</string>
+    <string name="interval_home_load_timeout">Katalogi se nalagajo predolgo. Preveri povezavo in dodatke.</string>
     <string name="interval_history_watched">Ogledal si si %1$s</string>
     <string name="interval_history_episodes">Ogledane epizode: %1$d, zadnja %2$s</string>
     <string name="interval_stream_copy_link">Kopiraj povezavo</string>

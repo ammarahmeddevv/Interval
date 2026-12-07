@@ -3293,6 +3293,7 @@
     <string name="interval_home_from_watchlist">來自你的待看清單</string>
     <string name="interval_home_because_you_gave">因為你給了《%1$s》%2$s★</string>
     <string name="interval_home_offline">離線，正在顯示已儲存的結果</string>
+    <string name="interval_home_load_timeout">目錄載入時間過長。請檢查網路連線和外掛程式。</string>
     <string name="interval_history_watched">你於 %1$s 看過</string>
     <string name="interval_history_episodes">已看 %1$d 集，最近一次是 %2$s</string>
     <string name="interval_stream_copy_link">複製連結</string>

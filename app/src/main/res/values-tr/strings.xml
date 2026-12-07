@@ -3663,6 +3663,7 @@
     <string name="interval_home_from_watchlist">İzleme listenden</string>
     <string name="interval_home_because_you_gave">%1$s için %2$s★ verdiğin için</string>
     <string name="interval_home_offline">Çevrimdışı, kayıtlı sonuçlar gösteriliyor</string>
+    <string name="interval_home_load_timeout">Kataloglar çok uzun sürede yükleniyor. Bağlantını ve eklentilerini kontrol et.</string>
     <string name="interval_history_watched">%1$s tarihinde izledin</string>
     <string name="interval_history_episodes">İzlenen bölüm: %1$d, sonuncusu %2$s</string>
     <string name="interval_stream_copy_link">Bağlantıyı kopyala</string>

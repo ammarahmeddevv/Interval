@@ -3179,6 +3179,7 @@
     <string name="interval_home_from_watchlist">Из списка к просмотру</string>
     <string name="interval_home_because_you_gave">Потому что вы поставили %1$s %2$s★</string>
     <string name="interval_home_offline">Нет сети, показаны сохранённые результаты</string>
+    <string name="interval_home_load_timeout">Каталоги загружаются слишком долго. Проверьте подключение и аддоны.</string>
     <string name="interval_history_watched">Вы смотрели %1$s</string>
     <string name="interval_history_episodes">Просмотрено серий: %1$d, последняя %2$s</string>
     <string name="interval_stream_copy_link">Копировать ссылку</string>

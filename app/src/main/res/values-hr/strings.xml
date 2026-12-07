@@ -3623,6 +3623,7 @@
     <string name="interval_home_from_watchlist">S tvoje liste za gledanje</string>
     <string name="interval_home_because_you_gave">Zato što si dao %1$s %2$s★</string>
     <string name="interval_home_offline">Izvan mreže, prikazani su spremljeni rezultati</string>
+    <string name="interval_home_load_timeout">Katalozi se predugo učitavaju. Provjeri vezu i dodatke.</string>
     <string name="interval_history_watched">Gledao si ovo %1$s</string>
     <string name="interval_history_episodes">Gledanih epizoda: %1$d, posljednja %2$s</string>
     <string name="interval_stream_copy_link">Kopiraj poveznicu</string>

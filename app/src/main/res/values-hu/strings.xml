@@ -3626,6 +3626,7 @@
     <string name="interval_home_from_watchlist">A megnézendő listádról</string>
     <string name="interval_home_because_you_gave">Mert %2$s★-ot adtál ennek: %1$s</string>
     <string name="interval_home_offline">Offline, mentett találatok láthatók</string>
+    <string name="interval_home_load_timeout">A katalógusok túl lassan töltődnek. Ellenőrizd a kapcsolatot és a kiegészítőket.</string>
     <string name="interval_history_watched">Megnézted ekkor: %1$s</string>
     <string name="interval_history_episodes">Megnézett epizódok: %1$d, utoljára %2$s</string>
     <string name="interval_stream_copy_link">Link másolása</string>

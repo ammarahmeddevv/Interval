@@ -70,6 +70,9 @@ private data class HomePosterOptionsTarget(
 
 private const val HOME_STABLE_GATE_TIMEOUT_MS = 5_000L
 
+/** Spec 5.3: no loader spins longer than this; it turns into an error with Retry. */
+private const val HOME_LOAD_TIMEOUT_MS = 12_000L
+
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
 fun HomeScreen(
@@ -247,9 +250,19 @@ fun HomeScreen(
         (uiState.continueWatchingEnabled && uiState.continueWatchingItems.isNotEmpty()) ||
         uiState.heroItems.isNotEmpty() ||
         hasCollectionContent
+    val stuckLoading = uiState.isLoading && !hasAnyContent
+    var loadAttempt by remember { mutableStateOf(0) }
+    var loadTimedOut by remember { mutableStateOf(false) }
+    LaunchedEffect(stuckLoading, loadAttempt) {
+        loadTimedOut = false
+        if (stuckLoading) {
+            delay(HOME_LOAD_TIMEOUT_MS)
+            loadTimedOut = true
+        }
+    }
     val showStartupLoader = when {
         !uiState.layoutPreferencesReady -> true
-        uiState.isLoading && !hasAnyContent -> true
+        uiState.isLoading && !hasAnyContent -> !loadTimedOut
         uiState.error == noAddonsError && uiState.catalogRows.isEmpty() -> !homeStableGateReleased
         uiState.error == noCatalogAddonsError && uiState.catalogRows.isEmpty() && !hasCollectionContent && !hasHeroContent -> !homeStableGateReleased
         uiState.error != null && uiState.catalogRows.isEmpty() -> false
@@ -281,7 +294,15 @@ fun HomeScreen(
             }
 
             uiState.isLoading && !hasAnyContent -> {
-                Unit
+                if (loadTimedOut) {
+                    ErrorState(
+                        message = stringResource(R.string.interval_home_load_timeout),
+                        onRetry = {
+                            loadAttempt++
+                            viewModel.onEvent(HomeEvent.OnRetry)
+                        }
+                    )
+                }
             }
 
             uiState.error == noAddonsError && uiState.catalogRows.isEmpty() -> {
