@@ -2322,6 +2322,7 @@
     <string name="interval_journal_favourites_empty">ஒரு படம் அல்லது தொடரில் ♥ அழுத்தி இங்கே பொருத்துங்கள். ஒவ்வொன்றிலும் நான்கு.</string>
     <string name="interval_home_from_watchlist">உங்கள் பார்வைப் பட்டியலிலிருந்து</string>
     <string name="interval_home_because_you_gave">நீங்கள் %1$s-க்கு %2$s★ கொடுத்ததால்</string>
+    <string name="interval_home_offline">ஆஃப்லைன், சேமித்த முடிவுகள் காட்டப்படுகின்றன</string>
     <string name="interval_history_watched">நீங்கள் இதை %1$s அன்று பார்த்தீர்கள்</string>
     <string name="interval_history_episodes">பார்த்த எபிசோடுகள்: %1$d, கடைசியாக %2$s</string>
     <string name="interval_stream_copy_link">இணைப்பை நகலெடு</string>

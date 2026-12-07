@@ -2335,6 +2335,7 @@
     <string name="interval_journal_favourites_empty">Drücke ♥ bei einem Film oder einer Serie, um sie hier anzuheften. Je vier.</string>
     <string name="interval_home_from_watchlist">Von deiner Merkliste</string>
     <string name="interval_home_because_you_gave">Weil du %1$s %2$s★ gegeben hast</string>
+    <string name="interval_home_offline">Offline, gespeicherte Ergebnisse werden angezeigt</string>
     <string name="interval_history_watched">Du hast das am %1$s gesehen</string>
     <string name="interval_history_episodes">Gesehene Folgen: %1$d, zuletzt am %2$s</string>
     <string name="interval_stream_copy_link">Link kopieren</string>

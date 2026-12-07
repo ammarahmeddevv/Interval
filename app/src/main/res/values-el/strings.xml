@@ -3557,6 +3557,7 @@
     <string name="interval_journal_favourites_empty">Πάτησε ♥ σε μια ταινία ή σειρά για να την καρφιτσώσεις εδώ. Τέσσερις από το καθένα.</string>
     <string name="interval_home_from_watchlist">Από τη λίστα παρακολούθησής σου</string>
     <string name="interval_home_because_you_gave">Επειδή έδωσες στο %1$s %2$s★</string>
+    <string name="interval_home_offline">Εκτός σύνδεσης, εμφανίζονται αποθηκευμένα αποτελέσματα</string>
     <string name="interval_history_watched">Το είδες στις %1$s</string>
     <string name="interval_history_episodes">Επεισόδια που είδες: %1$d, τελευταίο στις %2$s</string>
     <string name="interval_stream_copy_link">Αντιγραφή συνδέσμου</string>

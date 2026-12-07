@@ -3411,6 +3411,7 @@
     <string name="interval_journal_favourites_empty">Paspauskite ♥ ant filmo ar serialo, kad prisegtumėte čia. Po keturis.</string>
     <string name="interval_home_from_watchlist">Iš tavo žiūrėjimo sąrašo</string>
     <string name="interval_home_because_you_gave">Nes įvertinai %1$s %2$s★</string>
+    <string name="interval_home_offline">Neprisijungta, rodomi išsaugoti rezultatai</string>
     <string name="interval_history_watched">Žiūrėjai %1$s</string>
     <string name="interval_history_episodes">Pažiūrėta serijų: %1$d, paskutinė %2$s</string>
     <string name="interval_stream_copy_link">Kopijuoti nuorodą</string>

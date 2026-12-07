@@ -3495,6 +3495,7 @@
     <string name="interval_journal_favourites_empty">映画や番組で ♥ を押すとここに固定されます。それぞれ4本まで。</string>
     <string name="interval_home_from_watchlist">ウォッチリストから</string>
     <string name="interval_home_because_you_gave">%1$s に %2$s★ をつけたあなたへ</string>
+    <string name="interval_home_offline">オフライン: 保存済みの結果を表示しています</string>
     <string name="interval_history_watched">%1$s に視聴</string>
     <string name="interval_history_episodes">視聴したエピソード: %1$d（最後は %2$s）</string>
     <string name="interval_stream_copy_link">リンクをコピー</string>

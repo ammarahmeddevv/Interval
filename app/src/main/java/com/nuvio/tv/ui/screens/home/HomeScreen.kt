@@ -441,6 +441,19 @@ fun HomeScreen(
             }
         }
 
+        if (hasAnyContent && com.nuvio.tv.core.network.rememberIsOffline()) {
+            Text(
+                text = stringResource(R.string.interval_home_offline),
+                style = MaterialTheme.typography.bodySmall,
+                color = NuvioTheme.colors.TextSecondary,
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = NuvioTheme.spacing.md)
+                    .background(Color.Black.copy(alpha = 0.6f), RoundedCornerShape(8.dp))
+                    .padding(horizontal = 12.dp, vertical = 6.dp)
+            )
+        }
+
         val startupAuthNotice = uiState.startupAuthNotice
         if (startupAuthNotice != null) {
             Box(

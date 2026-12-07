@@ -2898,6 +2898,7 @@
     <string name="interval_journal_favourites_empty">Stiskněte ♥ u filmu nebo seriálu a připněte ho sem. Od každého čtyři.</string>
     <string name="interval_home_from_watchlist">Z tvého seznamu ke zhlédnutí</string>
     <string name="interval_home_because_you_gave">Protože jsi dal %1$s %2$s★</string>
+    <string name="interval_home_offline">Offline, zobrazují se uložené výsledky</string>
     <string name="interval_history_watched">Viděl jsi to %1$s</string>
     <string name="interval_history_episodes">Zhlédnuté díly: %1$d, naposledy %2$s</string>
     <string name="interval_stream_copy_link">Kopírovat odkaz</string>

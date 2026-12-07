@@ -3654,6 +3654,7 @@
     <string name="interval_journal_favourites_empty">לחצו ♥ על סרט או סדרה כדי להצמיד אותם כאן. ארבעה מכל סוג.</string>
     <string name="interval_home_from_watchlist">מרשימת הצפייה שלך</string>
     <string name="interval_home_because_you_gave">כי נתת ל-%1$s %2$s★</string>
+    <string name="interval_home_offline">לא מחובר, מוצגות תוצאות שמורות</string>
     <string name="interval_history_watched">צפית בזה ב-%1$s</string>
     <string name="interval_history_episodes">פרקים שנצפו: %1$d, האחרון ב-%2$s</string>
     <string name="interval_stream_copy_link">העתקת קישור</string>

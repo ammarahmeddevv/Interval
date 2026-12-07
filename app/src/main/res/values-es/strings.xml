@@ -3492,6 +3492,7 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="interval_journal_favourites_empty">Pulsa ♥ en una película o serie para fijarla aquí. Cuatro de cada.</string>
     <string name="interval_home_from_watchlist">De tu lista para ver</string>
     <string name="interval_home_because_you_gave">Porque le diste a %1$s %2$s★</string>
+    <string name="interval_home_offline">Sin conexión, se muestran resultados guardados</string>
     <string name="interval_history_watched">Lo viste el %1$s</string>
     <string name="interval_history_episodes">Episodios vistos: %1$d, el último el %2$s</string>
     <string name="interval_stream_copy_link">Copiar enlace</string>

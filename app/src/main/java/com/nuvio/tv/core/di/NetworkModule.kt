@@ -157,6 +157,7 @@ object NetworkModule {
         }
         return okHttpClient.newBuilder()
             .cache(Cache(File(context.cacheDir, "addon_http_cache"), 50L * 1024 * 1024))
+            .addInterceptor(com.nuvio.tv.core.network.OfflineCatalogCache.serveSavedWhenOffline)
             .sslSocketFactory(sslContext.socketFactory, trustAllManager)
             .hostnameVerifier { _, _ -> true }
             .build()
