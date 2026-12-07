@@ -3636,6 +3636,8 @@
     <string name="interval_home_because_you_gave">Omdat je %1$s %2$s★ gaf</string>
     <string name="interval_history_watched">Je zag dit op %1$s</string>
     <string name="interval_history_episodes">Afleveringen gezien: %1$d, laatst op %2$s</string>
+    <string name="interval_stream_copy_link">Link kopiëren</string>
+    <string name="interval_stream_link_copied">Link gekopieerd</string>
     <string name="interval_nav_movies">Films</string>
     <string name="interval_nav_shows">Series</string>
     <string name="interval_addon_answered_in">Antwoord in %1$d ms</string>

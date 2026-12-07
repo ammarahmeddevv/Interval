@@ -1829,6 +1829,8 @@
     <string name="interval_home_because_you_gave">Eftersom du gav %1$s %2$s★</string>
     <string name="interval_history_watched">Du såg den %1$s</string>
     <string name="interval_history_episodes">Sedda avsnitt: %1$d, senast %2$s</string>
+    <string name="interval_stream_copy_link">Kopiera länk</string>
+    <string name="interval_stream_link_copied">Länk kopierad</string>
     <string name="interval_nav_movies">Filmer</string>
     <string name="interval_nav_shows">Serier</string>
     <string name="interval_addon_answered_in">Svarade på %1$d ms</string>

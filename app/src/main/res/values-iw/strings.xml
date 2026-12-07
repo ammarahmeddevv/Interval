@@ -3655,6 +3655,8 @@
     <string name="interval_home_because_you_gave">כי נתת ל-%1$s %2$s★</string>
     <string name="interval_history_watched">צפית בזה ב-%1$s</string>
     <string name="interval_history_episodes">פרקים שנצפו: %1$d, האחרון ב-%2$s</string>
+    <string name="interval_stream_copy_link">העתקת קישור</string>
+    <string name="interval_stream_link_copied">הקישור הועתק</string>
     <string name="interval_nav_movies">סרטים</string>
     <string name="interval_nav_shows">סדרות</string>
     <string name="interval_addon_answered_in">ענה תוך %1$d ms</string>

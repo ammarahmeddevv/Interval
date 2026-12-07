@@ -3675,6 +3675,8 @@
     <string name="interval_home_because_you_gave">Pretože si dal %1$s %2$s★</string>
     <string name="interval_history_watched">Videl si to %1$s</string>
     <string name="interval_history_episodes">Pozreté diely: %1$d, naposledy %2$s</string>
+    <string name="interval_stream_copy_link">Kopírovať odkaz</string>
+    <string name="interval_stream_link_copied">Odkaz skopírovaný</string>
     <string name="interval_nav_movies">Filmy</string>
     <string name="interval_nav_shows">Seriály</string>
     <string name="interval_addon_answered_in">Odpoveď za %1$d ms</string>

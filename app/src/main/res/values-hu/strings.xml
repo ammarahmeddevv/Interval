@@ -3626,6 +3626,8 @@
     <string name="interval_home_because_you_gave">Mert %2$s★-ot adtál ennek: %1$s</string>
     <string name="interval_history_watched">Megnézted ekkor: %1$s</string>
     <string name="interval_history_episodes">Megnézett epizódok: %1$d, utoljára %2$s</string>
+    <string name="interval_stream_copy_link">Link másolása</string>
+    <string name="interval_stream_link_copied">Link másolva</string>
     <string name="interval_nav_movies">Filmek</string>
     <string name="interval_nav_shows">Sorozatok</string>
     <string name="interval_addon_answered_in">Válaszidő: %1$d ms</string>

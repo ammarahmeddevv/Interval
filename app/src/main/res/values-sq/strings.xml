@@ -2955,6 +2955,8 @@
     <string name="interval_home_because_you_gave">Sepse i dhe %1$s %2$s★</string>
     <string name="interval_history_watched">E pe më %1$s</string>
     <string name="interval_history_episodes">Episode të para: %1$d, i fundit më %2$s</string>
+    <string name="interval_stream_copy_link">Kopjo lidhjen</string>
+    <string name="interval_stream_link_copied">Lidhja u kopjua</string>
     <string name="interval_nav_movies">Filma</string>
     <string name="interval_nav_shows">Seriale</string>
     <string name="interval_addon_answered_in">U përgjigj në %1$d ms</string>

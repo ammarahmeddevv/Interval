@@ -2764,6 +2764,8 @@
     <string name="interval_home_because_you_gave">Fordi du gav %1$s %2$s★</string>
     <string name="interval_history_watched">Du så den %1$s</string>
     <string name="interval_history_episodes">Sete afsnit: %1$d, senest %2$s</string>
+    <string name="interval_stream_copy_link">Kopiér link</string>
+    <string name="interval_stream_link_copied">Link kopieret</string>
     <string name="interval_nav_movies">Film</string>
     <string name="interval_nav_shows">Serier</string>
     <string name="interval_addon_answered_in">Svarede på %1$d ms</string>

@@ -3467,6 +3467,8 @@
     <string name="interval_home_because_you_gave">Защото даде на %1$s %2$s★</string>
     <string name="interval_history_watched">Гледа го на %1$s</string>
     <string name="interval_history_episodes">Гледани епизоди: %1$d, последно на %2$s</string>
+    <string name="interval_stream_copy_link">Копирай връзката</string>
+    <string name="interval_stream_link_copied">Връзката е копирана</string>
     <string name="interval_nav_movies">Филми</string>
     <string name="interval_nav_shows">Сериали</string>
     <string name="interval_addon_answered_in">Отговори за %1$d ms</string>
