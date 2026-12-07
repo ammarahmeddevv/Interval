@@ -3660,4 +3660,6 @@
     <string name="interval_calendar_tab">تبويب التقويم</string>
     <string name="interval_calendar_tab_subtitle">عرض الحلقات القادمة كتبويب في الشريط العلوي</string>
     <string name="interval_watch_party_subtitle">إظهار المشاهدة الجماعية في الإعدادات والمشغّل</string>
+    <string name="interval_nav_movies">أفلام</string>
+    <string name="interval_nav_shows">مسلسلات</string>
 </resources>

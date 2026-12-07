@@ -2905,6 +2905,8 @@
     <string name="interval_calendar_tab">Skeda Kalendar</string>
     <string name="interval_calendar_tab_subtitle">Shfaq episodet e ardhshme si skedë në shiritin e sipërm</string>
     <string name="interval_watch_party_subtitle">Shfaq shikimin së bashku te Cilësimet dhe luajtësi</string>
+    <string name="interval_nav_movies">Filma</string>
+    <string name="interval_nav_shows">Seriale</string>
     <string name="layout_section_sidebar">Navigimi</string>
     <string name="layout_section_sidebar_desc">Ku shfaqet Zbulo.</string>
 </resources>

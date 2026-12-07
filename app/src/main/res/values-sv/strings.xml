@@ -1779,6 +1779,8 @@
     <string name="interval_calendar_tab">Fliken Kalender</string>
     <string name="interval_calendar_tab_subtitle">Visa kommande avsnitt som en flik i det övre fältet</string>
     <string name="interval_watch_party_subtitle">Visa titta tillsammans i Inställningar och spelaren</string>
+    <string name="interval_nav_movies">Filmer</string>
+    <string name="interval_nav_shows">Serier</string>
     <string name="layout_section_sidebar">Navigering</string>
     <string name="layout_section_sidebar_desc">Var Utforska visas.</string>
     <string name="layout_discover_location_in_sidebar">Visa i toppfältet</string>

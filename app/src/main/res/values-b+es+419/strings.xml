@@ -3604,4 +3604,6 @@
     <string name="interval_calendar_tab">Pestaña Calendario</string>
     <string name="interval_calendar_tab_subtitle">Mostrar los próximos episodios como una pestaña en la barra superior</string>
     <string name="interval_watch_party_subtitle">Mostrar Ver en grupo en Configuración y en el reproductor</string>
+    <string name="interval_nav_movies">Películas</string>
+    <string name="interval_nav_shows">Series</string>
 </resources>

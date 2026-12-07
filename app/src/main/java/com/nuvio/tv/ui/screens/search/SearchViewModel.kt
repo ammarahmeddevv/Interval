@@ -197,9 +197,16 @@ class SearchViewModel @Inject constructor(
         val cornerRadiusDp: Int
     )
 
+    /** Movies and Shows tabs: Discover held to one type, shown even when Discover itself is off. */
+    private var fixedDiscoverType: String? = null
+
+    fun lockDiscoverType(type: String) {
+        fixedDiscoverType = type
+    }
+
     fun ensureDiscoverLoaded() {
         val state = _uiState.value
-        if (state.discoverLocation == DiscoverLocation.OFF) return
+        if (state.discoverLocation == DiscoverLocation.OFF && fixedDiscoverType == null) return
         if (state.discoverInitialized || state.discoverLoading) return
         viewModelScope.launch { loadDiscoverCatalogs() }
     }
@@ -925,7 +932,7 @@ class SearchViewModel @Inject constructor(
         addonRepository.getInstalledAddons().first().enabledAddons() + serverCatalog.searchAddons.first()
 
     private suspend fun loadDiscoverCatalogs() {
-        if (_uiState.value.discoverLocation == DiscoverLocation.OFF) return
+        if (_uiState.value.discoverLocation == DiscoverLocation.OFF && fixedDiscoverType == null) return
         _uiState.update { it.copy(discoverLoading = true) }
         val addons = try {
             searchAddons()
@@ -960,12 +967,13 @@ class SearchViewModel @Inject constructor(
                 }
         }
 
+        val fixedType = fixedDiscoverType
         val selectedCatalog = resolveDiscoverCatalog(
-            catalogs = discoverCatalogs,
+            catalogs = if (fixedType == null) discoverCatalogs else discoverCatalogs.filter { it.type == fixedType },
             preferredKey = discoverSelectionDataStore.getSelectedCatalogKey(),
             currentKey = _uiState.value.selectedDiscoverCatalogKey
         )
-        val selectedType = selectedCatalog?.type ?: "movie"
+        val selectedType = fixedType ?: selectedCatalog?.type ?: "movie"
         val selectedGenre: String? = null
 
         _uiState.update {

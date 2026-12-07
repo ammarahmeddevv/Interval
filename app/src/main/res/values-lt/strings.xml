@@ -3362,4 +3362,6 @@
     <string name="interval_calendar_tab">Kalendoriaus skirtukas</string>
     <string name="interval_calendar_tab_subtitle">Rodyti būsimas serijas kaip skirtuką viršutinėje juostoje</string>
     <string name="interval_watch_party_subtitle">Rodyti bendrą žiūrėjimą nustatymuose ir grotuve</string>
+    <string name="interval_nav_movies">Filmai</string>
+    <string name="interval_nav_shows">Serialai</string>
 </resources>

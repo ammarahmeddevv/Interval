@@ -39,8 +39,10 @@ import kotlin.math.roundToInt
 fun DiscoverScreen(
     viewModel: SearchViewModel = hiltViewModel(),
     showBuiltInHeader: Boolean = true,
+    fixedType: String? = null,
     onNavigateToDetail: (String, String, String) -> Unit
 ) {
+    if (fixedType != null) remember(fixedType) { viewModel.lockDiscoverType(fixedType) }
     val uiState by viewModel.uiState.collectAsState()
     val watchedMovieIds by viewModel.watchedMovieIds.collectAsState()
     val watchedSeriesIds by viewModel.watchedSeriesIds.collectAsState()
@@ -62,7 +64,7 @@ fun DiscoverScreen(
     }
 
     LaunchedEffect(uiState.discoverLocation) {
-        if (uiState.discoverLocation != DiscoverLocation.OFF) {
+        if (uiState.discoverLocation != DiscoverLocation.OFF || fixedType != null) {
             viewModel.ensureDiscoverLoaded()
         }
     }
@@ -84,7 +86,7 @@ fun DiscoverScreen(
             .fillMaxSize()
             .background(NuvioTheme.colors.Background)
     ) {
-        if (uiState.discoverLocation == DiscoverLocation.OFF) {
+        if (uiState.discoverLocation == DiscoverLocation.OFF && fixedType == null) {
             EmptyScreenState(
                 title = stringResource(R.string.discover_disabled_title),
                 subtitle = stringResource(R.string.discover_disabled_subtitle),
@@ -128,6 +130,12 @@ fun DiscoverScreen(
                 onLoadMore = { viewModel.onEvent(SearchEvent.LoadNextDiscoverResults) },
                 onItemLongPress = { item, addonBaseUrl ->
                     viewModel.posterOptions.show(item, addonBaseUrl)
+                },
+                showTypePicker = fixedType == null,
+                title = when (fixedType) {
+                    "movie" -> stringResource(R.string.interval_nav_movies)
+                    "series" -> stringResource(R.string.interval_nav_shows)
+                    else -> null
                 },
                 modifier = Modifier.padding(top = NuvioTheme.spacing.lg)
             )

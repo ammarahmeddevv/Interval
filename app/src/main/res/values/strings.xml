@@ -3647,4 +3647,6 @@
     <string name="interval_calendar_tab">Calendar tab</string>
     <string name="interval_calendar_tab_subtitle">Show upcoming episodes as a tab in the top bar</string>
     <string name="interval_watch_party_subtitle">Show Watch party in Settings and the player</string>
+    <string name="interval_nav_movies">Movies</string>
+    <string name="interval_nav_shows">Shows</string>
 </resources>

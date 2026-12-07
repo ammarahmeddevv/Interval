@@ -3493,4 +3493,6 @@
     <string name="interval_calendar_tab">Tab Kalender</string>
     <string name="interval_calendar_tab_subtitle">Tampilkan episode mendatang sebagai tab di bilah atas</string>
     <string name="interval_watch_party_subtitle">Tampilkan Nonton bareng di Setelan dan pemutar</string>
+    <string name="interval_nav_movies">Film</string>
+    <string name="interval_nav_shows">Serial</string>
 </resources>

@@ -108,6 +108,8 @@ internal fun DiscoverSection(
     onSelectGenre: (String?) -> Unit,
     onLoadMore: () -> Unit,
     onItemLongPress: (MetaPreview, String) -> Unit = { _, _ -> },
+    showTypePicker: Boolean = true,
+    title: String? = null,
     modifier: Modifier = Modifier
 ) {
     val selectedCatalog = uiState.discoverCatalogs.firstOrNull { it.key == uiState.selectedDiscoverCatalogKey }
@@ -138,7 +140,7 @@ internal fun DiscoverSection(
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
     ) {
         Text(
-            text = stringResource(R.string.discover_title),
+            text = title ?: stringResource(R.string.discover_title),
             style = MaterialTheme.typography.headlineMedium,
             color = if (showBuiltInHeader) NuvioTheme.colors.TextPrimary else Color.Transparent
         )
@@ -147,7 +149,7 @@ internal fun DiscoverSection(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
-            DiscoverDropdownPicker(
+            if (showTypePicker) DiscoverDropdownPicker(
                 modifier = Modifier.weight(1f)
                     .focusRequester(filterFocusRequester),
                 title = stringResource(R.string.discover_filter_type),
@@ -169,7 +171,9 @@ internal fun DiscoverSection(
             )
 
             DiscoverDropdownPicker(
-                modifier = Modifier.weight(1f),
+                // Back from the grid lands on the first picker shown.
+                modifier = Modifier.weight(1f)
+                    .then(if (showTypePicker) Modifier else Modifier.focusRequester(filterFocusRequester)),
                 title = stringResource(R.string.discover_filter_catalog),
                 value = selectedCatalogLabel,
                 selectedValue = uiState.selectedDiscoverCatalogKey,

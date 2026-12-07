@@ -2746,6 +2746,8 @@
     <string name="interval_calendar_tab">Вкладка «Календар»</string>
     <string name="interval_calendar_tab_subtitle">Показувати майбутні серії окремою вкладкою у верхній панелі</string>
     <string name="interval_watch_party_subtitle">Показувати спільний перегляд у налаштуваннях і плеєрі</string>
+    <string name="interval_nav_movies">Фільми</string>
+    <string name="interval_nav_shows">Серіали</string>
     <string name="layout_section_sidebar">Навігація</string>
     <string name="layout_section_sidebar_desc">Де показувати «Огляд».</string>
 </resources>

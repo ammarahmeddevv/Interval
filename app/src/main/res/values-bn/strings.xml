@@ -3238,4 +3238,6 @@
     <string name="interval_calendar_tab">ক্যালেন্ডার ট্যাব</string>
     <string name="interval_calendar_tab_subtitle">আসন্ন পর্বগুলো উপরের বারে একটি ট্যাব হিসেবে দেখান</string>
     <string name="interval_watch_party_subtitle">সেটিংস ও প্লেয়ারে একসাথে দেখা দেখান</string>
+    <string name="interval_nav_movies">সিনেমা</string>
+    <string name="interval_nav_shows">সিরিজ</string>
 </resources>

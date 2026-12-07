@@ -3573,4 +3573,6 @@
     <string name="interval_calendar_tab">Kartica Kalendar</string>
     <string name="interval_calendar_tab_subtitle">Prikaži nadolazeće epizode kao karticu u gornjoj traci</string>
     <string name="interval_watch_party_subtitle">Prikaži zajedničko gledanje u postavkama i playeru</string>
+    <string name="interval_nav_movies">Filmovi</string>
+    <string name="interval_nav_shows">Serije</string>
 </resources>

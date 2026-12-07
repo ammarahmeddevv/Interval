@@ -1341,6 +1341,27 @@ private fun PlaybackNavHost(
             )
         }
 
+        // Spec 4.4: Movies and Shows are Discover held to one type.
+        listOf(Screen.Movies to "movie", Screen.Shows to "series").forEach { (screen, type) ->
+            rootComposable(screen.route) {
+                DiscoverScreen(
+                    showBuiltInHeader = !hideBuiltInHeaders,
+                    fixedType = type,
+                    onNavigateToDetail = { itemId, itemType, addonBaseUrl ->
+                        val heroBackdrop = HeroBackdropState.consumeAndClear()
+                        navController.navigate(
+                            Screen.Detail.createRoute(
+                                itemId = itemId,
+                                itemType = itemType,
+                                addonBaseUrl = addonBaseUrl,
+                                heroBackdropUrl = heroBackdrop
+                            )
+                        )
+                    }
+                )
+            }
+        }
+
         rootComposable(Screen.Library.route) {
             LibraryScreen(
                 showBuiltInHeader = !hideBuiltInHeaders,

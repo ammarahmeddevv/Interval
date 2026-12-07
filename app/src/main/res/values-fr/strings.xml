@@ -3611,4 +3611,6 @@
     <string name="interval_calendar_tab">Onglet Calendrier</string>
     <string name="interval_calendar_tab_subtitle">Afficher les prochains épisodes dans un onglet de la barre du haut</string>
     <string name="interval_watch_party_subtitle">Afficher le visionnage en groupe dans les réglages et le lecteur</string>
+    <string name="interval_nav_movies">Films</string>
+    <string name="interval_nav_shows">Séries</string>
 </resources>

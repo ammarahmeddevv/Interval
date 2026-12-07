@@ -51,6 +51,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CalendarMonth
+import androidx.compose.material.icons.filled.Movie
+import androidx.compose.material.icons.filled.Tv
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Search
@@ -1117,6 +1119,8 @@ open class MainActivity : ComponentActivity() {
                     val rootRoutes = remember(discoverLocation, calendarTabEnabled) {
                         buildSet {
                             add(Screen.Home.route)
+                            add(Screen.Movies.route)
+                            add(Screen.Shows.route)
                             add(Screen.Search.route)
                             add(Screen.Library.route)
                             if (calendarTabEnabled) add(Screen.Calendar.route)
@@ -1130,6 +1134,8 @@ open class MainActivity : ComponentActivity() {
                     val strNavHome = stringResource(R.string.nav_home)
                     val strNavDiscover = stringResource(R.string.nav_discover)
                     val strNavSearch = stringResource(R.string.nav_search)
+                    val strNavMovies = stringResource(R.string.interval_nav_movies)
+                    val strNavShows = stringResource(R.string.interval_nav_shows)
                     val strNavLibrary = stringResource(R.string.nav_library)
                     val strNavCalendar = stringResource(R.string.nav_calendar)
                     val strNavSettings = stringResource(R.string.nav_settings)
@@ -1137,6 +1143,8 @@ open class MainActivity : ComponentActivity() {
                         strNavHome,
                         strNavDiscover,
                         strNavSearch,
+                        strNavMovies,
+                        strNavShows,
                         strNavLibrary,
                         strNavCalendar,
                         strNavSettings,
@@ -1151,6 +1159,8 @@ open class MainActivity : ComponentActivity() {
                                     icon = Icons.Default.Home
                                 )
                             )
+                            add(DrawerItem(route = Screen.Movies.route, label = strNavMovies, icon = Icons.Default.Movie))
+                            add(DrawerItem(route = Screen.Shows.route, label = strNavShows, icon = Icons.Default.Tv))
                             if (discoverLocation == DiscoverLocation.IN_SIDEBAR) {
                                 add(
                                     DrawerItem(

@@ -2714,6 +2714,8 @@
     <string name="interval_calendar_tab">Fanen Kalender</string>
     <string name="interval_calendar_tab_subtitle">Vis kommende afsnit som en fane i topbjælken</string>
     <string name="interval_watch_party_subtitle">Vis fælles visning i indstillinger og afspilleren</string>
+    <string name="interval_nav_movies">Film</string>
+    <string name="interval_nav_shows">Serier</string>
     <string name="layout_section_sidebar">Navigation</string>
     <string name="layout_section_sidebar_desc">Hvor Udforsk vises.</string>
 </resources>

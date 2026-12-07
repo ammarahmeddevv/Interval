@@ -1506,6 +1506,8 @@
     <string name="interval_calendar_tab">Kartica Kalendar</string>
     <string name="interval_calendar_tab_subtitle">Prikaži nadolazeće epizode kao karticu u gornjoj traci</string>
     <string name="interval_watch_party_subtitle">Prikaži zajedničko gledanje u postavkama i plejeru</string>
+    <string name="interval_nav_movies">Filmovi</string>
+    <string name="interval_nav_shows">Serije</string>
     <string name="layout_section_sidebar">Navigacija</string>
     <string name="layout_section_sidebar_desc">Gdje se prikazuje Otkrivanje.</string>
     <string name="layout_discover_location_in_sidebar">Prikaži na gornjoj traci</string>
