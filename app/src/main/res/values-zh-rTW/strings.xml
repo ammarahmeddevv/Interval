@@ -3232,6 +3232,13 @@
     <string name="interval_stop_watching_title">停止觀看？</string>
     <string name="interval_stop_watching_message">Interval 會記住播放位置，下次可從這裡繼續。</string>
     <string name="interval_stop_watching_confirm">停止</string>
+    <string name="interval_stream_no_addons_title">還沒有來源外掛程式</string>
+    <string name="interval_stream_no_addons_hint">新增一個串流外掛程式，它的來源會顯示在這裡。</string>
+    <string name="interval_stream_add_addon">新增外掛程式</string>
+    <string name="interval_stream_filtered_title">沒有符合這些篩選條件的來源</string>
+    <string name="interval_stream_show_all">顯示全部來源</string>
+    <string name="interval_stream_nothing_title">找不到這部作品的來源</string>
+    <string name="interval_stream_nothing_hint">你的外掛程式什麼也沒找到。請重試，或新增另一個串流外掛程式。</string>
     <string name="layout_section_sidebar">導覽</string>
     <string name="layout_section_sidebar_desc">「探索」顯示的位置。</string>
 </resources>

@@ -2262,6 +2262,13 @@
     <string name="interval_stop_watching_title">பார்ப்பதை நிறுத்தவா?</string>
     <string name="interval_stop_watching_message">Interval உங்கள் இடத்தை நினைவில் வைக்கும், இங்கிருந்தே தொடரலாம்.</string>
     <string name="interval_stop_watching_confirm">நிறுத்து</string>
+    <string name="interval_stream_no_addons_title">இன்னும் மூல ஆட்-ஆன்கள் இல்லை</string>
+    <string name="interval_stream_no_addons_hint">ஒரு ஸ்ட்ரீம் ஆட்-ஆனைச் சேர்த்தால், அதன் மூலங்கள் இங்கே தோன்றும்.</string>
+    <string name="interval_stream_add_addon">ஆட்-ஆன் சேர்</string>
+    <string name="interval_stream_filtered_title">இந்த வடிகட்டிகளுக்குப் பொருந்தும் மூலங்கள் இல்லை</string>
+    <string name="interval_stream_show_all">எல்லா மூலங்களையும் காட்டு</string>
+    <string name="interval_stream_nothing_title">இந்தத் தலைப்புக்கு மூலங்கள் கிடைக்கவில்லை</string>
+    <string name="interval_stream_nothing_hint">உங்கள் ஆட்-ஆன்களுக்கு எதுவும் கிடைக்கவில்லை. மீண்டும் முயற்சிக்கவும், அல்லது வேறு ஸ்ட்ரீம் ஆட்-ஆனைச் சேர்க்கவும்.</string>
     <string name="layout_section_sidebar">வழிசெலுத்தல்</string>
     <string name="layout_section_sidebar_desc">கண்டறி எங்கே தோன்றும்.</string>
 </resources>

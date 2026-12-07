@@ -3600,4 +3600,11 @@
     <string name="interval_stop_watching_title">Arrêter la lecture ?</string>
     <string name="interval_stop_watching_message">Interval garde ta place, tu pourras reprendre ici.</string>
     <string name="interval_stop_watching_confirm">Arrêter</string>
+    <string name="interval_stream_no_addons_title">Aucun module de sources pour l\'instant</string>
+    <string name="interval_stream_no_addons_hint">Ajoutez un module de streaming et ses sources s\'afficheront ici.</string>
+    <string name="interval_stream_add_addon">Ajouter un module</string>
+    <string name="interval_stream_filtered_title">Aucune source ne correspond à ces filtres</string>
+    <string name="interval_stream_show_all">Afficher toutes les sources</string>
+    <string name="interval_stream_nothing_title">Aucune source trouvée pour ce titre</string>
+    <string name="interval_stream_nothing_hint">Vos modules n\'ont rien trouvé. Réessayez ou ajoutez un autre module de streaming.</string>
 </resources>

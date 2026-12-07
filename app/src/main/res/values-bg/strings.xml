@@ -3406,4 +3406,11 @@
     <string name="interval_stop_watching_title">Да спра ли гледането?</string>
     <string name="interval_stop_watching_message">Interval запазва мястото ти, за да продължиш оттук.</string>
     <string name="interval_stop_watching_confirm">Спри</string>
+    <string name="interval_stream_no_addons_title">Все още няма добавки за източници</string>
+    <string name="interval_stream_no_addons_hint">Добавете добавка за стрийминг и източниците ѝ ще се появят тук.</string>
+    <string name="interval_stream_add_addon">Добави добавка</string>
+    <string name="interval_stream_filtered_title">Няма източници, отговарящи на тези филтри</string>
+    <string name="interval_stream_show_all">Покажи всички източници</string>
+    <string name="interval_stream_nothing_title">Няма намерени източници за това заглавие</string>
+    <string name="interval_stream_nothing_hint">Добавките ви не намериха нищо. Опитайте отново или добавете друга добавка за стрийминг.</string>
 </resources>

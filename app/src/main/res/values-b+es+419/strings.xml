@@ -3593,4 +3593,11 @@
     <string name="interval_stop_watching_title">¿Dejar de ver?</string>
     <string name="interval_stop_watching_message">Interval guarda tu lugar para que sigas desde aquí.</string>
     <string name="interval_stop_watching_confirm">Detener</string>
+    <string name="interval_stream_no_addons_title">Todavía no hay complementos de fuentes</string>
+    <string name="interval_stream_no_addons_hint">Agrega un complemento de streaming y sus fuentes aparecerán aquí.</string>
+    <string name="interval_stream_add_addon">Agregar un complemento</string>
+    <string name="interval_stream_filtered_title">Ninguna fuente coincide con estos filtros</string>
+    <string name="interval_stream_show_all">Mostrar todas las fuentes</string>
+    <string name="interval_stream_nothing_title">No se encontraron fuentes para este título</string>
+    <string name="interval_stream_nothing_hint">Tus complementos no encontraron nada. Vuelve a intentarlo o agrega otro complemento de streaming.</string>
 </resources>

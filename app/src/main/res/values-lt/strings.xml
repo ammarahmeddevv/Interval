@@ -3351,4 +3351,11 @@
     <string name="interval_stop_watching_title">Nustoti žiūrėti?</string>
     <string name="interval_stop_watching_message">Interval įsimena vietą, todėl galėsi tęsti nuo čia.</string>
     <string name="interval_stop_watching_confirm">Sustabdyti</string>
+    <string name="interval_stream_no_addons_title">Kol kas nėra šaltinių priedų</string>
+    <string name="interval_stream_no_addons_hint">Pridėkite srautinio perdavimo priedą ir jo šaltiniai bus rodomi čia.</string>
+    <string name="interval_stream_add_addon">Pridėti priedą</string>
+    <string name="interval_stream_filtered_title">Šiuos filtrus atitinkančių šaltinių nėra</string>
+    <string name="interval_stream_show_all">Rodyti visus šaltinius</string>
+    <string name="interval_stream_nothing_title">Šiam pavadinimui šaltinių nerasta</string>
+    <string name="interval_stream_nothing_hint">Jūsų priedai nieko nerado. Bandykite dar kartą arba pridėkite kitą srautinio perdavimo priedą.</string>
 </resources>

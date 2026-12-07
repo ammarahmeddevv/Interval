@@ -3668,4 +3668,11 @@
     <string name="interval_stop_watching_title">Przestać oglądać?</string>
     <string name="interval_stop_watching_message">Interval zapamięta miejsce, więc wrócisz do niego później.</string>
     <string name="interval_stop_watching_confirm">Zatrzymaj</string>
+    <string name="interval_stream_no_addons_title">Brak jeszcze dodatków ze źródłami</string>
+    <string name="interval_stream_no_addons_hint">Dodaj dodatek do streamingu, a jego źródła pojawią się tutaj.</string>
+    <string name="interval_stream_add_addon">Dodaj dodatek</string>
+    <string name="interval_stream_filtered_title">Żadne źródło nie pasuje do tych filtrów</string>
+    <string name="interval_stream_show_all">Pokaż wszystkie źródła</string>
+    <string name="interval_stream_nothing_title">Nie znaleziono źródeł dla tego tytułu</string>
+    <string name="interval_stream_nothing_hint">Twoje dodatki niczego nie znalazły. Spróbuj ponownie lub dodaj inny dodatek do streamingu.</string>
 </resources>

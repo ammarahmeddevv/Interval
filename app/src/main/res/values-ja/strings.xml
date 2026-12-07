@@ -3435,4 +3435,11 @@
     <string name="interval_stop_watching_title">視聴をやめますか？</string>
     <string name="interval_stop_watching_message">Interval が再生位置を保存するので、ここから続きを再生できます。</string>
     <string name="interval_stop_watching_confirm">停止</string>
+    <string name="interval_stream_no_addons_title">ソースアドオンがまだありません</string>
+    <string name="interval_stream_no_addons_hint">ストリームアドオンを追加すると、ここにソースが表示されます。</string>
+    <string name="interval_stream_add_addon">アドオンを追加</string>
+    <string name="interval_stream_filtered_title">このフィルターに合うソースはありません</string>
+    <string name="interval_stream_show_all">すべてのソースを表示</string>
+    <string name="interval_stream_nothing_title">このタイトルのソースが見つかりません</string>
+    <string name="interval_stream_nothing_hint">アドオンでは何も見つかりませんでした。もう一度試すか、別のストリームアドオンを追加してください。</string>
 </resources>

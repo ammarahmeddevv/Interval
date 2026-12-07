@@ -3602,4 +3602,11 @@
     <string name="interval_stop_watching_title">İzlemeyi bırak?</string>
     <string name="interval_stop_watching_message">Interval kaldığın yeri saklar, buradan devam edebilirsin.</string>
     <string name="interval_stop_watching_confirm">Durdur</string>
+    <string name="interval_stream_no_addons_title">Henüz kaynak eklentisi yok</string>
+    <string name="interval_stream_no_addons_hint">Bir yayın eklentisi ekleyin, kaynakları burada görünür.</string>
+    <string name="interval_stream_add_addon">Eklenti ekle</string>
+    <string name="interval_stream_filtered_title">Bu filtrelere uyan kaynak yok</string>
+    <string name="interval_stream_show_all">Tüm kaynakları göster</string>
+    <string name="interval_stream_nothing_title">Bu başlık için kaynak bulunamadı</string>
+    <string name="interval_stream_nothing_hint">Eklentileriniz bir şey bulamadı. Tekrar deneyin veya başka bir yayın eklentisi ekleyin.</string>
 </resources>

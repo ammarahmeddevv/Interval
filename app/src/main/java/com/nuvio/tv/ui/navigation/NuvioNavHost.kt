@@ -777,7 +777,8 @@ private fun PlaybackNavHost(
                             popUpTo(Screen.Stream.route) { inclusive = true }
                         }
                     }
-                }
+                },
+                onNavigateToAddons = { navController.navigate(Screen.AddonManager.route) }
             )
         }
 

@@ -3562,4 +3562,11 @@
     <string name="interval_stop_watching_title">Prekinuti gledanje?</string>
     <string name="interval_stop_watching_message">Interval pamti gdje si stao pa možeš nastaviti odavde.</string>
     <string name="interval_stop_watching_confirm">Prekini</string>
+    <string name="interval_stream_no_addons_title">Još nema dodataka za izvore</string>
+    <string name="interval_stream_no_addons_hint">Dodajte dodatak za streaming i njegovi izvori pojavit će se ovdje.</string>
+    <string name="interval_stream_add_addon">Dodaj dodatak</string>
+    <string name="interval_stream_filtered_title">Nijedan izvor ne odgovara ovim filtrima</string>
+    <string name="interval_stream_show_all">Prikaži sve izvore</string>
+    <string name="interval_stream_nothing_title">Nema izvora za ovaj naslov</string>
+    <string name="interval_stream_nothing_hint">Vaši dodaci nisu ništa pronašli. Pokušajte ponovno ili dodajte još jedan dodatak za streaming.</string>
 </resources>

@@ -2838,6 +2838,13 @@
     <string name="interval_stop_watching_title">Přestat sledovat?</string>
     <string name="interval_stop_watching_message">Interval si pamatuje, kde jsi skončil, takže můžeš pokračovat odsud.</string>
     <string name="interval_stop_watching_confirm">Zastavit</string>
+    <string name="interval_stream_no_addons_title">Zatím žádné doplňky se zdroji</string>
+    <string name="interval_stream_no_addons_hint">Přidejte doplněk pro streamování a jeho zdroje se zobrazí zde.</string>
+    <string name="interval_stream_add_addon">Přidat doplněk</string>
+    <string name="interval_stream_filtered_title">Těmto filtrům neodpovídá žádný zdroj</string>
+    <string name="interval_stream_show_all">Zobrazit všechny zdroje</string>
+    <string name="interval_stream_nothing_title">Pro tento titul nebyly nalezeny žádné zdroje</string>
+    <string name="interval_stream_nothing_hint">Vaše doplňky nic nenašly. Zkuste to znovu nebo přidejte další doplněk pro streamování.</string>
     <string name="layout_section_sidebar">Navigace</string>
     <string name="layout_section_sidebar_desc">Kde se zobrazuje Objevovat.</string>
 </resources>

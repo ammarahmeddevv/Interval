@@ -3432,4 +3432,11 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="interval_stop_watching_title">¿Dejar de ver?</string>
     <string name="interval_stop_watching_message">Interval guarda tu sitio para que sigas desde aquí.</string>
     <string name="interval_stop_watching_confirm">Detener</string>
+    <string name="interval_stream_no_addons_title">Aún no hay complementos de fuentes</string>
+    <string name="interval_stream_no_addons_hint">Añade un complemento de streaming y sus fuentes aparecerán aquí.</string>
+    <string name="interval_stream_add_addon">Añadir un complemento</string>
+    <string name="interval_stream_filtered_title">Ninguna fuente coincide con estos filtros</string>
+    <string name="interval_stream_show_all">Mostrar todas las fuentes</string>
+    <string name="interval_stream_nothing_title">No se han encontrado fuentes para este título</string>
+    <string name="interval_stream_nothing_hint">Tus complementos no han encontrado nada. Vuelve a intentarlo o añade otro complemento de streaming.</string>
 </resources>

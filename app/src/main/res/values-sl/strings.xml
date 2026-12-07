@@ -2177,6 +2177,13 @@
     <string name="interval_stop_watching_title">Prenehaš z ogledom?</string>
     <string name="interval_stop_watching_message">Interval si zapomni mesto, zato lahko nadaljuješ od tu.</string>
     <string name="interval_stop_watching_confirm">Ustavi</string>
+    <string name="interval_stream_no_addons_title">Še ni dodatkov za vire</string>
+    <string name="interval_stream_no_addons_hint">Dodajte dodatek za pretakanje in njegovi viri se bodo prikazali tukaj.</string>
+    <string name="interval_stream_add_addon">Dodaj dodatek</string>
+    <string name="interval_stream_filtered_title">Nobeden vir se ne ujema s temi filtri</string>
+    <string name="interval_stream_show_all">Prikaži vse vire</string>
+    <string name="interval_stream_nothing_title">Za ta naslov ni najdenih virov</string>
+    <string name="interval_stream_nothing_hint">Vaši dodatki niso našli ničesar. Poskusite znova ali dodajte še en dodatek za pretakanje.</string>
     <string name="layout_section_sidebar">Navigacija</string>
     <string name="layout_section_sidebar_desc">Kje se prikaže Odkrivanje.</string>
 </resources>

@@ -2275,6 +2275,13 @@
     <string name="interval_stop_watching_title">Nicht mehr ansehen?</string>
     <string name="interval_stop_watching_message">Interval merkt sich die Stelle, du kannst später hier weitermachen.</string>
     <string name="interval_stop_watching_confirm">Beenden</string>
+    <string name="interval_stream_no_addons_title">Noch keine Quellen-Add-ons</string>
+    <string name="interval_stream_no_addons_hint">Füge ein Stream-Add-on hinzu, dann erscheinen seine Quellen hier.</string>
+    <string name="interval_stream_add_addon">Add-on hinzufügen</string>
+    <string name="interval_stream_filtered_title">Keine Quelle passt zu diesen Filtern</string>
+    <string name="interval_stream_show_all">Alle Quellen zeigen</string>
+    <string name="interval_stream_nothing_title">Keine Quellen für diesen Titel gefunden</string>
+    <string name="interval_stream_nothing_hint">Deine Add-ons haben nichts gefunden. Versuche es erneut oder füge ein weiteres Stream-Add-on hinzu.</string>
     <string name="layout_section_sidebar">Navigation</string>
     <string name="layout_section_sidebar_desc">Wo Entdecken erscheint.</string>
 </resources>

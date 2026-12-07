@@ -3555,4 +3555,11 @@
     <string name="interval_stop_watching_title">Parar de ver?</string>
     <string name="interval_stop_watching_message">O Interval guarda onde ficaste para continuares daqui.</string>
     <string name="interval_stop_watching_confirm">Parar</string>
+    <string name="interval_stream_no_addons_title">Ainda não há extras de fontes</string>
+    <string name="interval_stream_no_addons_hint">Adicione um extra de streaming e as fontes dele aparecerão aqui.</string>
+    <string name="interval_stream_add_addon">Adicionar extra</string>
+    <string name="interval_stream_filtered_title">Nenhuma fonte corresponde a estes filtros</string>
+    <string name="interval_stream_show_all">Mostrar todas as fontes</string>
+    <string name="interval_stream_nothing_title">Nenhuma fonte encontrada para este título</string>
+    <string name="interval_stream_nothing_hint">Os seus extras não encontraram nada. Tente novamente ou adicione outro extra de streaming.</string>
 </resources>

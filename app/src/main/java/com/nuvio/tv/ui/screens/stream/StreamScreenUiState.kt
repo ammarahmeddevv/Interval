@@ -37,14 +37,27 @@ data class StreamScreenUiState(
     val autoPlayStream: Stream? = null,
     val autoPlayPlaybackInfo: StreamPlaybackInfo? = null,
     val error: String? = null,
-    val playbackErrorMessage: String? = null
+    val playbackErrorMessage: String? = null,
+    /** No addon, server or plugin offers sources for this type. */
+    val noSourcesConfigured: Boolean = false
 ) {
     val isEpisode: Boolean get() = season != null && episode != null
+
+    /** Why the finished list is empty, so the screen can say so and offer the fix. */
+    val emptyReason: StreamEmptyReason? get() = when {
+        isLoading || error != null || filteredStreams.isNotEmpty() -> null
+        allStreams.isNotEmpty() -> StreamEmptyReason.FILTERED_OUT
+        noSourcesConfigured -> StreamEmptyReason.NO_SOURCES
+        else -> StreamEmptyReason.NOTHING_FOUND
+    }
 }
+
+enum class StreamEmptyReason { NO_SOURCES, FILTERED_OUT, NOTHING_FOUND }
 
 sealed class StreamScreenEvent {
     data class OnAddonFilterSelected(val addonName: String?) : StreamScreenEvent()
     data class OnQualityFilterToggled(val filter: StreamQualityFilter) : StreamScreenEvent()
+    data object OnClearFilters : StreamScreenEvent()
     data class OnStreamSelected(val stream: Stream) : StreamScreenEvent()
     data object OnAutoPlayConsumed : StreamScreenEvent()
     data object OnRefresh : StreamScreenEvent()

@@ -3594,4 +3594,11 @@
     <string name="interval_stop_watching_title">להפסיק לצפות?</string>
     <string name="interval_stop_watching_message">Interval שומר את המקום שלך, כך שתוכל להמשיך מכאן.</string>
     <string name="interval_stop_watching_confirm">עצור</string>
+    <string name="interval_stream_no_addons_title">עדיין אין תוספי מקורות</string>
+    <string name="interval_stream_no_addons_hint">הוסיפו תוסף סטרימינג והמקורות שלו יופיעו כאן.</string>
+    <string name="interval_stream_add_addon">הוספת תוסף</string>
+    <string name="interval_stream_filtered_title">אין מקורות שתואמים למסננים האלה</string>
+    <string name="interval_stream_show_all">הצגת כל המקורות</string>
+    <string name="interval_stream_nothing_title">לא נמצאו מקורות לכותר הזה</string>
+    <string name="interval_stream_nothing_hint">התוספים שלכם לא מצאו דבר. נסו שוב, או הוסיפו תוסף סטרימינג נוסף.</string>
 </resources>

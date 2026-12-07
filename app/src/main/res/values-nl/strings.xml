@@ -3575,4 +3575,11 @@
     <string name="interval_stop_watching_title">Stoppen met kijken?</string>
     <string name="interval_stop_watching_message">Interval onthoudt waar je was, zodat je hier verder kunt.</string>
     <string name="interval_stop_watching_confirm">Stoppen</string>
+    <string name="interval_stream_no_addons_title">Nog geen bron-add-ons</string>
+    <string name="interval_stream_no_addons_hint">Voeg een stream-add-on toe, dan verschijnen de bronnen hier.</string>
+    <string name="interval_stream_add_addon">Add-on toevoegen</string>
+    <string name="interval_stream_filtered_title">Geen bronnen die bij deze filters passen</string>
+    <string name="interval_stream_show_all">Alle bronnen tonen</string>
+    <string name="interval_stream_nothing_title">Geen bronnen gevonden voor deze titel</string>
+    <string name="interval_stream_nothing_hint">Je add-ons vonden niets. Probeer het opnieuw of voeg nog een stream-add-on toe.</string>
 </resources>

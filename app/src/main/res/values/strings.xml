@@ -3636,4 +3636,11 @@
     <string name="interval_stop_watching_title">Stop watching?</string>
     <string name="interval_stop_watching_message">Interval keeps your place, so you can pick up from here.</string>
     <string name="interval_stop_watching_confirm">Stop</string>
+    <string name="interval_stream_no_addons_title">No source addons yet</string>
+    <string name="interval_stream_no_addons_hint">Add a stream addon and its sources will show up here.</string>
+    <string name="interval_stream_add_addon">Add an addon</string>
+    <string name="interval_stream_filtered_title">No sources match these filters</string>
+    <string name="interval_stream_show_all">Show all sources</string>
+    <string name="interval_stream_nothing_title">No sources found for this title</string>
+    <string name="interval_stream_nothing_hint">Your addons had nothing for it. Try again, or add another stream addon.</string>
 </resources>

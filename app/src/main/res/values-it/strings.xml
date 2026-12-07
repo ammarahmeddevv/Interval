@@ -3588,4 +3588,11 @@
     <string name="interval_stop_watching_title">Interrompere la visione?</string>
     <string name="interval_stop_watching_message">Interval ricorda il punto, così puoi riprendere da qui.</string>
     <string name="interval_stop_watching_confirm">Interrompi</string>
+    <string name="interval_stream_no_addons_title">Ancora nessun componente aggiuntivo per le fonti</string>
+    <string name="interval_stream_no_addons_hint">Aggiungi un componente di streaming e le sue fonti appariranno qui.</string>
+    <string name="interval_stream_add_addon">Aggiungi un componente</string>
+    <string name="interval_stream_filtered_title">Nessuna fonte corrisponde a questi filtri</string>
+    <string name="interval_stream_show_all">Mostra tutte le fonti</string>
+    <string name="interval_stream_nothing_title">Nessuna fonte trovata per questo titolo</string>
+    <string name="interval_stream_nothing_hint">I tuoi componenti non hanno trovato nulla. Riprova o aggiungi un altro componente di streaming.</string>
 </resources>

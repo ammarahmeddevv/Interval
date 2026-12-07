@@ -131,7 +131,8 @@ fun StreamScreen(
     onSourceSelectionRestoreHandled: () -> Unit = {},
     onBackPress: () -> Unit,
     onStreamSelected: (StreamPlaybackInfo) -> Unit,
-    onAutoPlayResolved: (StreamPlaybackInfo) -> Unit
+    onAutoPlayResolved: (StreamPlaybackInfo) -> Unit,
+    onNavigateToAddons: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val watchProgress by viewModel.watchProgress.collectAsStateWithLifecycle()
@@ -503,6 +504,9 @@ fun StreamScreen(
                     allStreams = uiState.allStreams,
                     qualityFilters = uiState.qualityFilters,
                     onQualityFilterToggled = { viewModel.onEvent(StreamScreenEvent.OnQualityFilterToggled(it)) },
+                    emptyReason = uiState.emptyReason,
+                    onClearFilters = { viewModel.onEvent(StreamScreenEvent.OnClearFilters) },
+                    onNavigateToAddons = onNavigateToAddons,
                     showFileSizeBadges = streamBadgeSettings.showFileSizeBadges,
                     showAddonLogo = streamBadgeSettings.showAddonLogo,
                     badgePlacement = streamBadgeSettings.badgePlacement,
@@ -817,6 +821,9 @@ private fun RightStreamSection(
     allStreams: List<Stream> = emptyList(),
     qualityFilters: Set<StreamQualityFilter> = emptySet(),
     onQualityFilterToggled: (StreamQualityFilter) -> Unit = {},
+    emptyReason: StreamEmptyReason? = null,
+    onClearFilters: () -> Unit = {},
+    onNavigateToAddons: () -> Unit = {},
     showFileSizeBadges: Boolean,
     showAddonLogo: Boolean,
     badgePlacement: StreamBadgePlacement,
@@ -1009,7 +1016,12 @@ private fun RightStreamSection(
                             )
                         }
                         sharedStream == null && streams.isEmpty() -> {
-                            EmptyState()
+                            EmptyState(
+                                reason = emptyReason ?: StreamEmptyReason.NOTHING_FOUND,
+                                onClearFilters = onClearFilters,
+                                onAddAddon = onNavigateToAddons,
+                                onRetry = onRetry
+                            )
                         }
                         else -> {
                             StreamsList(
@@ -1081,55 +1093,85 @@ private fun ErrorState(
 
         Spacer(modifier = Modifier.height(NuvioTheme.spacing.xl))
 
-        var isFocused by remember { mutableStateOf(false) }
-        Card(
-            onClick = onRetry,
-            modifier = Modifier.onFocusChanged { isFocused = it.isFocused },
-            colors = CardDefaults.colors(
-                containerColor = NuvioTheme.colors.BackgroundCard,
-                focusedContainerColor = NuvioTheme.colors.Secondary
-            ),
-            border = CardDefaults.border(
-                focusedBorder = Border(
-                    border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                    shape = RoundedCornerShape(NuvioTheme.radii.sm)
-                )
-            ),
-            shape = CardDefaults.shape(shape = RoundedCornerShape(NuvioTheme.radii.sm)),
-            scale = CardDefaults.scale(focusedScale = 1.02f)
-        ) {
-            Text(
-                text = stringResource(R.string.stream_retry),
-                style = MaterialTheme.typography.labelLarge,
-                color = if (isFocused) NuvioTheme.colors.OnSecondary else NuvioTheme.colors.TextPrimary,
-                modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp)
+        StateButton(stringResource(R.string.stream_retry), onRetry)
+    }
+}
+
+@OptIn(ExperimentalTvMaterial3Api::class)
+@Composable
+private fun StateButton(label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    var isFocused by remember { mutableStateOf(false) }
+    Card(
+        onClick = onClick,
+        modifier = modifier.onFocusChanged { isFocused = it.isFocused },
+        colors = CardDefaults.colors(
+            containerColor = NuvioTheme.colors.BackgroundCard,
+            focusedContainerColor = NuvioTheme.colors.Secondary
+        ),
+        border = CardDefaults.border(
+            focusedBorder = Border(
+                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                shape = RoundedCornerShape(NuvioTheme.radii.sm)
             )
-        }
+        ),
+        shape = CardDefaults.shape(shape = RoundedCornerShape(NuvioTheme.radii.sm)),
+        scale = CardDefaults.scale(focusedScale = 1.02f)
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelLarge,
+            color = if (isFocused) NuvioTheme.colors.OnSecondary else NuvioTheme.colors.TextPrimary,
+            modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp)
+        )
     }
 }
 
 @Composable
-private fun EmptyState() {
+private fun EmptyState(
+    reason: StreamEmptyReason,
+    onClearFilters: () -> Unit,
+    onAddAddon: () -> Unit,
+    onRetry: () -> Unit
+) {
+    val (title, hint) = when (reason) {
+        StreamEmptyReason.NO_SOURCES -> R.string.interval_stream_no_addons_title to R.string.interval_stream_no_addons_hint
+        StreamEmptyReason.FILTERED_OUT -> R.string.interval_stream_filtered_title to null
+        StreamEmptyReason.NOTHING_FOUND -> R.string.interval_stream_nothing_title to R.string.interval_stream_nothing_hint
+    }
+    val buttonFocus = remember { FocusRequester() }
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
         modifier = Modifier.padding(NuvioTheme.spacing.xxl)
     ) {
         Text(
-            text = stringResource(R.string.stream_no_streams),
-            style = MaterialTheme.typography.bodyLarge,
-            color = NuvioTheme.extendedColors.textSecondary,
+            text = stringResource(title),
+            style = MaterialTheme.typography.titleMedium,
+            color = NuvioTheme.colors.TextPrimary,
             textAlign = TextAlign.Center
         )
-
-        Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
-
-        Text(
-            text = stringResource(R.string.stream_no_streams_hint),
-            style = MaterialTheme.typography.bodyMedium,
-            color = NuvioTheme.extendedColors.textSecondary,
-            textAlign = TextAlign.Center
-        )
+        if (hint != null) {
+            Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
+            Text(
+                text = stringResource(hint),
+                style = MaterialTheme.typography.bodyMedium,
+                color = NuvioTheme.extendedColors.textSecondary,
+                textAlign = TextAlign.Center
+            )
+        }
+        Spacer(modifier = Modifier.height(NuvioTheme.spacing.xl))
+        when (reason) {
+            StreamEmptyReason.NO_SOURCES ->
+                StateButton(stringResource(R.string.interval_stream_add_addon), onAddAddon, Modifier.focusRequester(buttonFocus))
+            StreamEmptyReason.FILTERED_OUT ->
+                StateButton(stringResource(R.string.interval_stream_show_all), onClearFilters, Modifier.focusRequester(buttonFocus))
+            StreamEmptyReason.NOTHING_FOUND ->
+                StateButton(stringResource(R.string.stream_retry), onRetry, Modifier.focusRequester(buttonFocus))
+        }
+    }
+    // Nothing else on screen can take focus when no source exists; a filter chip keeps it otherwise.
+    LaunchedEffect(reason) {
+        if (reason != StreamEmptyReason.FILTERED_OUT) runCatching { buttonFocus.requestFocus() }
     }
 }
 

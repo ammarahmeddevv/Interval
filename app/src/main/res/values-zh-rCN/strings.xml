@@ -3232,6 +3232,13 @@
     <string name="interval_stop_watching_title">停止观看？</string>
     <string name="interval_stop_watching_message">Interval 会记住播放位置，下次可从这里继续。</string>
     <string name="interval_stop_watching_confirm">停止</string>
+    <string name="interval_stream_no_addons_title">还没有来源插件</string>
+    <string name="interval_stream_no_addons_hint">添加一个串流插件，它的来源会显示在这里。</string>
+    <string name="interval_stream_add_addon">添加插件</string>
+    <string name="interval_stream_filtered_title">没有符合这些筛选条件的来源</string>
+    <string name="interval_stream_show_all">显示全部来源</string>
+    <string name="interval_stream_nothing_title">没有找到这部作品的来源</string>
+    <string name="interval_stream_nothing_hint">你的插件什么也没找到。请重试，或添加另一个串流插件。</string>
     <string name="layout_section_sidebar">导航</string>
     <string name="layout_section_sidebar_desc">“发现”显示的位置。</string>
 </resources>

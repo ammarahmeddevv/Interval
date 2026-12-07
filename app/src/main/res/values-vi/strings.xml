@@ -3600,4 +3600,11 @@
     <string name="interval_stop_watching_title">Dừng xem?</string>
     <string name="interval_stop_watching_message">Interval lưu vị trí của bạn để bạn xem tiếp từ đây.</string>
     <string name="interval_stop_watching_confirm">Dừng</string>
+    <string name="interval_stream_no_addons_title">Chưa có tiện ích nguồn nào</string>
+    <string name="interval_stream_no_addons_hint">Thêm một tiện ích phát trực tuyến và các nguồn của nó sẽ hiện ở đây.</string>
+    <string name="interval_stream_add_addon">Thêm tiện ích</string>
+    <string name="interval_stream_filtered_title">Không có nguồn nào khớp với các bộ lọc này</string>
+    <string name="interval_stream_show_all">Hiện tất cả nguồn</string>
+    <string name="interval_stream_nothing_title">Không tìm thấy nguồn cho tựa này</string>
+    <string name="interval_stream_nothing_hint">Các tiện ích của bạn không tìm thấy gì. Hãy thử lại hoặc thêm một tiện ích phát trực tuyến khác.</string>
 </resources>

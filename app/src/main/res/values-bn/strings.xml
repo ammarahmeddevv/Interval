@@ -3227,4 +3227,11 @@
     <string name="interval_stop_watching_title">দেখা বন্ধ করবেন?</string>
     <string name="interval_stop_watching_message">Interval আপনার জায়গা মনে রাখে, পরে এখান থেকেই দেখতে পারবেন।</string>
     <string name="interval_stop_watching_confirm">বন্ধ করুন</string>
+    <string name="interval_stream_no_addons_title">এখনও কোনো সোর্স অ্যাডঅন নেই</string>
+    <string name="interval_stream_no_addons_hint">একটি স্ট্রিম অ্যাডঅন যোগ করুন, তার সোর্সগুলো এখানে দেখা যাবে।</string>
+    <string name="interval_stream_add_addon">অ্যাডঅন যোগ করুন</string>
+    <string name="interval_stream_filtered_title">এই ফিল্টারের সাথে কোনো সোর্স মেলেনি</string>
+    <string name="interval_stream_show_all">সব সোর্স দেখান</string>
+    <string name="interval_stream_nothing_title">এই টাইটেলের জন্য কোনো সোর্স পাওয়া যায়নি</string>
+    <string name="interval_stream_nothing_hint">আপনার অ্যাডঅনগুলো কিছু পায়নি। আবার চেষ্টা করুন, বা আরেকটি স্ট্রিম অ্যাডঅন যোগ করুন।</string>
 </resources>

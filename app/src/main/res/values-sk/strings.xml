@@ -3614,4 +3614,11 @@
     <string name="interval_stop_watching_title">Prestať pozerať?</string>
     <string name="interval_stop_watching_message">Interval si pamätá, kde si skončil, takže môžeš pokračovať odtiaľto.</string>
     <string name="interval_stop_watching_confirm">Zastaviť</string>
+    <string name="interval_stream_no_addons_title">Zatiaľ žiadne doplnky so zdrojmi</string>
+    <string name="interval_stream_no_addons_hint">Pridajte doplnok na streamovanie a jeho zdroje sa zobrazia tu.</string>
+    <string name="interval_stream_add_addon">Pridať doplnok</string>
+    <string name="interval_stream_filtered_title">Týmto filtrom nezodpovedá žiadny zdroj</string>
+    <string name="interval_stream_show_all">Zobraziť všetky zdroje</string>
+    <string name="interval_stream_nothing_title">Pre tento titul sa nenašli žiadne zdroje</string>
+    <string name="interval_stream_nothing_hint">Vaše doplnky nič nenašli. Skúste to znova alebo pridajte ďalší doplnok na streamovanie.</string>
 </resources>

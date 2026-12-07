@@ -3482,4 +3482,11 @@
     <string name="interval_stop_watching_title">Berhenti menonton?</string>
     <string name="interval_stop_watching_message">Interval menyimpan posisimu, jadi kamu bisa lanjut dari sini.</string>
     <string name="interval_stop_watching_confirm">Berhenti</string>
+    <string name="interval_stream_no_addons_title">Belum ada add-on sumber</string>
+    <string name="interval_stream_no_addons_hint">Tambahkan add-on streaming dan sumbernya akan muncul di sini.</string>
+    <string name="interval_stream_add_addon">Tambahkan add-on</string>
+    <string name="interval_stream_filtered_title">Tidak ada sumber yang cocok dengan filter ini</string>
+    <string name="interval_stream_show_all">Tampilkan semua sumber</string>
+    <string name="interval_stream_nothing_title">Tidak ada sumber untuk judul ini</string>
+    <string name="interval_stream_nothing_hint">Add-on Anda tidak menemukan apa pun. Coba lagi, atau tambahkan add-on streaming lain.</string>
 </resources>

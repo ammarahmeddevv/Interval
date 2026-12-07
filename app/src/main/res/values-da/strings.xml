@@ -2703,6 +2703,13 @@
     <string name="interval_stop_watching_title">Stop med at se?</string>
     <string name="interval_stop_watching_message">Interval husker, hvor du er, så du kan fortsætte herfra.</string>
     <string name="interval_stop_watching_confirm">Stop</string>
+    <string name="interval_stream_no_addons_title">Ingen kilde-tilføjelser endnu</string>
+    <string name="interval_stream_no_addons_hint">Tilføj en stream-tilføjelse, så vises dens kilder her.</string>
+    <string name="interval_stream_add_addon">Tilføj en tilføjelse</string>
+    <string name="interval_stream_filtered_title">Ingen kilder matcher disse filtre</string>
+    <string name="interval_stream_show_all">Vis alle kilder</string>
+    <string name="interval_stream_nothing_title">Ingen kilder fundet til denne titel</string>
+    <string name="interval_stream_nothing_hint">Dine tilføjelser fandt intet. Prøv igen, eller tilføj en anden stream-tilføjelse.</string>
     <string name="layout_section_sidebar">Navigation</string>
     <string name="layout_section_sidebar_desc">Hvor Udforsk vises.</string>
 </resources>

@@ -3497,4 +3497,11 @@
     <string name="interval_stop_watching_title">Διακοπή προβολής;</string>
     <string name="interval_stop_watching_message">Το Interval κρατά το σημείο σου, για να συνεχίσεις από εδώ.</string>
     <string name="interval_stop_watching_confirm">Διακοπή</string>
+    <string name="interval_stream_no_addons_title">Δεν υπάρχουν ακόμη πρόσθετα πηγών</string>
+    <string name="interval_stream_no_addons_hint">Προσθέστε ένα πρόσθετο ροής και οι πηγές του θα εμφανιστούν εδώ.</string>
+    <string name="interval_stream_add_addon">Προσθήκη πρόσθετου</string>
+    <string name="interval_stream_filtered_title">Καμία πηγή δεν ταιριάζει με αυτά τα φίλτρα</string>
+    <string name="interval_stream_show_all">Εμφάνιση όλων των πηγών</string>
+    <string name="interval_stream_nothing_title">Δεν βρέθηκαν πηγές για αυτόν τον τίτλο</string>
+    <string name="interval_stream_nothing_hint">Τα πρόσθετά σας δεν βρήκαν τίποτα. Δοκιμάστε ξανά ή προσθέστε άλλο πρόσθετο ροής.</string>
 </resources>

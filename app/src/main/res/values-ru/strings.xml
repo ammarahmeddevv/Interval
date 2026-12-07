@@ -3118,6 +3118,13 @@
     <string name="interval_stop_watching_title">Прекратить просмотр?</string>
     <string name="interval_stop_watching_message">Interval запомнит место, и вы продолжите отсюда.</string>
     <string name="interval_stop_watching_confirm">Остановить</string>
+    <string name="interval_stream_no_addons_title">Пока нет дополнений с источниками</string>
+    <string name="interval_stream_no_addons_hint">Добавьте дополнение для стриминга, и его источники появятся здесь.</string>
+    <string name="interval_stream_add_addon">Добавить дополнение</string>
+    <string name="interval_stream_filtered_title">Нет источников, подходящих под эти фильтры</string>
+    <string name="interval_stream_show_all">Показать все источники</string>
+    <string name="interval_stream_nothing_title">Источники для этого названия не найдены</string>
+    <string name="interval_stream_nothing_hint">Ваши дополнения ничего не нашли. Попробуйте ещё раз или добавьте другое дополнение для стриминга.</string>
     <string name="layout_section_sidebar">Навигация</string>
     <string name="layout_section_sidebar_desc">Где показывать «Обзор».</string>
 </resources>

@@ -3171,6 +3171,13 @@
     <string name="interval_stop_watching_title">Prekinuti gledanje?</string>
     <string name="interval_stop_watching_message">Interval pamti gde si stao, pa možeš da nastaviš odavde.</string>
     <string name="interval_stop_watching_confirm">Prekini</string>
+    <string name="interval_stream_no_addons_title">Još nema dodataka za izvore</string>
+    <string name="interval_stream_no_addons_hint">Dodajte dodatak za strimovanje i njegovi izvori će se pojaviti ovde.</string>
+    <string name="interval_stream_add_addon">Dodaj dodatak</string>
+    <string name="interval_stream_filtered_title">Nijedan izvor ne odgovara ovim filterima</string>
+    <string name="interval_stream_show_all">Prikaži sve izvore</string>
+    <string name="interval_stream_nothing_title">Nema izvora za ovaj naslov</string>
+    <string name="interval_stream_nothing_hint">Vaši dodaci nisu ništa pronašli. Pokušajte ponovo ili dodajte još jedan dodatak za strimovanje.</string>
     <string name="layout_section_sidebar">Navigacija</string>
     <string name="layout_section_sidebar_desc">Gde se prikazuje Otkrivanje.</string>
 </resources>

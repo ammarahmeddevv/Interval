@@ -3649,4 +3649,11 @@
     <string name="interval_stop_watching_title">إيقاف المشاهدة؟</string>
     <string name="interval_stop_watching_message">يحفظ Interval موضعك، لتتابع من هنا لاحقًا.</string>
     <string name="interval_stop_watching_confirm">إيقاف</string>
+    <string name="interval_stream_no_addons_title">لا توجد إضافات مصادر بعد</string>
+    <string name="interval_stream_no_addons_hint">أضف إضافة بث وستظهر مصادرها هنا.</string>
+    <string name="interval_stream_add_addon">أضف إضافة</string>
+    <string name="interval_stream_filtered_title">لا توجد مصادر تطابق هذه الفلاتر</string>
+    <string name="interval_stream_show_all">عرض كل المصادر</string>
+    <string name="interval_stream_nothing_title">لم يُعثر على مصادر لهذا العنوان</string>
+    <string name="interval_stream_nothing_hint">لم تجد إضافاتك شيئًا له. حاول مرة أخرى، أو أضف إضافة بث أخرى.</string>
 </resources>

@@ -3565,4 +3565,11 @@
     <string name="interval_stop_watching_title">Abbahagyod a nézést?</string>
     <string name="interval_stop_watching_message">Az Interval megjegyzi, hol tartasz, innen folytathatod.</string>
     <string name="interval_stop_watching_confirm">Leállítás</string>
+    <string name="interval_stream_no_addons_title">Még nincs forrásbővítmény</string>
+    <string name="interval_stream_no_addons_hint">Adj hozzá egy streambővítményt, és a forrásai itt jelennek meg.</string>
+    <string name="interval_stream_add_addon">Bővítmény hozzáadása</string>
+    <string name="interval_stream_filtered_title">Egy forrás sem felel meg ezeknek a szűrőknek</string>
+    <string name="interval_stream_show_all">Összes forrás megjelenítése</string>
+    <string name="interval_stream_nothing_title">Nem található forrás ehhez a címhez</string>
+    <string name="interval_stream_nothing_hint">A bővítményeid nem találtak semmit. Próbáld újra, vagy adj hozzá egy másik streambővítményt.</string>
 </resources>

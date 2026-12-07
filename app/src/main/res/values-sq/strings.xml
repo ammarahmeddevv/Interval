@@ -2894,6 +2894,13 @@
     <string name="interval_stop_watching_title">Të ndalosh shikimin?</string>
     <string name="interval_stop_watching_message">Interval e mban vendin tënd, që të vazhdosh nga këtu.</string>
     <string name="interval_stop_watching_confirm">Ndalo</string>
+    <string name="interval_stream_no_addons_title">Ende nuk ka shtesa burimesh</string>
+    <string name="interval_stream_no_addons_hint">Shtoni një shtesë transmetimi dhe burimet e saj do të shfaqen këtu.</string>
+    <string name="interval_stream_add_addon">Shto një shtesë</string>
+    <string name="interval_stream_filtered_title">Asnjë burim nuk përputhet me këto filtra</string>
+    <string name="interval_stream_show_all">Shfaq të gjitha burimet</string>
+    <string name="interval_stream_nothing_title">Nuk u gjetën burime për këtë titull</string>
+    <string name="interval_stream_nothing_hint">Shtesat tuaja nuk gjetën asgjë. Provoni përsëri ose shtoni një shtesë tjetër transmetimi.</string>
     <string name="layout_section_sidebar">Navigimi</string>
     <string name="layout_section_sidebar_desc">Ku shfaqet Zbulo.</string>
 </resources>

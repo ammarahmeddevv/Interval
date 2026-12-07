@@ -342,6 +342,7 @@ class StreamScreenViewModel @Inject constructor(
         when (event) {
             is StreamScreenEvent.OnAddonFilterSelected -> filterByAddon(event.addonName)
             is StreamScreenEvent.OnQualityFilterToggled -> toggleQualityFilter(event.filter)
+            StreamScreenEvent.OnClearFilters -> refilter { it.copy(selectedAddonFilter = null, qualityFilters = emptySet()) }
             is StreamScreenEvent.OnStreamSelected -> {
                 usenetSelectionStarted = true
                 cancelStreamsLoad()
@@ -1137,12 +1138,13 @@ class StreamScreenViewModel @Inject constructor(
 
         val orderedNames = (directDebridSourceNames + serverSourceNames + addonNames + pluginNames).distinct()
         if (orderedNames.isEmpty()) {
-            updateUiStateIfChanged { it.copy(sourceChips = emptyList()) }
+            updateUiStateIfChanged { it.copy(sourceChips = emptyList(), noSourcesConfigured = true) }
             return
         }
 
         updateUiStateIfChanged { state ->
             state.copy(
+                noSourcesConfigured = false,
                 sourceChips = orderedNames.map { name ->
                     if (name in alreadySucceededNames) {
                         SourceChipItem(name = name, status = SourceChipStatus.SUCCESS)
