@@ -3575,4 +3575,5 @@
     <string name="interval_advanced_extras">Extrák</string>
     <string name="interval_calendar_tab">Naptár lap</string>
     <string name="interval_calendar_tab_subtitle">A közelgő epizódok megjelenítése lapként a felső sávban</string>
+    <string name="interval_watch_party_subtitle">Közös nézés megjelenítése a beállításokban és a lejátszóban</string>
 </resources>

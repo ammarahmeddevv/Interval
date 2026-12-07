@@ -1136,6 +1136,7 @@
     <string name="interval_advanced_extras">Ekstra</string>
     <string name="interval_calendar_tab">Kalender-fane</string>
     <string name="interval_calendar_tab_subtitle">Vis kommende episoder som en fane i topplinjen</string>
+    <string name="interval_watch_party_subtitle">Vis felles visning i innstillinger og spilleren</string>
     <string name="layout_section_sidebar">Navigasjon</string>
     <string name="layout_section_sidebar_desc">Hvor Utforsk vises.</string>
     <string name="layout_discover_location_in_sidebar">Vis i topplinjen</string>

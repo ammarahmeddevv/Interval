@@ -3452,4 +3452,5 @@
     <string name="interval_advanced_extras">Extras</string>
     <string name="interval_calendar_tab">Aba Calendário</string>
     <string name="interval_calendar_tab_subtitle">Mostrar os próximos episódios como uma aba na barra superior</string>
+    <string name="interval_watch_party_subtitle">Mostrar Assistir junto nas Configurações e no player</string>
 </resources>

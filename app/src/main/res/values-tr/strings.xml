@@ -3612,4 +3612,5 @@
     <string name="interval_advanced_extras">Ekstralar</string>
     <string name="interval_calendar_tab">Takvim sekmesi</string>
     <string name="interval_calendar_tab_subtitle">Yaklaşan bölümleri üst çubukta bir sekme olarak göster</string>
+    <string name="interval_watch_party_subtitle">Birlikte izle özelliğini Ayarlar\'da ve oynatıcıda göster</string>
 </resources>

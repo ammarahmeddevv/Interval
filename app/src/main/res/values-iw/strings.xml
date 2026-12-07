@@ -3604,4 +3604,5 @@
     <string name="interval_advanced_extras">תוספות</string>
     <string name="interval_calendar_tab">לשונית לוח שנה</string>
     <string name="interval_calendar_tab_subtitle">הצגת הפרקים הקרובים כלשונית בסרגל העליון</string>
+    <string name="interval_watch_party_subtitle">הצגת צפייה משותפת בהגדרות ובנגן</string>
 </resources>

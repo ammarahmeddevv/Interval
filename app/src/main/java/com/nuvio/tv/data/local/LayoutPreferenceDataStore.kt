@@ -134,6 +134,7 @@ class LayoutPreferenceDataStore @Inject constructor(
     private val smoothBringIntoViewEnabledKey = booleanPreferencesKey("smooth_bring_into_view_enabled")
     private val fastHorizontalNavigationEnabledKey = booleanPreferencesKey("fast_horizontal_navigation_enabled")
     private val calendarTabEnabledKey = booleanPreferencesKey("interval_calendar_tab_enabled")
+    private val watchPartyEnabledKey = booleanPreferencesKey("interval_watch_party_enabled")
     private val followAddonsOrderKey = booleanPreferencesKey("follow_addons_order")
     private val composeHighlighterEnabledKey = booleanPreferencesKey("compose_highlighter_enabled")
 
@@ -464,6 +465,17 @@ class LayoutPreferenceDataStore @Inject constructor(
     /** Spec 7: Calendar is not a default tab; Advanced settings can bring it back. */
     val calendarTabEnabled: Flow<Boolean> = profileFlow { prefs ->
         prefs[calendarTabEnabledKey] ?: false
+    }
+
+    /** Spec 7: watch party stays out of the default UI; Advanced settings can bring it back. */
+    val watchPartyEnabled: Flow<Boolean> = profileFlow { prefs ->
+        prefs[watchPartyEnabledKey] ?: false
+    }
+
+    suspend fun setWatchPartyEnabled(enabled: Boolean) {
+        store().edit { prefs ->
+            prefs[watchPartyEnabledKey] = enabled
+        }
     }
 
     suspend fun setCalendarTabEnabled(enabled: Boolean) {

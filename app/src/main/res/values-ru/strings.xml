@@ -3128,6 +3128,7 @@
     <string name="interval_advanced_extras">Дополнительно</string>
     <string name="interval_calendar_tab">Вкладка «Календарь»</string>
     <string name="interval_calendar_tab_subtitle">Показывать предстоящие серии отдельной вкладкой в верхней панели</string>
+    <string name="interval_watch_party_subtitle">Показывать совместный просмотр в настройках и плеере</string>
     <string name="layout_section_sidebar">Навигация</string>
     <string name="layout_section_sidebar_desc">Где показывать «Обзор».</string>
 </resources>

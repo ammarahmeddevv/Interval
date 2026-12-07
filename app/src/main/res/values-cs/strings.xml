@@ -2848,6 +2848,7 @@
     <string name="interval_advanced_extras">Doplňky</string>
     <string name="interval_calendar_tab">Karta Kalendář</string>
     <string name="interval_calendar_tab_subtitle">Zobrazit nadcházející epizody jako kartu v horní liště</string>
+    <string name="interval_watch_party_subtitle">Zobrazit společné sledování v nastavení a v přehrávači</string>
     <string name="layout_section_sidebar">Navigace</string>
     <string name="layout_section_sidebar_desc">Kde se zobrazuje Objevovat.</string>
 </resources>

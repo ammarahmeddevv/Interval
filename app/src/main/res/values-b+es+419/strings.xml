@@ -3603,4 +3603,5 @@
     <string name="interval_advanced_extras">Extras</string>
     <string name="interval_calendar_tab">Pestaña Calendario</string>
     <string name="interval_calendar_tab_subtitle">Mostrar los próximos episodios como una pestaña en la barra superior</string>
+    <string name="interval_watch_party_subtitle">Mostrar Ver en grupo en Configuración y en el reproductor</string>
 </resources>

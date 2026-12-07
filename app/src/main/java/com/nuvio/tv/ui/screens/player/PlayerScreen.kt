@@ -226,6 +226,7 @@ fun PlayerScreen(
     val partyState by viewModel.party.state.collectAsState()
     val partyPlayback by viewModel.party.playback.collectAsState()
     val partyAvailable by viewModel.party.available.collectAsState()
+    val partyShown by viewModel.party.shown.collectAsState()
     val partyCanUse by viewModel.party.canUse.collectAsState()
     val partyProfile by viewModel.party.profile.collectAsState()
     var partyNotice by remember { mutableStateOf<PartyNotice?>(null) }
@@ -1690,7 +1691,7 @@ fun PlayerScreen(
                 onShowChaptersPanel = { viewModel.onEvent(PlayerEvent.OnShowChaptersPanel) },
                 onShowEpisodesPanel = { viewModel.onEvent(PlayerEvent.OnShowEpisodesPanel) },
                 onShowSourcesPanel = { viewModel.onEvent(PlayerEvent.OnShowSourcesPanel) },
-                onShowPartyPanel = if (partyAvailable && viewModel.canUseParty) {
+                onShowPartyPanel = if ((partyShown || partyState.party != null) && viewModel.canUseParty) {
                     { viewModel.onEvent(PlayerEvent.OnShowPartyPanel) }
                 } else {
                     null

@@ -3595,4 +3595,5 @@
     <string name="interval_advanced_extras">Extra</string>
     <string name="interval_calendar_tab">Fila Calendar</string>
     <string name="interval_calendar_tab_subtitle">Arată episoadele viitoare ca filă în bara de sus</string>
+    <string name="interval_watch_party_subtitle">Arată vizionarea în grup în Setări și în player</string>
 </resources>

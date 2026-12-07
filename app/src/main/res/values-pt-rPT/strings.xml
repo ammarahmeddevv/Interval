@@ -3565,4 +3565,5 @@
     <string name="interval_advanced_extras">Extras</string>
     <string name="interval_calendar_tab">Separador Calendário</string>
     <string name="interval_calendar_tab_subtitle">Mostrar os próximos episódios como um separador na barra superior</string>
+    <string name="interval_watch_party_subtitle">Mostrar Ver em conjunto nas Definições e no leitor</string>
 </resources>

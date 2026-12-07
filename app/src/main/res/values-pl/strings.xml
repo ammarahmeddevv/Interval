@@ -3678,4 +3678,5 @@
     <string name="interval_advanced_extras">Dodatki</string>
     <string name="interval_calendar_tab">Karta Kalendarz</string>
     <string name="interval_calendar_tab_subtitle">Pokazuj nadchodzące odcinki jako kartę na górnym pasku</string>
+    <string name="interval_watch_party_subtitle">Pokazuj wspólne oglądanie w ustawieniach i odtwarzaczu</string>
 </resources>

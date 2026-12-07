@@ -3492,4 +3492,5 @@
     <string name="interval_advanced_extras">Ekstra</string>
     <string name="interval_calendar_tab">Tab Kalender</string>
     <string name="interval_calendar_tab_subtitle">Tampilkan episode mendatang sebagai tab di bilah atas</string>
+    <string name="interval_watch_party_subtitle">Tampilkan Nonton bareng di Setelan dan pemutar</string>
 </resources>

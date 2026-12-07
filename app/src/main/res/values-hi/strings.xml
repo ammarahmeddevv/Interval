@@ -1011,6 +1011,7 @@
     <string name="interval_advanced_extras">अतिरिक्त</string>
     <string name="interval_calendar_tab">कैलेंडर टैब</string>
     <string name="interval_calendar_tab_subtitle">आने वाले एपिसोड को ऊपर की बार में एक टैब के रूप में दिखाएँ</string>
+    <string name="interval_watch_party_subtitle">सेटिंग्स और प्लेयर में साथ में देखें दिखाएँ</string>
     <string name="layout_section_sidebar">नेविगेशन</string>
     <string name="layout_section_sidebar_desc">डिस्कवर कहाँ दिखे।</string>
     <string name="layout_discover_location_in_sidebar">ऊपर की बार में दिखाएँ</string>

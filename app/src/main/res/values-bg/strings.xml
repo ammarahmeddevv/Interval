@@ -3416,4 +3416,5 @@
     <string name="interval_advanced_extras">Допълнителни</string>
     <string name="interval_calendar_tab">Раздел „Календар“</string>
     <string name="interval_calendar_tab_subtitle">Показване на предстоящите епизоди като раздел в горната лента</string>
+    <string name="interval_watch_party_subtitle">Показване на съвместното гледане в настройките и плейъра</string>
 </resources>

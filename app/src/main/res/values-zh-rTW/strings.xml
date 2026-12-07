@@ -3242,6 +3242,7 @@
     <string name="interval_advanced_extras">附加功能</string>
     <string name="interval_calendar_tab">行事曆分頁</string>
     <string name="interval_calendar_tab_subtitle">在頂端列以分頁顯示即將播出的集數</string>
+    <string name="interval_watch_party_subtitle">在設定和播放器中顯示一起看</string>
     <string name="layout_section_sidebar">導覽</string>
     <string name="layout_section_sidebar_desc">「探索」顯示的位置。</string>
 </resources>

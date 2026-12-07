@@ -2285,6 +2285,7 @@
     <string name="interval_advanced_extras">Extras</string>
     <string name="interval_calendar_tab">Tab „Kalender“</string>
     <string name="interval_calendar_tab_subtitle">Kommende Folgen als Tab in der oberen Leiste anzeigen</string>
+    <string name="interval_watch_party_subtitle">Gemeinsam schauen in den Einstellungen und im Player anzeigen</string>
     <string name="layout_section_sidebar">Navigation</string>
     <string name="layout_section_sidebar_desc">Wo Entdecken erscheint.</string>
 </resources>

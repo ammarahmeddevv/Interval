@@ -3624,4 +3624,5 @@
     <string name="interval_advanced_extras">Doplnky</string>
     <string name="interval_calendar_tab">Karta Kalendár</string>
     <string name="interval_calendar_tab_subtitle">Zobraziť nadchádzajúce epizódy ako kartu v hornej lište</string>
+    <string name="interval_watch_party_subtitle">Zobraziť spoločné sledovanie v nastaveniach a v prehrávači</string>
 </resources>

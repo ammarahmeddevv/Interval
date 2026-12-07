@@ -3181,6 +3181,7 @@
     <string name="interval_advanced_extras">Dodatno</string>
     <string name="interval_calendar_tab">Kartica Kalendar</string>
     <string name="interval_calendar_tab_subtitle">Prikaži predstojeće epizode kao karticu u gornjoj traci</string>
+    <string name="interval_watch_party_subtitle">Prikaži zajedničko gledanje u podešavanjima i plejeru</string>
     <string name="layout_section_sidebar">Navigacija</string>
     <string name="layout_section_sidebar_desc">Gde se prikazuje Otkrivanje.</string>
 </resources>

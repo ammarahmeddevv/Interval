@@ -2272,6 +2272,7 @@
     <string name="interval_advanced_extras">கூடுதல்</string>
     <string name="interval_calendar_tab">நாட்காட்டி தாவல்</string>
     <string name="interval_calendar_tab_subtitle">வரவிருக்கும் எபிசோடுகளை மேல் பட்டியில் ஒரு தாவலாகக் காட்டு</string>
+    <string name="interval_watch_party_subtitle">அமைப்புகளிலும் பிளேயரிலும் சேர்ந்து பார்ப்பதைக் காட்டு</string>
     <string name="layout_section_sidebar">வழிசெலுத்தல்</string>
     <string name="layout_section_sidebar_desc">கண்டறி எங்கே தோன்றும்.</string>
 </resources>

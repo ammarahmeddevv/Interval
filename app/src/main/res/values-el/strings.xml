@@ -3507,4 +3507,5 @@
     <string name="interval_advanced_extras">Επιπλέον</string>
     <string name="interval_calendar_tab">Καρτέλα Ημερολογίου</string>
     <string name="interval_calendar_tab_subtitle">Εμφάνιση των επερχόμενων επεισοδίων ως καρτέλα στην πάνω γραμμή</string>
+    <string name="interval_watch_party_subtitle">Εμφάνιση της κοινής προβολής στις ρυθμίσεις και στο πρόγραμμα αναπαραγωγής</string>
 </resources>

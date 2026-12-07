@@ -58,6 +58,7 @@ class PartyRepository @Inject constructor(
     private val avatarRepository: AvatarRepository,
     private val syncClientIdentity: SyncClientIdentity,
     private val serverConfiguration: ServerConfiguration,
+    layoutPreferences: com.nuvio.tv.data.local.LayoutPreferenceDataStore,
 ) {
     private val dispatcher = Dispatchers.Default.limitedParallelism(1)
     private val scope = CoroutineScope(SupervisorJob() + dispatcher)
@@ -81,6 +82,11 @@ class PartyRepository @Inject constructor(
 
     private val _available = MutableStateFlow(serverConfiguration.capabilities.watchParty)
     val available: StateFlow<Boolean> = _available.asStateFlow()
+
+    /** Whether to offer watch party at all: the server allows it and Advanced > Extras turns it on. */
+    val shown: StateFlow<Boolean> = combine(_available, layoutPreferences.watchPartyEnabled) { available, enabled ->
+        available && enabled
+    }.stateIn(scope, SharingStarted.Eagerly, false)
 
     val canUse: StateFlow<Boolean> = combine(_available, authManager.authState) { available, auth ->
         available && auth is AuthState.FullAccount

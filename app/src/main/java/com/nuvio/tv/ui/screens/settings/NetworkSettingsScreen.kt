@@ -466,6 +466,14 @@ fun AdvancedSettingsContent(
                         viewModel.onEvent(AdvancedSettingsEvent.SetCalendarTabEnabled(!uiState.calendarTabEnabled))
                     }
                 )
+                SettingsToggleRow(
+                    title = stringResource(R.string.party_title),
+                    subtitle = stringResource(R.string.interval_watch_party_subtitle),
+                    checked = uiState.watchPartyEnabled,
+                    onToggle = {
+                        viewModel.onEvent(AdvancedSettingsEvent.SetWatchPartyEnabled(!uiState.watchPartyEnabled))
+                    }
+                )
             }
         }
 

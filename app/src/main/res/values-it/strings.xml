@@ -3598,4 +3598,5 @@
     <string name="interval_advanced_extras">Extra</string>
     <string name="interval_calendar_tab">Scheda Calendario</string>
     <string name="interval_calendar_tab_subtitle">Mostra i prossimi episodi come scheda nella barra in alto</string>
+    <string name="interval_watch_party_subtitle">Mostra la visione di gruppo nelle impostazioni e nel player</string>
 </resources>

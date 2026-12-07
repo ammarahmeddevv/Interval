@@ -3445,4 +3445,5 @@
     <string name="interval_advanced_extras">その他</string>
     <string name="interval_calendar_tab">カレンダータブ</string>
     <string name="interval_calendar_tab_subtitle">今後のエピソードを上部バーのタブとして表示</string>
+    <string name="interval_watch_party_subtitle">ウォッチパーティーを設定とプレーヤーに表示</string>
 </resources>
