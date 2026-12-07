@@ -3681,6 +3681,7 @@
     <string name="interval_journal_import_matching">Matching %1$d of %2$d…</string>
     <string name="interval_journal_import_done">Films added to your Journal: %1$d.</string>
     <string name="interval_journal_import_done_unmatched">Films added to your Journal: %1$d. Not matched: %2$d.</string>
+    <string name="interval_journal_import_watchlist">Added to your Library from your watchlist: %1$d.</string>
     <string name="web_letterboxd_import_title">Import from Letterboxd</string>
     <string name="web_letterboxd_import_subtitle">Choose the ZIP you exported from Letterboxd (Settings › Data). Your watched films and ratings are added on your TV.</string>
     <string name="web_letterboxd_import_choose">Choose ZIP file</string>

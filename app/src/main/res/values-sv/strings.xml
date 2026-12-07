@@ -1811,6 +1811,7 @@
     <string name="interval_journal_import_matching">Matchar %1$d av %2$d…</string>
     <string name="interval_journal_import_done">Filmer tillagda i dagboken: %1$d.</string>
     <string name="interval_journal_import_done_unmatched">Filmer tillagda i dagboken: %1$d. Ej matchade: %2$d.</string>
+    <string name="interval_journal_import_watchlist">Tillagda i biblioteket från bevakningslistan: %1$d.</string>
     <string name="web_letterboxd_import_title">Importera från Letterboxd</string>
     <string name="web_letterboxd_import_subtitle">Välj ZIP-filen du exporterade från Letterboxd (Settings › Data). Dina sedda filmer och betyg läggs till på tv:n.</string>
     <string name="web_letterboxd_import_choose">Välj ZIP-fil</string>

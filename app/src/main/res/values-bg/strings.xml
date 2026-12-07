@@ -3449,6 +3449,7 @@
     <string name="interval_journal_import_matching">Съпоставяне %1$d от %2$d…</string>
     <string name="interval_journal_import_done">Добавени филми в дневника: %1$d.</string>
     <string name="interval_journal_import_done_unmatched">Добавени филми в дневника: %1$d. Несъпоставени: %2$d.</string>
+    <string name="interval_journal_import_watchlist">Добавени в библиотеката от списъка за гледане: %1$d.</string>
     <string name="web_letterboxd_import_title">Импорт от Letterboxd</string>
     <string name="web_letterboxd_import_subtitle">Изберете ZIP файла, изнесен от Letterboxd (Settings › Data). Гледаните филми и оценките се добавят на телевизора.</string>
     <string name="web_letterboxd_import_choose">Избор на ZIP файл</string>

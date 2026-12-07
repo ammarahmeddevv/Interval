@@ -3540,6 +3540,7 @@
     <string name="interval_journal_import_matching">Αντιστοίχιση %1$d από %2$d…</string>
     <string name="interval_journal_import_done">Ταινίες που προστέθηκαν στο ημερολόγιο: %1$d.</string>
     <string name="interval_journal_import_done_unmatched">Ταινίες που προστέθηκαν στο ημερολόγιο: %1$d. Χωρίς αντιστοίχιση: %2$d.</string>
+    <string name="interval_journal_import_watchlist">Προστέθηκαν στη βιβλιοθήκη από τη λίστα παρακολούθησης: %1$d.</string>
     <string name="web_letterboxd_import_title">Εισαγωγή από Letterboxd</string>
     <string name="web_letterboxd_import_subtitle">Επίλεξε το ZIP που εξήγαγες από το Letterboxd (Settings › Data). Οι ταινίες που είδες και οι βαθμολογίες προστίθενται στην τηλεόραση.</string>
     <string name="web_letterboxd_import_choose">Επιλογή αρχείου ZIP</string>

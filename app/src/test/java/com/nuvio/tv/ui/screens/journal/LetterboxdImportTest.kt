@@ -37,6 +37,22 @@ class LetterboxdImportTest {
     }
 
     @Test
+    fun `watchlist films are not watches`() {
+        val films = parseLetterboxdExport(
+            zip(
+                "watched.csv" to "Date,Name,Year,Letterboxd URI\n2024-01-02,Heat,1995,x\n",
+                "watchlist.csv" to "Date,Name,Year,Letterboxd URI\n2024-02-01,Heat,1995,x\n2024-02-02,Stalker,1979,s\n"
+            )
+        )!!.associateBy { it.name }
+
+        assertEquals(LetterboxdFilm("Stalker", 1979, null, null, onWatchlist = true), films["Stalker"])
+        assertEquals(false, films["Stalker"]!!.seen)
+        // Watched and still listed: it stays a watch dated by watched.csv.
+        assertEquals(LetterboxdFilm("Heat", 1995, LocalDate.of(2024, 1, 2), null, onWatchlist = true), films["Heat"])
+        assertEquals(true, films["Heat"]!!.seen)
+    }
+
+    @Test
     fun `anything else is not an export`() {
         assertNull(parseLetterboxdExport(zip("readme.txt" to "hi")))
         assertNull(parseLetterboxdExport("not a zip".toByteArray()))

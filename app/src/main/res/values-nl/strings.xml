@@ -3618,6 +3618,7 @@
     <string name="interval_journal_import_matching">Koppelen %1$d van %2$d…</string>
     <string name="interval_journal_import_done">Films toegevoegd aan je dagboek: %1$d.</string>
     <string name="interval_journal_import_done_unmatched">Films toegevoegd aan je dagboek: %1$d. Niet gekoppeld: %2$d.</string>
+    <string name="interval_journal_import_watchlist">Uit je kijklijst aan je bibliotheek toegevoegd: %1$d.</string>
     <string name="web_letterboxd_import_title">Importeren uit Letterboxd</string>
     <string name="web_letterboxd_import_subtitle">Kies de ZIP die je uit Letterboxd hebt geëxporteerd (Settings › Data). Je bekeken films en beoordelingen komen op je tv.</string>
     <string name="web_letterboxd_import_choose">ZIP-bestand kiezen</string>

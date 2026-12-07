@@ -1044,6 +1044,7 @@
     <string name="interval_journal_import_matching">%2$d में से %1$d का मिलान…</string>
     <string name="interval_journal_import_done">आपकी जर्नल में जोड़ी गई फ़िल्में: %1$d।</string>
     <string name="interval_journal_import_done_unmatched">आपकी जर्नल में जोड़ी गई फ़िल्में: %1$d। मिलान नहीं हुआ: %2$d।</string>
+    <string name="interval_journal_import_watchlist">वॉचलिस्ट से लाइब्रेरी में जोड़े गए: %1$d.</string>
     <string name="web_letterboxd_import_title">Letterboxd से इंपोर्ट करें</string>
     <string name="web_letterboxd_import_subtitle">Letterboxd से एक्सपोर्ट की गई ZIP चुनें (Settings › Data)। आपकी देखी गई फ़िल्में और रेटिंग टीवी पर जुड़ जाएँगी।</string>
     <string name="web_letterboxd_import_choose">ZIP फ़ाइल चुनें</string>

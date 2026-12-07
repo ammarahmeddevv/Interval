@@ -3605,6 +3605,7 @@
     <string name="interval_journal_import_matching">Uparivanje %1$d od %2$d…</string>
     <string name="interval_journal_import_done">Filmova dodano u dnevnik: %1$d.</string>
     <string name="interval_journal_import_done_unmatched">Filmova dodano u dnevnik: %1$d. Neupareno: %2$d.</string>
+    <string name="interval_journal_import_watchlist">Dodano u knjižnicu s liste za gledanje: %1$d.</string>
     <string name="web_letterboxd_import_title">Uvoz s Letterboxda</string>
     <string name="web_letterboxd_import_subtitle">Odaberi ZIP koji si izvezao s Letterboxda (Settings › Data). Pogledani filmovi i ocjene dodaju se na TV.</string>
     <string name="web_letterboxd_import_choose">Odaberi ZIP datoteku</string>

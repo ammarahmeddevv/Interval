@@ -3631,6 +3631,7 @@
     <string name="interval_journal_import_matching">Abbinamento %1$d di %2$d…</string>
     <string name="interval_journal_import_done">Film aggiunti al diario: %1$d.</string>
     <string name="interval_journal_import_done_unmatched">Film aggiunti al diario: %1$d. Non abbinati: %2$d.</string>
+    <string name="interval_journal_import_watchlist">Aggiunti alla libreria dalla lista da guardare: %1$d.</string>
     <string name="web_letterboxd_import_title">Importa da Letterboxd</string>
     <string name="web_letterboxd_import_subtitle">Scegli lo ZIP esportato da Letterboxd (Settings › Data). I film visti e i voti vengono aggiunti sulla TV.</string>
     <string name="web_letterboxd_import_choose">Scegli file ZIP</string>

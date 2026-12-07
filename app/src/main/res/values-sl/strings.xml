@@ -2220,6 +2220,7 @@
     <string name="interval_journal_import_matching">Povezovanje %1$d od %2$d…</string>
     <string name="interval_journal_import_done">Filmov dodanih v dnevnik: %1$d.</string>
     <string name="interval_journal_import_done_unmatched">Filmov dodanih v dnevnik: %1$d. Nepovezanih: %2$d.</string>
+    <string name="interval_journal_import_watchlist">Dodano v knjižnico s seznama za ogled: %1$d.</string>
     <string name="web_letterboxd_import_title">Uvoz iz Letterboxda</string>
     <string name="web_letterboxd_import_subtitle">Izberite ZIP, ki ste ga izvozili iz Letterboxda (Settings › Data). Ogledani filmi in ocene se dodajo na televizor.</string>
     <string name="web_letterboxd_import_choose">Izberi datoteko ZIP</string>

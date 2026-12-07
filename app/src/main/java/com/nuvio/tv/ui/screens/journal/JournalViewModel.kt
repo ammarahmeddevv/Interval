@@ -99,8 +99,9 @@ class JournalViewModel @Inject constructor(
                 setImportStatus(context.getString(R.string.interval_journal_import_matching, done, total))
             }
             setImportStatus(
-                if (result.unmatched == 0) context.getString(R.string.interval_journal_import_done, result.added)
-                else context.getString(R.string.interval_journal_import_done_unmatched, result.added, result.unmatched)
+                (if (result.unmatched == 0) context.getString(R.string.interval_journal_import_done, result.added)
+                else context.getString(R.string.interval_journal_import_done_unmatched, result.added, result.unmatched)) +
+                    (if (result.watchlisted > 0) " " + context.getString(R.string.interval_journal_import_watchlist, result.watchlisted) else "")
             )
         }
         return true

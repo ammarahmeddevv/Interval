@@ -3478,6 +3478,7 @@
     <string name="interval_journal_import_matching">照合中 %1$d / %2$d…</string>
     <string name="interval_journal_import_done">記録に追加した映画: %1$d 件。</string>
     <string name="interval_journal_import_done_unmatched">記録に追加した映画: %1$d 件。照合できなかった映画: %2$d 件。</string>
+    <string name="interval_journal_import_watchlist">ウォッチリストからライブラリに追加: %1$d</string>
     <string name="web_letterboxd_import_title">Letterboxd から読み込む</string>
     <string name="web_letterboxd_import_subtitle">Letterboxd から書き出した ZIP を選んでください (Settings › Data)。観た映画と評価がテレビに追加されます。</string>
     <string name="web_letterboxd_import_choose">ZIP ファイルを選択</string>

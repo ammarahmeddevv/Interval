@@ -3657,6 +3657,7 @@
     <string name="interval_journal_import_matching">Párovanie %1$d z %2$d…</string>
     <string name="interval_journal_import_done">Filmy pridané do denníka: %1$d.</string>
     <string name="interval_journal_import_done_unmatched">Filmy pridané do denníka: %1$d. Nespárované: %2$d.</string>
+    <string name="interval_journal_import_watchlist">Pridané do knižnice zo zoznamu na pozretie: %1$d.</string>
     <string name="web_letterboxd_import_title">Import z Letterboxd</string>
     <string name="web_letterboxd_import_subtitle">Vyberte ZIP exportovaný z Letterboxd (Settings › Data). Pozreté filmy a hodnotenia sa pridajú do televízora.</string>
     <string name="web_letterboxd_import_choose">Vybrať súbor ZIP</string>

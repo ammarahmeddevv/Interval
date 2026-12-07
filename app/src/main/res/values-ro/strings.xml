@@ -3628,6 +3628,7 @@
     <string name="interval_journal_import_matching">Se potrivesc %1$d din %2$d…</string>
     <string name="interval_journal_import_done">Filme adăugate în jurnal: %1$d.</string>
     <string name="interval_journal_import_done_unmatched">Filme adăugate în jurnal: %1$d. Nepotrivite: %2$d.</string>
+    <string name="interval_journal_import_watchlist">Adăugate în bibliotecă din lista de vizionare: %1$d.</string>
     <string name="web_letterboxd_import_title">Importă din Letterboxd</string>
     <string name="web_letterboxd_import_subtitle">Alege ZIP-ul exportat din Letterboxd (Settings › Data). Filmele văzute și notele se adaugă pe televizor.</string>
     <string name="web_letterboxd_import_choose">Alege fișierul ZIP</string>
