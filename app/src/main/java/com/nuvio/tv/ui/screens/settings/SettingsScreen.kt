@@ -1080,8 +1080,10 @@ private fun IntegrationSettingsContent(
     tmdbFocusRequester: FocusRequester,
     mdbListFocusRequester: FocusRequester,
     animeSkipFocusRequester: FocusRequester,
-    autoFocusEnabled: Boolean
+    autoFocusEnabled: Boolean,
+    advancedViewModel: AdvancedSettingsViewModel = hiltViewModel()
 ) {
+    val showUsenet = advancedViewModel.uiState.collectAsStateWithLifecycle().value.moreSourcesEnabled
     BackHandler(enabled = selectedSection != IntegrationSettingsSection.Hub) {
         onSelectSection(IntegrationSettingsSection.Hub)
     }
@@ -1146,7 +1148,7 @@ private fun IntegrationSettingsContent(
                                     }
                                 )
                             }
-                            item(key = "integration_hub_usenet") {
+                            if (showUsenet) item(key = "integration_hub_usenet") {
                                 SettingsActionRow(
                                     title = stringResource(R.string.usenet_title),
                                     subtitle = stringResource(R.string.settings_usenet_subtitle),

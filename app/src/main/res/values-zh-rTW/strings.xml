@@ -3243,6 +3243,8 @@
     <string name="interval_calendar_tab">行事曆分頁</string>
     <string name="interval_calendar_tab_subtitle">在頂端列以分頁顯示即將播出的集數</string>
     <string name="interval_watch_party_subtitle">在設定和播放器中顯示一起看</string>
+    <string name="interval_more_sources">媒體伺服器、Usenet 和外掛程式</string>
+    <string name="interval_more_sources_subtitle">在「內容與探索」和「整合」中顯示它們的設定。</string>
     <string name="interval_nav_movies">電影</string>
     <string name="interval_nav_shows">影集</string>
     <string name="interval_addon_answered_in">%1$d 毫秒內回應</string>

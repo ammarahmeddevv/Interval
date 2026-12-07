@@ -2714,6 +2714,8 @@
     <string name="interval_calendar_tab">Fanen Kalender</string>
     <string name="interval_calendar_tab_subtitle">Vis kommende afsnit som en fane i topbjælken</string>
     <string name="interval_watch_party_subtitle">Vis fælles visning i indstillinger og afspilleren</string>
+    <string name="interval_more_sources">Medieservere, Usenet og plugins</string>
+    <string name="interval_more_sources_subtitle">Vis deres indstillinger under Indhold og opdagelse og Integrationer.</string>
     <string name="interval_nav_movies">Film</string>
     <string name="interval_nav_shows">Serier</string>
     <string name="interval_addon_answered_in">Svarede på %1$d ms</string>

@@ -3243,6 +3243,8 @@
     <string name="interval_calendar_tab">日历标签页</string>
     <string name="interval_calendar_tab_subtitle">在顶部栏中以标签页显示即将播出的剧集</string>
     <string name="interval_watch_party_subtitle">在设置和播放器中显示一起看</string>
+    <string name="interval_more_sources">媒体服务器、Usenet 和插件</string>
+    <string name="interval_more_sources_subtitle">在“内容与发现”和“集成”中显示它们的设置。</string>
     <string name="interval_nav_movies">电影</string>
     <string name="interval_nav_shows">剧集</string>
     <string name="interval_addon_answered_in">%1$d 毫秒内响应</string>

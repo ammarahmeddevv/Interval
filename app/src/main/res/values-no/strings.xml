@@ -1137,6 +1137,8 @@
     <string name="interval_calendar_tab">Kalender-fane</string>
     <string name="interval_calendar_tab_subtitle">Vis kommende episoder som en fane i topplinjen</string>
     <string name="interval_watch_party_subtitle">Vis felles visning i innstillinger og spilleren</string>
+    <string name="interval_more_sources">Medieservere, Usenet og programtillegg</string>
+    <string name="interval_more_sources_subtitle">Vis innstillingene deres under Innhold og oppdagelse og Integrasjoner.</string>
     <string name="interval_nav_movies">Filmer</string>
     <string name="interval_nav_shows">Serier</string>
     <string name="interval_addon_answered_in">Svarte på %1$d ms</string>

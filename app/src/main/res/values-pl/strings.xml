@@ -3679,6 +3679,8 @@
     <string name="interval_calendar_tab">Karta Kalendarz</string>
     <string name="interval_calendar_tab_subtitle">Pokazuj nadchodzące odcinki jako kartę na górnym pasku</string>
     <string name="interval_watch_party_subtitle">Pokazuj wspólne oglądanie w ustawieniach i odtwarzaczu</string>
+    <string name="interval_more_sources">Serwery multimediów, Usenet i wtyczki</string>
+    <string name="interval_more_sources_subtitle">Pokaż ich ustawienia w Treściach i odkrywaniu oraz Integracjach.</string>
     <string name="interval_nav_movies">Filmy</string>
     <string name="interval_nav_shows">Seriale</string>
     <string name="interval_addon_answered_in">Odpowiedź w %1$d ms</string>

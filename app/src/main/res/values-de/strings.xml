@@ -2286,6 +2286,8 @@
     <string name="interval_calendar_tab">Tab „Kalender“</string>
     <string name="interval_calendar_tab_subtitle">Kommende Folgen als Tab in der oberen Leiste anzeigen</string>
     <string name="interval_watch_party_subtitle">Gemeinsam schauen in den Einstellungen und im Player anzeigen</string>
+    <string name="interval_more_sources">Medienserver, Usenet und Plugins</string>
+    <string name="interval_more_sources_subtitle">Zeigt ihre Einstellungen unter Inhalte &amp; Entdecken und Integrationen.</string>
     <string name="interval_nav_movies">Filme</string>
     <string name="interval_nav_shows">Serien</string>
     <string name="interval_addon_answered_in">Antwort in %1$d ms</string>

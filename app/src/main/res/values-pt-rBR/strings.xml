@@ -3453,6 +3453,8 @@
     <string name="interval_calendar_tab">Aba Calendário</string>
     <string name="interval_calendar_tab_subtitle">Mostrar os próximos episódios como uma aba na barra superior</string>
     <string name="interval_watch_party_subtitle">Mostrar Assistir junto nas Configurações e no player</string>
+    <string name="interval_more_sources">Servidores de mídia, Usenet e plugins</string>
+    <string name="interval_more_sources_subtitle">Mostra as configurações em Conteúdo e descoberta e Integrações.</string>
     <string name="interval_nav_movies">Filmes</string>
     <string name="interval_nav_shows">Séries</string>
     <string name="interval_addon_answered_in">Respondeu em %1$d ms</string>

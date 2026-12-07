@@ -3576,6 +3576,8 @@
     <string name="interval_calendar_tab">Naptár lap</string>
     <string name="interval_calendar_tab_subtitle">A közelgő epizódok megjelenítése lapként a felső sávban</string>
     <string name="interval_watch_party_subtitle">Közös nézés megjelenítése a beállításokban és a lejátszóban</string>
+    <string name="interval_more_sources">Médiaszerverek, Usenet és bővítmények</string>
+    <string name="interval_more_sources_subtitle">Beállításaik megjelenítése a Tartalom és felfedezés és az Integrációk alatt.</string>
     <string name="interval_nav_movies">Filmek</string>
     <string name="interval_nav_shows">Sorozatok</string>
     <string name="interval_addon_answered_in">Válaszidő: %1$d ms</string>

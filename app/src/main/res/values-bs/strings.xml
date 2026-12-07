@@ -1506,6 +1506,8 @@
     <string name="interval_calendar_tab">Kartica Kalendar</string>
     <string name="interval_calendar_tab_subtitle">Prikaži nadolazeće epizode kao karticu u gornjoj traci</string>
     <string name="interval_watch_party_subtitle">Prikaži zajedničko gledanje u postavkama i plejeru</string>
+    <string name="interval_more_sources">Medijski serveri, Usenet i dodaci</string>
+    <string name="interval_more_sources_subtitle">Prikaži njihove postavke u Sadržaju i otkrivanju i Integracijama.</string>
     <string name="interval_nav_movies">Filmovi</string>
     <string name="interval_nav_shows">Serije</string>
     <string name="interval_addon_answered_in">Odgovorio za %1$d ms</string>

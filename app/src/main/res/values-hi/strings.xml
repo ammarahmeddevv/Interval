@@ -1012,6 +1012,8 @@
     <string name="interval_calendar_tab">कैलेंडर टैब</string>
     <string name="interval_calendar_tab_subtitle">आने वाले एपिसोड को ऊपर की बार में एक टैब के रूप में दिखाएँ</string>
     <string name="interval_watch_party_subtitle">सेटिंग्स और प्लेयर में साथ में देखें दिखाएँ</string>
+    <string name="interval_more_sources">मीडिया सर्वर, Usenet और प्लगइन</string>
+    <string name="interval_more_sources_subtitle">इनकी सेटिंग कंटेंट और डिस्कवरी तथा इंटीग्रेशन में दिखाएँ।</string>
     <string name="interval_nav_movies">फ़िल्में</string>
     <string name="interval_nav_shows">शो</string>
     <string name="interval_addon_answered_in">%1$d ms में जवाब दिया</string>

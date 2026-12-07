@@ -2273,6 +2273,8 @@
     <string name="interval_calendar_tab">நாட்காட்டி தாவல்</string>
     <string name="interval_calendar_tab_subtitle">வரவிருக்கும் எபிசோடுகளை மேல் பட்டியில் ஒரு தாவலாகக் காட்டு</string>
     <string name="interval_watch_party_subtitle">அமைப்புகளிலும் பிளேயரிலும் சேர்ந்து பார்ப்பதைக் காட்டு</string>
+    <string name="interval_more_sources">மீடியா சர்வர்கள், Usenet மற்றும் செருகுநிரல்கள்</string>
+    <string name="interval_more_sources_subtitle">உள்ளடக்கம் &amp; கண்டறிதல், ஒருங்கிணைப்புகளில் இவற்றின் அமைப்புகளைக் காட்டு.</string>
     <string name="interval_nav_movies">திரைப்படங்கள்</string>
     <string name="interval_nav_shows">தொடர்கள்</string>
     <string name="interval_addon_answered_in">%1$d ms-இல் பதிலளித்தது</string>

@@ -3417,6 +3417,8 @@
     <string name="interval_calendar_tab">Раздел „Календар“</string>
     <string name="interval_calendar_tab_subtitle">Показване на предстоящите епизоди като раздел в горната лента</string>
     <string name="interval_watch_party_subtitle">Показване на съвместното гледане в настройките и плейъра</string>
+    <string name="interval_more_sources">Медийни сървъри, Usenet и плъгини</string>
+    <string name="interval_more_sources_subtitle">Показва настройките им в „Съдържание и откриване“ и „Интеграции“.</string>
     <string name="interval_nav_movies">Филми</string>
     <string name="interval_nav_shows">Сериали</string>
     <string name="interval_addon_answered_in">Отговори за %1$d ms</string>

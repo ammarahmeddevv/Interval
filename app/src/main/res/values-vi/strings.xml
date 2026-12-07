@@ -3611,6 +3611,8 @@
     <string name="interval_calendar_tab">Thẻ Lịch</string>
     <string name="interval_calendar_tab_subtitle">Hiện các tập sắp tới thành một thẻ trên thanh trên cùng</string>
     <string name="interval_watch_party_subtitle">Hiện Xem cùng nhau trong Cài đặt và trình phát</string>
+    <string name="interval_more_sources">Máy chủ media, Usenet và plugin</string>
+    <string name="interval_more_sources_subtitle">Hiện cài đặt của chúng trong Nội dung &amp; khám phá và Tích hợp.</string>
     <string name="interval_nav_movies">Phim</string>
     <string name="interval_nav_shows">Chương trình</string>
     <string name="interval_addon_answered_in">Phản hồi trong %1$d ms</string>

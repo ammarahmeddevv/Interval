@@ -135,6 +135,7 @@ class LayoutPreferenceDataStore @Inject constructor(
     private val fastHorizontalNavigationEnabledKey = booleanPreferencesKey("fast_horizontal_navigation_enabled")
     private val calendarTabEnabledKey = booleanPreferencesKey("interval_calendar_tab_enabled")
     private val watchPartyEnabledKey = booleanPreferencesKey("interval_watch_party_enabled")
+    private val moreSourcesEnabledKey = booleanPreferencesKey("interval_more_sources_enabled")
     private val followAddonsOrderKey = booleanPreferencesKey("follow_addons_order")
     private val composeHighlighterEnabledKey = booleanPreferencesKey("compose_highlighter_enabled")
 
@@ -470,6 +471,17 @@ class LayoutPreferenceDataStore @Inject constructor(
     /** Spec 7: watch party stays out of the default UI; Advanced settings can bring it back. */
     val watchPartyEnabled: Flow<Boolean> = profileFlow { prefs ->
         prefs[watchPartyEnabledKey] ?: false
+    }
+
+    /** Spec 7: media servers, Usenet and plugins stay out of Settings unless Advanced turns them on. */
+    val moreSourcesEnabled: Flow<Boolean> = profileFlow { prefs ->
+        prefs[moreSourcesEnabledKey] ?: false
+    }
+
+    suspend fun setMoreSourcesEnabled(enabled: Boolean) {
+        store().edit { prefs ->
+            prefs[moreSourcesEnabledKey] = enabled
+        }
     }
 
     suspend fun setWatchPartyEnabled(enabled: Boolean) {

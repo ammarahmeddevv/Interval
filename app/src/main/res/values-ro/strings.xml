@@ -3596,6 +3596,8 @@
     <string name="interval_calendar_tab">Fila Calendar</string>
     <string name="interval_calendar_tab_subtitle">Arată episoadele viitoare ca filă în bara de sus</string>
     <string name="interval_watch_party_subtitle">Arată vizionarea în grup în Setări și în player</string>
+    <string name="interval_more_sources">Servere media, Usenet și pluginuri</string>
+    <string name="interval_more_sources_subtitle">Afișează setările lor în Conținut și descoperire și Integrări.</string>
     <string name="interval_nav_movies">Filme</string>
     <string name="interval_nav_shows">Seriale</string>
     <string name="interval_addon_answered_in">A răspuns în %1$d ms</string>

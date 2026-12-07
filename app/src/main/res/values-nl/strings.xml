@@ -3586,6 +3586,8 @@
     <string name="interval_calendar_tab">Tabblad Kalender</string>
     <string name="interval_calendar_tab_subtitle">Komende afleveringen als tabblad in de bovenste balk tonen</string>
     <string name="interval_watch_party_subtitle">Samen kijken tonen in Instellingen en de speler</string>
+    <string name="interval_more_sources">Mediaservers, Usenet en plug-ins</string>
+    <string name="interval_more_sources_subtitle">Toon hun instellingen onder Inhoud en ontdekken en Integraties.</string>
     <string name="interval_nav_movies">Films</string>
     <string name="interval_nav_shows">Series</string>
     <string name="interval_addon_answered_in">Antwoord in %1$d ms</string>

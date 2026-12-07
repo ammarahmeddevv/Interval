@@ -3625,6 +3625,8 @@
     <string name="interval_calendar_tab">Karta Kalendár</string>
     <string name="interval_calendar_tab_subtitle">Zobraziť nadchádzajúce epizódy ako kartu v hornej lište</string>
     <string name="interval_watch_party_subtitle">Zobraziť spoločné sledovanie v nastaveniach a v prehrávači</string>
+    <string name="interval_more_sources">Mediálne servery, Usenet a doplnky</string>
+    <string name="interval_more_sources_subtitle">Zobrazí ich nastavenia v Obsahu a objavovaní a v Integráciách.</string>
     <string name="interval_nav_movies">Filmy</string>
     <string name="interval_nav_shows">Seriály</string>
     <string name="interval_addon_answered_in">Odpoveď za %1$d ms</string>

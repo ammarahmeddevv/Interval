@@ -3613,6 +3613,8 @@
     <string name="interval_calendar_tab">Takvim sekmesi</string>
     <string name="interval_calendar_tab_subtitle">Yaklaşan bölümleri üst çubukta bir sekme olarak göster</string>
     <string name="interval_watch_party_subtitle">Birlikte izle özelliğini Ayarlar\'da ve oynatıcıda göster</string>
+    <string name="interval_more_sources">Medya sunucuları, Usenet ve eklentiler</string>
+    <string name="interval_more_sources_subtitle">Ayarlarını İçerik ve keşif ile Entegrasyonlar\'da göster.</string>
     <string name="interval_nav_movies">Filmler</string>
     <string name="interval_nav_shows">Diziler</string>
     <string name="interval_addon_answered_in">%1$d ms içinde yanıt verdi</string>

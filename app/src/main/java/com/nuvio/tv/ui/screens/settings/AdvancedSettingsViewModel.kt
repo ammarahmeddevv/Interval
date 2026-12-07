@@ -24,6 +24,7 @@ data class AdvancedSettingsUiState(
     val fastHorizontalNavigationEnabled: Boolean = false,
     val calendarTabEnabled: Boolean = false,
     val watchPartyEnabled: Boolean = false,
+    val moreSourcesEnabled: Boolean = false,
     val smoothBringIntoViewEnabled: Boolean = true,
     val composeHighlighterEnabled: Boolean = false,
     val playbackIssueReportsEnabled: Boolean = false,
@@ -39,6 +40,7 @@ sealed class AdvancedSettingsEvent {
     data class SetFastHorizontalNavigationEnabled(val enabled: Boolean) : AdvancedSettingsEvent()
     data class SetCalendarTabEnabled(val enabled: Boolean) : AdvancedSettingsEvent()
     data class SetWatchPartyEnabled(val enabled: Boolean) : AdvancedSettingsEvent()
+    data class SetMoreSourcesEnabled(val enabled: Boolean) : AdvancedSettingsEvent()
     data class SetSmoothBringIntoViewEnabled(val enabled: Boolean) : AdvancedSettingsEvent()
     data class SetComposeHighlighterEnabled(val enabled: Boolean) : AdvancedSettingsEvent()
     data class SetPlaybackIssueReportsEnabled(val enabled: Boolean) : AdvancedSettingsEvent()
@@ -71,6 +73,11 @@ class AdvancedSettingsViewModel @Inject constructor(
                 rgb565Enabled = imagePerformancePreferences.rgb565Enabled,
                 hardwareBitmapsEnabled = imagePerformancePreferences.hardwareBitmapsEnabled
             )
+        }
+        viewModelScope.launch {
+            layoutPreferenceDataStore.moreSourcesEnabled.collectLatest { enabled ->
+                _uiState.update { it.copy(moreSourcesEnabled = enabled) }
+            }
         }
         viewModelScope.launch {
             layoutPreferenceDataStore.watchPartyEnabled.collectLatest { enabled ->
@@ -117,6 +124,9 @@ class AdvancedSettingsViewModel @Inject constructor(
     fun onEvent(event: AdvancedSettingsEvent) {
         when (event) {
             is AdvancedSettingsEvent.SetUsenet -> usenetSettings.update(event.configuration)
+            is AdvancedSettingsEvent.SetMoreSourcesEnabled -> {
+                viewModelScope.launch { layoutPreferenceDataStore.setMoreSourcesEnabled(event.enabled) }
+            }
             is AdvancedSettingsEvent.SetWatchPartyEnabled -> {
                 viewModelScope.launch { layoutPreferenceDataStore.setWatchPartyEnabled(event.enabled) }
             }

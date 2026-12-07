@@ -2905,6 +2905,8 @@
     <string name="interval_calendar_tab">Skeda Kalendar</string>
     <string name="interval_calendar_tab_subtitle">Shfaq episodet e ardhshme si skedë në shiritin e sipërm</string>
     <string name="interval_watch_party_subtitle">Shfaq shikimin së bashku te Cilësimet dhe luajtësi</string>
+    <string name="interval_more_sources">Serverë mediash, Usenet dhe shtojca</string>
+    <string name="interval_more_sources_subtitle">Shfaq cilësimet e tyre te Përmbajtja dhe zbulimi dhe Integrimet.</string>
     <string name="interval_nav_movies">Filma</string>
     <string name="interval_nav_shows">Seriale</string>
     <string name="interval_addon_answered_in">U përgjigj në %1$d ms</string>

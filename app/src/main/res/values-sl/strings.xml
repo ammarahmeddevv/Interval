@@ -2188,6 +2188,8 @@
     <string name="interval_calendar_tab">Zavihek Koledar</string>
     <string name="interval_calendar_tab_subtitle">Prikaži prihajajoče epizode kot zavihek v zgornji vrstici</string>
     <string name="interval_watch_party_subtitle">Prikaži skupno gledanje v nastavitvah in predvajalniku</string>
+    <string name="interval_more_sources">Medijski strežniki, Usenet in vtičniki</string>
+    <string name="interval_more_sources_subtitle">Prikaži njihove nastavitve v Vsebini in odkrivanju ter Integracijah.</string>
     <string name="interval_nav_movies">Filmi</string>
     <string name="interval_nav_shows">Serije</string>
     <string name="interval_addon_answered_in">Odgovor v %1$d ms</string>

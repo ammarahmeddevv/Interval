@@ -3446,6 +3446,8 @@
     <string name="interval_calendar_tab">カレンダータブ</string>
     <string name="interval_calendar_tab_subtitle">今後のエピソードを上部バーのタブとして表示</string>
     <string name="interval_watch_party_subtitle">ウォッチパーティーを設定とプレーヤーに表示</string>
+    <string name="interval_more_sources">メディアサーバー、Usenet、プラグイン</string>
+    <string name="interval_more_sources_subtitle">「コンテンツと発見」と「連携」に設定を表示します。</string>
     <string name="interval_nav_movies">映画</string>
     <string name="interval_nav_shows">番組</string>
     <string name="interval_addon_answered_in">%1$d ms で応答</string>

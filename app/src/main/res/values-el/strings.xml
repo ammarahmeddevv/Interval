@@ -3508,6 +3508,8 @@
     <string name="interval_calendar_tab">Καρτέλα Ημερολογίου</string>
     <string name="interval_calendar_tab_subtitle">Εμφάνιση των επερχόμενων επεισοδίων ως καρτέλα στην πάνω γραμμή</string>
     <string name="interval_watch_party_subtitle">Εμφάνιση της κοινής προβολής στις ρυθμίσεις και στο πρόγραμμα αναπαραγωγής</string>
+    <string name="interval_more_sources">Διακομιστές πολυμέσων, Usenet και πρόσθετα</string>
+    <string name="interval_more_sources_subtitle">Εμφάνιση των ρυθμίσεών τους σε Περιεχόμενο και ανακάλυψη και Ενσωματώσεις.</string>
     <string name="interval_nav_movies">Ταινίες</string>
     <string name="interval_nav_shows">Σειρές</string>
     <string name="interval_addon_answered_in">Απάντησε σε %1$d ms</string>

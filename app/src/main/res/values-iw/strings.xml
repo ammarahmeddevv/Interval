@@ -3605,6 +3605,8 @@
     <string name="interval_calendar_tab">לשונית לוח שנה</string>
     <string name="interval_calendar_tab_subtitle">הצגת הפרקים הקרובים כלשונית בסרגל העליון</string>
     <string name="interval_watch_party_subtitle">הצגת צפייה משותפת בהגדרות ובנגן</string>
+    <string name="interval_more_sources">שרתי מדיה, Usenet ותוספים</string>
+    <string name="interval_more_sources_subtitle">הצגת ההגדרות שלהם בתוכן וגילוי ובשילובים.</string>
     <string name="interval_nav_movies">סרטים</string>
     <string name="interval_nav_shows">סדרות</string>
     <string name="interval_addon_answered_in">ענה תוך %1$d ms</string>

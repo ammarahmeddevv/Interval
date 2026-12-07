@@ -3611,6 +3611,8 @@
     <string name="interval_calendar_tab">Onglet Calendrier</string>
     <string name="interval_calendar_tab_subtitle">Afficher les prochains épisodes dans un onglet de la barre du haut</string>
     <string name="interval_watch_party_subtitle">Afficher le visionnage en groupe dans les réglages et le lecteur</string>
+    <string name="interval_more_sources">Serveurs multimédias, Usenet et plugins</string>
+    <string name="interval_more_sources_subtitle">Affiche leurs réglages dans Contenu et découverte et Intégrations.</string>
     <string name="interval_nav_movies">Films</string>
     <string name="interval_nav_shows">Séries</string>
     <string name="interval_addon_answered_in">Réponse en %1$d ms</string>

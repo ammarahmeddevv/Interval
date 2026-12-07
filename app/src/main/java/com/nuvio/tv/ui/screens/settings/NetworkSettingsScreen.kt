@@ -474,6 +474,14 @@ fun AdvancedSettingsContent(
                         viewModel.onEvent(AdvancedSettingsEvent.SetWatchPartyEnabled(!uiState.watchPartyEnabled))
                     }
                 )
+                SettingsToggleRow(
+                    title = stringResource(R.string.interval_more_sources),
+                    subtitle = stringResource(R.string.interval_more_sources_subtitle),
+                    checked = uiState.moreSourcesEnabled,
+                    onToggle = {
+                        viewModel.onEvent(AdvancedSettingsEvent.SetMoreSourcesEnabled(!uiState.moreSourcesEnabled))
+                    }
+                )
             }
         }
 

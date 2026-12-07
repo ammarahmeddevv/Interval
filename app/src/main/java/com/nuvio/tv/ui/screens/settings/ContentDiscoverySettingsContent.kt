@@ -12,6 +12,7 @@ import androidx.compose.material.icons.filled.Dns
 import androidx.compose.material.icons.filled.Extension
 import androidx.compose.material.icons.filled.Power
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -31,8 +32,11 @@ internal fun ContentDiscoverySettingsContent(
     onNavigateToAddons: () -> Unit,
     onNavigateToPlugins: () -> Unit,
     showPlugins: Boolean,
-    initialFocusRequester: FocusRequester?
+    initialFocusRequester: FocusRequester?,
+    advancedViewModel: AdvancedSettingsViewModel = androidx.hilt.navigation.compose.hiltViewModel()
 ) {
+    // Spec 7: media servers and plugins appear only once Advanced > Extras turns them on.
+    val moreSources = advancedViewModel.uiState.collectAsState().value.moreSourcesEnabled
     var serverPage by rememberSaveable { mutableStateOf<String?>(null) }
     var focusPluginsOnReturn by rememberSaveable { mutableStateOf(false) }
     val hubServersRequester = remember { FocusRequester() }
@@ -66,9 +70,10 @@ internal fun ContentDiscoverySettingsContent(
                 onNavigateToPlugins()
             },
             onNavigateToServers = { serverPage = SERVERS_PAGE },
-            showPlugins = showPlugins,
+            showPlugins = showPlugins && moreSources,
+            showServers = moreSources,
             initialFocusRequester = initialFocusRequester,
-            focusPluginsOnReturn = focusPluginsOnReturn && showPlugins,
+            focusPluginsOnReturn = focusPluginsOnReturn && showPlugins && moreSources,
             serversFocusRequester = hubServersRequester
         )
         SERVERS_PAGE -> MediaServersSettingsContent(
@@ -90,6 +95,7 @@ private fun ContentDiscoveryHub(
     onNavigateToPlugins: () -> Unit,
     onNavigateToServers: () -> Unit,
     showPlugins: Boolean,
+    showServers: Boolean,
     initialFocusRequester: FocusRequester?,
     focusPluginsOnReturn: Boolean,
     serversFocusRequester: FocusRequester
@@ -114,7 +120,7 @@ private fun ContentDiscoveryHub(
                     Modifier
                 }
             )
-            SettingsActionRow(
+            if (showServers) SettingsActionRow(
                 title = stringResource(R.string.settings_media_servers),
                 subtitle = stringResource(R.string.settings_media_servers_subtitle),
                 onClick = onNavigateToServers,
