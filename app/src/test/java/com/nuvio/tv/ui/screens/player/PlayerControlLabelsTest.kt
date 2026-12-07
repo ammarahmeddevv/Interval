@@ -36,3 +36,13 @@ class StopWatchingConfirmTest {
         org.junit.Assert.assertFalse(shouldConfirmStopWatching(false, 0L, 0L))
     }
 }
+
+class PlayerSpeedLabelTest {
+    @Test
+    fun `speed drops trailing zeros`() {
+        assertEquals("1×", PlayerControlLabels.speed(1f))
+        assertEquals("1.25×", PlayerControlLabels.speed(1.25f))
+        assertEquals("0.5×", PlayerControlLabels.speed(0.5f))
+        assertEquals("2×", PlayerControlLabels.speed(2.0f))
+    }
+}

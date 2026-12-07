@@ -3683,4 +3683,5 @@
     <string name="interval_nav_shows">Seriale</string>
     <string name="interval_addon_answered_in">Odpowiedź w %1$d ms</string>
     <string name="interval_addon_not_responding">Nie odpowiada</string>
+    <string name="interval_player_speed">Prędkość</string>
 </resources>

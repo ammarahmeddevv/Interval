@@ -3247,6 +3247,7 @@
     <string name="interval_nav_shows">剧集</string>
     <string name="interval_addon_answered_in">%1$d 毫秒内响应</string>
     <string name="interval_addon_not_responding">无响应</string>
+    <string name="interval_player_speed">倍速</string>
     <string name="layout_section_sidebar">导航</string>
     <string name="layout_section_sidebar_desc">“发现”显示的位置。</string>
 </resources>

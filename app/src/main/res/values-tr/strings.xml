@@ -3617,4 +3617,5 @@
     <string name="interval_nav_shows">Diziler</string>
     <string name="interval_addon_answered_in">%1$d ms içinde yanıt verdi</string>
     <string name="interval_addon_not_responding">Yanıt vermiyor</string>
+    <string name="interval_player_speed">Hız</string>
 </resources>

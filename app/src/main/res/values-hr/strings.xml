@@ -3577,4 +3577,5 @@
     <string name="interval_nav_shows">Serije</string>
     <string name="interval_addon_answered_in">Odgovorio za %1$d ms</string>
     <string name="interval_addon_not_responding">Ne odgovara</string>
+    <string name="interval_player_speed">Brzina</string>
 </resources>

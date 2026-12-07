@@ -25,6 +25,10 @@ internal object PlayerControlLabels {
         return (listOfNotNull(resolution) + picture).joinToString(" ").takeIf { it.isNotBlank() }
     }
 
+    /** "1×", "1.25×", "0.5×": the speed with no trailing zeros. */
+    fun speed(speed: Float): String =
+        java.math.BigDecimal(speed.toString()).stripTrailingZeros().toPlainString() + "×"
+
     private val TELLING_PICTURE = setOf("DV", "HDR10+", "HDR10", "HDR", "HLG")
 
     private fun List<TrackInfo>.selected(index: Int): TrackInfo? =

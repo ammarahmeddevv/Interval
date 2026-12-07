@@ -2718,6 +2718,7 @@
     <string name="interval_nav_shows">Serier</string>
     <string name="interval_addon_answered_in">Svarede på %1$d ms</string>
     <string name="interval_addon_not_responding">Svarer ikke</string>
+    <string name="interval_player_speed">Hastighed</string>
     <string name="layout_section_sidebar">Navigation</string>
     <string name="layout_section_sidebar_desc">Hvor Udforsk vises.</string>
 </resources>

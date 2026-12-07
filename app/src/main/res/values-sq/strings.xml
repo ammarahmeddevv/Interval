@@ -2909,6 +2909,7 @@
     <string name="interval_nav_shows">Seriale</string>
     <string name="interval_addon_answered_in">U përgjigj në %1$d ms</string>
     <string name="interval_addon_not_responding">Nuk përgjigjet</string>
+    <string name="interval_player_speed">Shpejtësia</string>
     <string name="layout_section_sidebar">Navigimi</string>
     <string name="layout_section_sidebar_desc">Ku shfaqet Zbulo.</string>
 </resources>

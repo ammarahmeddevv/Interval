@@ -3651,4 +3651,5 @@
     <string name="interval_nav_shows">Shows</string>
     <string name="interval_addon_answered_in">Answered in %1$d ms</string>
     <string name="interval_addon_not_responding">Not responding</string>
+    <string name="interval_player_speed">Speed</string>
 </resources>

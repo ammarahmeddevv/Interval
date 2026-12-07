@@ -3629,4 +3629,5 @@
     <string name="interval_nav_shows">Seriály</string>
     <string name="interval_addon_answered_in">Odpoveď za %1$d ms</string>
     <string name="interval_addon_not_responding">Neodpovedá</string>
+    <string name="interval_player_speed">Rýchlosť</string>
 </resources>

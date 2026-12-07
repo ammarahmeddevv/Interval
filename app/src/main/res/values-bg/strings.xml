@@ -3421,4 +3421,5 @@
     <string name="interval_nav_shows">Сериали</string>
     <string name="interval_addon_answered_in">Отговори за %1$d ms</string>
     <string name="interval_addon_not_responding">Не отговаря</string>
+    <string name="interval_player_speed">Скорост</string>
 </resources>

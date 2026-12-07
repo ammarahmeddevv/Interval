@@ -3366,4 +3366,5 @@
     <string name="interval_nav_shows">Serialai</string>
     <string name="interval_addon_answered_in">Atsakė per %1$d ms</string>
     <string name="interval_addon_not_responding">Neatsako</string>
+    <string name="interval_player_speed">Greitis</string>
 </resources>

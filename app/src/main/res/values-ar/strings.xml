@@ -3664,4 +3664,5 @@
     <string name="interval_nav_shows">مسلسلات</string>
     <string name="interval_addon_answered_in">استجاب خلال %1$d مللي ثانية</string>
     <string name="interval_addon_not_responding">لا يستجيب</string>
+    <string name="interval_player_speed">السرعة</string>
 </resources>

@@ -3247,6 +3247,7 @@
     <string name="interval_nav_shows">影集</string>
     <string name="interval_addon_answered_in">%1$d 毫秒內回應</string>
     <string name="interval_addon_not_responding">沒有回應</string>
+    <string name="interval_player_speed">倍速</string>
     <string name="layout_section_sidebar">導覽</string>
     <string name="layout_section_sidebar_desc">「探索」顯示的位置。</string>
 </resources>

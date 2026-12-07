@@ -2277,6 +2277,7 @@
     <string name="interval_nav_shows">தொடர்கள்</string>
     <string name="interval_addon_answered_in">%1$d ms-இல் பதிலளித்தது</string>
     <string name="interval_addon_not_responding">பதிலளிக்கவில்லை</string>
+    <string name="interval_player_speed">வேகம்</string>
     <string name="layout_section_sidebar">வழிசெலுத்தல்</string>
     <string name="layout_section_sidebar_desc">கண்டறி எங்கே தோன்றும்.</string>
 </resources>

@@ -3450,4 +3450,5 @@
     <string name="interval_nav_shows">番組</string>
     <string name="interval_addon_answered_in">%1$d ms で応答</string>
     <string name="interval_addon_not_responding">応答なし</string>
+    <string name="interval_player_speed">速度</string>
 </resources>

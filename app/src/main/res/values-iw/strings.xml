@@ -3609,4 +3609,5 @@
     <string name="interval_nav_shows">סדרות</string>
     <string name="interval_addon_answered_in">ענה תוך %1$d ms</string>
     <string name="interval_addon_not_responding">לא מגיב</string>
+    <string name="interval_player_speed">מהירות</string>
 </resources>

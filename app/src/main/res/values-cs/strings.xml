@@ -2853,6 +2853,7 @@
     <string name="interval_nav_shows">Seriály</string>
     <string name="interval_addon_answered_in">Odpověď za %1$d ms</string>
     <string name="interval_addon_not_responding">Neodpovídá</string>
+    <string name="interval_player_speed">Rychlost</string>
     <string name="layout_section_sidebar">Navigace</string>
     <string name="layout_section_sidebar_desc">Kde se zobrazuje Objevovat.</string>
 </resources>

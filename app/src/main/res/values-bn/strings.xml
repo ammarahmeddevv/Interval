@@ -3242,4 +3242,5 @@
     <string name="interval_nav_shows">সিরিজ</string>
     <string name="interval_addon_answered_in">%1$d ms-এ সাড়া দিয়েছে</string>
     <string name="interval_addon_not_responding">সাড়া দিচ্ছে না</string>
+    <string name="interval_player_speed">গতি</string>
 </resources>

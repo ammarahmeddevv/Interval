@@ -1510,6 +1510,7 @@
     <string name="interval_nav_shows">Serije</string>
     <string name="interval_addon_answered_in">Odgovorio za %1$d ms</string>
     <string name="interval_addon_not_responding">Ne odgovara</string>
+    <string name="interval_player_speed">Brzina</string>
     <string name="layout_section_sidebar">Navigacija</string>
     <string name="layout_section_sidebar_desc">Gdje se prikazuje Otkrivanje.</string>
     <string name="layout_discover_location_in_sidebar">Prikaži na gornjoj traci</string>

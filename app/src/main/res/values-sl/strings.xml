@@ -2192,6 +2192,7 @@
     <string name="interval_nav_shows">Serije</string>
     <string name="interval_addon_answered_in">Odgovor v %1$d ms</string>
     <string name="interval_addon_not_responding">Se ne odziva</string>
+    <string name="interval_player_speed">Hitrost</string>
     <string name="layout_section_sidebar">Navigacija</string>
     <string name="layout_section_sidebar_desc">Kje se prikaže Odkrivanje.</string>
 </resources>
