@@ -3284,6 +3284,8 @@
     <string name="interval_journal_favourite_films">প্রিয় ফিল্ম</string>
     <string name="interval_journal_favourite_shows">প্রিয় শো</string>
     <string name="interval_journal_favourites_empty">কোনো ফিল্ম বা শোতে ♥ চাপুন, এখানে রাখতে। প্রতিটির চারটি।</string>
+    <string name="interval_home_from_watchlist">আপনার ওয়াচলিস্ট থেকে</string>
+    <string name="interval_home_because_you_gave">কারণ আপনি %1$s-কে %2$s★ দিয়েছেন</string>
     <string name="interval_nav_movies">সিনেমা</string>
     <string name="interval_nav_shows">সিরিজ</string>
     <string name="interval_addon_answered_in">%1$d ms-এ সাড়া দিয়েছে</string>

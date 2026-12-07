@@ -3659,6 +3659,8 @@
     <string name="interval_journal_favourite_films">Favori filmler</string>
     <string name="interval_journal_favourite_shows">Favori diziler</string>
     <string name="interval_journal_favourites_empty">Bir film veya dizide ♥ tuşuna basarak buraya sabitle. Her birinden dört.</string>
+    <string name="interval_home_from_watchlist">İzleme listenden</string>
+    <string name="interval_home_because_you_gave">%1$s için %2$s★ verdiğin için</string>
     <string name="interval_nav_movies">Filmler</string>
     <string name="interval_nav_shows">Diziler</string>
     <string name="interval_addon_answered_in">%1$d ms içinde yanıt verdi</string>

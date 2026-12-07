@@ -3632,6 +3632,8 @@
     <string name="interval_journal_favourite_films">Favoriete films</string>
     <string name="interval_journal_favourite_shows">Favoriete series</string>
     <string name="interval_journal_favourites_empty">Druk op ♥ bij een film of serie om die hier vast te zetten. Vier van elk.</string>
+    <string name="interval_home_from_watchlist">Uit je kijklijst</string>
+    <string name="interval_home_because_you_gave">Omdat je %1$s %2$s★ gaf</string>
     <string name="interval_nav_movies">Films</string>
     <string name="interval_nav_shows">Series</string>
     <string name="interval_addon_answered_in">Antwoord in %1$d ms</string>

@@ -1825,6 +1825,8 @@
     <string name="interval_journal_favourite_films">Favoritfilmer</string>
     <string name="interval_journal_favourite_shows">Favoritserier</string>
     <string name="interval_journal_favourites_empty">Tryck på ♥ på en film eller serie för att fästa den här. Fyra av varje.</string>
+    <string name="interval_home_from_watchlist">Från din bevakningslista</string>
+    <string name="interval_home_because_you_gave">Eftersom du gav %1$s %2$s★</string>
     <string name="interval_nav_movies">Filmer</string>
     <string name="interval_nav_shows">Serier</string>
     <string name="interval_addon_answered_in">Svarade på %1$d ms</string>

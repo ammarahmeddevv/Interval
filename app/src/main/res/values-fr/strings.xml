@@ -3657,6 +3657,8 @@
     <string name="interval_journal_favourite_films">Films favoris</string>
     <string name="interval_journal_favourite_shows">Séries favorites</string>
     <string name="interval_journal_favourites_empty">Appuyez sur ♥ sur un film ou une série pour l\'épingler ici. Quatre de chaque.</string>
+    <string name="interval_home_from_watchlist">De ta liste à voir</string>
+    <string name="interval_home_because_you_gave">Parce que tu as donné %2$s★ à %1$s</string>
     <string name="interval_nav_movies">Films</string>
     <string name="interval_nav_shows">Séries</string>
     <string name="interval_addon_answered_in">Réponse en %1$d ms</string>

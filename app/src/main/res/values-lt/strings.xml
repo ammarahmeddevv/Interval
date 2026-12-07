@@ -3408,6 +3408,8 @@
     <string name="interval_journal_favourite_films">Mėgstami filmai</string>
     <string name="interval_journal_favourite_shows">Mėgstami serialai</string>
     <string name="interval_journal_favourites_empty">Paspauskite ♥ ant filmo ar serialo, kad prisegtumėte čia. Po keturis.</string>
+    <string name="interval_home_from_watchlist">Iš tavo žiūrėjimo sąrašo</string>
+    <string name="interval_home_because_you_gave">Nes įvertinai %1$s %2$s★</string>
     <string name="interval_nav_movies">Filmai</string>
     <string name="interval_nav_shows">Serialai</string>
     <string name="interval_addon_answered_in">Atsakė per %1$d ms</string>

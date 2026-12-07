@@ -3645,6 +3645,8 @@
     <string name="interval_journal_favourite_films">Film preferiti</string>
     <string name="interval_journal_favourite_shows">Serie preferite</string>
     <string name="interval_journal_favourites_empty">Premi ♥ su un film o una serie per fissarli qui. Quattro per tipo.</string>
+    <string name="interval_home_from_watchlist">Dalla tua lista da guardare</string>
+    <string name="interval_home_because_you_gave">Perché hai dato %2$s★ a %1$s</string>
     <string name="interval_nav_movies">Film</string>
     <string name="interval_nav_shows">Serie</string>
     <string name="interval_addon_answered_in">Risposta in %1$d ms</string>

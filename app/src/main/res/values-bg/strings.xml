@@ -3463,6 +3463,8 @@
     <string name="interval_journal_favourite_films">Любими филми</string>
     <string name="interval_journal_favourite_shows">Любими сериали</string>
     <string name="interval_journal_favourites_empty">Натиснете ♥ на филм или сериал, за да го закачите тук. По четири от всеки.</string>
+    <string name="interval_home_from_watchlist">От списъка ти за гледане</string>
+    <string name="interval_home_because_you_gave">Защото даде на %1$s %2$s★</string>
     <string name="interval_nav_movies">Филми</string>
     <string name="interval_nav_shows">Сериали</string>
     <string name="interval_addon_answered_in">Отговори за %1$d ms</string>

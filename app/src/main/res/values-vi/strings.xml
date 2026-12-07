@@ -3657,6 +3657,8 @@
     <string name="interval_journal_favourite_films">Phim yêu thích</string>
     <string name="interval_journal_favourite_shows">Chương trình yêu thích</string>
     <string name="interval_journal_favourites_empty">Nhấn ♥ trên phim hoặc chương trình để ghim ở đây. Mỗi loại bốn.</string>
+    <string name="interval_home_from_watchlist">Từ danh sách xem của bạn</string>
+    <string name="interval_home_because_you_gave">Vì bạn đã chấm %1$s %2$s★</string>
     <string name="interval_nav_movies">Phim</string>
     <string name="interval_nav_shows">Chương trình</string>
     <string name="interval_addon_answered_in">Phản hồi trong %1$d ms</string>

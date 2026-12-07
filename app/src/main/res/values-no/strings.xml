@@ -1183,6 +1183,8 @@
     <string name="interval_journal_favourite_films">Favorittfilmer</string>
     <string name="interval_journal_favourite_shows">Favorittserier</string>
     <string name="interval_journal_favourites_empty">Trykk ♥ på en film eller serie for å feste den her. Fire av hver.</string>
+    <string name="interval_home_from_watchlist">Fra se-listen din</string>
+    <string name="interval_home_because_you_gave">Fordi du ga %1$s %2$s★</string>
     <string name="interval_nav_movies">Filmer</string>
     <string name="interval_nav_shows">Serier</string>
     <string name="interval_addon_answered_in">Svarte på %1$d ms</string>

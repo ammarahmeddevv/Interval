@@ -3492,6 +3492,8 @@
     <string name="interval_journal_favourite_films">お気に入りの映画</string>
     <string name="interval_journal_favourite_shows">お気に入りの番組</string>
     <string name="interval_journal_favourites_empty">映画や番組で ♥ を押すとここに固定されます。それぞれ4本まで。</string>
+    <string name="interval_home_from_watchlist">ウォッチリストから</string>
+    <string name="interval_home_because_you_gave">%1$s に %2$s★ をつけたあなたへ</string>
     <string name="interval_nav_movies">映画</string>
     <string name="interval_nav_shows">番組</string>
     <string name="interval_addon_answered_in">%1$d ms で応答</string>

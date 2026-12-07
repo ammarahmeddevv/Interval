@@ -142,7 +142,10 @@ class HomePosterWatchedTest {
                 every { premiereRefreshIds } returns kotlinx.coroutines.flow.flowOf(emptySet())
             },
             trailerPlayerPool = mockk(relaxed = true),
-            backgroundTrailerController = mockk(relaxed = true)
+            backgroundTrailerController = mockk(relaxed = true),
+            localRatingsStore = mockk(relaxed = true) {
+                every { ratings } returns kotlinx.coroutines.flow.MutableStateFlow(emptyMap())
+            }
         )
         viewModel.startupGracePeriodActive = false
         viewModel.currentTmdbSettings = TmdbSettings(enabled = false)

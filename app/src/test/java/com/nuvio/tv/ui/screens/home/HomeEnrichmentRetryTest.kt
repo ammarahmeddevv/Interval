@@ -474,7 +474,10 @@ class HomeEnrichmentRetryTest {
                 every { premiereRefreshIds } returns kotlinx.coroutines.flow.flowOf(emptySet())
             },
             trailerPlayerPool = mockk(relaxed = true),
-            backgroundTrailerController = mockk(relaxed = true)
+            backgroundTrailerController = mockk(relaxed = true),
+            localRatingsStore = mockk(relaxed = true) {
+                every { ratings } returns kotlinx.coroutines.flow.MutableStateFlow(emptyMap())
+            }
         )
         // The pipeline defers everything while the startup grace period is active, and TMDB is
         // switched off so the external addon is the only enrichment source under test.

@@ -3695,6 +3695,8 @@
     <string name="interval_journal_favourite_films">Favourite films</string>
     <string name="interval_journal_favourite_shows">Favourite shows</string>
     <string name="interval_journal_favourites_empty">Press ♥ on a film or show to pin it here. Four of each.</string>
+    <string name="interval_home_from_watchlist">From your watchlist</string>
+    <string name="interval_home_because_you_gave">Because you gave %1$s %2$s★</string>
     <string name="interval_nav_movies">Movies</string>
     <string name="interval_nav_shows">Shows</string>
     <string name="interval_addon_answered_in">Answered in %1$d ms</string>
