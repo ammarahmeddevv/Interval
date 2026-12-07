@@ -3595,4 +3595,6 @@
     <string name="interval_journal_shows">Sorozatok</string>
     <string name="interval_journal_top_show">Legtöbbet nézett sorozat</string>
     <string name="interval_journal_rating_spread">Értékeléseid</string>
+    <string name="interval_journal_export">Exportálás a Letterboxdra</string>
+    <string name="interval_journal_export_qr">Olvasd be a telefonoddal a filmjeid letöltéséhez, majd töltsd fel a fájlt a letterboxd.com/import oldalon.</string>
 </resources>

@@ -3148,6 +3148,8 @@
     <string name="interval_journal_shows">Сериалы</string>
     <string name="interval_journal_top_show">Самый просматриваемый сериал</string>
     <string name="interval_journal_rating_spread">Ваши оценки</string>
+    <string name="interval_journal_export">Экспорт в Letterboxd</string>
+    <string name="interval_journal_export_qr">Отсканируйте телефоном, чтобы скачать свои фильмы, затем загрузите файл на letterboxd.com/import.</string>
     <string name="layout_section_sidebar">Навигация</string>
     <string name="layout_section_sidebar_desc">Где показывать «Обзор».</string>
 </resources>

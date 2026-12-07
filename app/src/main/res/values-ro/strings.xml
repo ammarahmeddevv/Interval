@@ -3615,4 +3615,6 @@
     <string name="interval_journal_shows">Seriale</string>
     <string name="interval_journal_top_show">Cel mai urmărit serial</string>
     <string name="interval_journal_rating_spread">Notele tale</string>
+    <string name="interval_journal_export">Exportă în Letterboxd</string>
+    <string name="interval_journal_export_qr">Scanează cu telefonul ca să descarci filmele, apoi încarcă fișierul pe letterboxd.com/import.</string>
 </resources>

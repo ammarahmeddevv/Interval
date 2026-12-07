@@ -3698,4 +3698,6 @@
     <string name="interval_journal_shows">Seriale</string>
     <string name="interval_journal_top_show">Najczęściej oglądany serial</string>
     <string name="interval_journal_rating_spread">Twoje oceny</string>
+    <string name="interval_journal_export">Eksportuj do Letterboxd</string>
+    <string name="interval_journal_export_qr">Zeskanuj telefonem, aby pobrać swoje filmy, a potem prześlij plik na letterboxd.com/import.</string>
 </resources>

@@ -3585,4 +3585,6 @@
     <string name="interval_journal_shows">Séries</string>
     <string name="interval_journal_top_show">Série mais vista</string>
     <string name="interval_journal_rating_spread">As tuas classificações</string>
+    <string name="interval_journal_export">Exportar para o Letterboxd</string>
+    <string name="interval_journal_export_qr">Lê com o telemóvel para transferir os teus filmes e depois carrega o ficheiro em letterboxd.com/import.</string>
 </resources>

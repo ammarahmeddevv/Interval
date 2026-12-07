@@ -33,6 +33,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.tv.material3.Border
 import androidx.tv.material3.MaterialTheme
@@ -40,6 +42,7 @@ import androidx.tv.material3.Text
 import coil3.compose.AsyncImage
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.components.LightweightCard
+import com.nuvio.tv.ui.screens.addon.QrCodeOverlay
 import com.nuvio.tv.ui.theme.NuvioTheme
 import java.time.Instant
 import java.time.ZoneId
@@ -64,6 +67,7 @@ fun JournalScreen(
     onNavigateToDetail: (String, String, String?) -> Unit
 ) {
     val journal by viewModel.journal.collectAsState()
+    val export by viewModel.export.collectAsState()
     var tab by rememberSaveable { mutableStateOf(JournalTab.Diary) }
     val tabFocus = remember { FocusRequester() }
     // Like Library: the page takes focus once it has loaded, which also closes the top bar.
@@ -76,7 +80,7 @@ fun JournalScreen(
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         item {
-            Row(Modifier.padding(bottom = NuvioTheme.spacing.lg), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(Modifier.fillMaxWidth().padding(bottom = NuvioTheme.spacing.lg), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 JournalTab.entries.forEach { entry ->
                     com.nuvio.tv.BarPill(
                         label = stringResource(
@@ -91,6 +95,13 @@ fun JournalScreen(
                         onClick = { tab = entry }
                     )
                 }
+                Spacer(Modifier.weight(1f))
+                com.nuvio.tv.BarPill(
+                    label = stringResource(R.string.interval_journal_export),
+                    selected = false,
+                    focusRequester = null,
+                    onClick = viewModel::startExport
+                )
             }
         }
         val loaded = journal ?: return@LazyColumn
@@ -98,6 +109,16 @@ fun JournalScreen(
             JournalTab.Diary -> diary(loaded.diary, onNavigateToDetail)
             JournalTab.Ratings -> ratings(loaded, onNavigateToDetail)
             JournalTab.Stats -> item { Stats(loaded.stats) }
+        }
+    }
+    export?.let { state ->
+        Dialog(onDismissRequest = viewModel::stopExport, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+            QrCodeOverlay(
+                qrBitmap = state.qr,
+                serverUrl = state.url,
+                instruction = stringResource(state.error ?: R.string.interval_journal_export_qr),
+                onClose = viewModel::stopExport
+            )
         }
     }
 }

@@ -3436,4 +3436,6 @@
     <string name="interval_journal_shows">Сериали</string>
     <string name="interval_journal_top_show">Най-гледан сериал</string>
     <string name="interval_journal_rating_spread">Вашите оценки</string>
+    <string name="interval_journal_export">Експорт към Letterboxd</string>
+    <string name="interval_journal_export_qr">Сканирайте с телефона си, за да изтеглите филмите си, след това качете файла на letterboxd.com/import.</string>
 </resources>

@@ -3262,6 +3262,8 @@
     <string name="interval_journal_shows">节目</string>
     <string name="interval_journal_top_show">看得最多的节目</string>
     <string name="interval_journal_rating_spread">你的评分</string>
+    <string name="interval_journal_export">导出到 Letterboxd</string>
+    <string name="interval_journal_export_qr">用手机扫码下载你的电影，然后在 letterboxd.com/import 上传该文件。</string>
     <string name="layout_section_sidebar">导航</string>
     <string name="layout_section_sidebar_desc">“发现”显示的位置。</string>
 </resources>

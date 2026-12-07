@@ -2305,6 +2305,8 @@
     <string name="interval_journal_shows">Serien</string>
     <string name="interval_journal_top_show">Meistgesehene Serie</string>
     <string name="interval_journal_rating_spread">Deine Bewertungen</string>
+    <string name="interval_journal_export">Zu Letterboxd exportieren</string>
+    <string name="interval_journal_export_qr">Scanne mit dem Handy, um deine Filme herunterzuladen, und lade die Datei dann auf letterboxd.com/import hoch.</string>
     <string name="layout_section_sidebar">Navigation</string>
     <string name="layout_section_sidebar_desc">Wo Entdecken erscheint.</string>
 </resources>
