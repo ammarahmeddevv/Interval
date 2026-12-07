@@ -500,6 +500,9 @@ fun StreamScreen(
                     availableAddons = uiState.availableAddons,
                     sourceChips = uiState.sourceChips,
                     selectedAddonFilter = uiState.selectedAddonFilter,
+                    allStreams = uiState.allStreams,
+                    qualityFilters = uiState.qualityFilters,
+                    onQualityFilterToggled = { viewModel.onEvent(StreamScreenEvent.OnQualityFilterToggled(it)) },
                     showFileSizeBadges = streamBadgeSettings.showFileSizeBadges,
                     showAddonLogo = streamBadgeSettings.showAddonLogo,
                     badgePlacement = streamBadgeSettings.badgePlacement,
@@ -811,6 +814,9 @@ private fun RightStreamSection(
     availableAddons: List<String>,
     sourceChips: List<SourceChipItem>,
     selectedAddonFilter: String?,
+    allStreams: List<Stream> = emptyList(),
+    qualityFilters: Set<StreamQualityFilter> = emptySet(),
+    onQualityFilterToggled: (StreamQualityFilter) -> Unit = {},
     showFileSizeBadges: Boolean,
     showAddonLogo: Boolean,
     badgePlacement: StreamBadgePlacement,
@@ -956,6 +962,8 @@ private fun RightStreamSection(
                         )
                     }
                 }
+
+                QualityFilterRow(allStreams, qualityFilters, onQualityFilterToggled)
 
                 // Addon filter chips
                 Box(modifier = Modifier.height(NuvioTheme.spacing.huge)) {
@@ -1704,6 +1712,40 @@ internal fun PlayerChoiceDialog(
                     }
                 }
             }
+        }
+    }
+}
+
+/** Spec 4.7: 4K · 1080p · HDR · Cached, each with how many sources have it; a chip nothing has is left out. */
+@Composable
+private fun QualityFilterRow(
+    allStreams: List<Stream>,
+    chosen: Set<StreamQualityFilter>,
+    onToggle: (StreamQualityFilter) -> Unit
+) {
+    val counts = remember(allStreams) {
+        StreamQualityFilter.entries.associateWith { filter -> allStreams.count { filter in StreamQualityFilter.of(it) } }
+    }
+    val shown = StreamQualityFilter.entries.filter { (counts[it] ?: 0) > 0 || it in chosen }
+    if (shown.isEmpty()) return
+    val cachedLabel = stringResource(R.string.trakt_cached_label)
+    Row(
+        modifier = Modifier.padding(bottom = NuvioTheme.spacing.sm),
+        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
+    ) {
+        shown.forEach { filter ->
+            val name = when (filter) {
+                StreamQualityFilter.UHD -> "4K"
+                StreamQualityFilter.FHD -> "1080p"
+                StreamQualityFilter.HDR -> "HDR"
+                StreamQualityFilter.CACHED -> cachedLabel
+            }
+            com.nuvio.tv.BarPill(
+                label = "$name ${counts[filter] ?: 0}",
+                selected = filter in chosen,
+                focusRequester = null,
+                onClick = { onToggle(filter) }
+            )
         }
     }
 }

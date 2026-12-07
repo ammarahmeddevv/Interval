@@ -32,6 +32,10 @@ internal object FileInPlainWords {
         return listOfNotNull(stream.addonName.takeIf { it.isNotBlank() }, service?.let(cachedOn)).joinToString(", ")
     }
 
+    /** Cached on a debrid service, by the addon's own check or a "[RD+]" tag. */
+    fun isCached(stream: Stream): Boolean =
+        stream.debridCacheStatus?.state == StreamDebridCacheState.CACHED || stream.name?.let { CACHED_TAG.containsMatchIn(it) } == true
+
     // A release's source matters to the viewer only when it is unusually good or bad.
     private val TELLING_QUALITIES = mapOf(DebridStreamQuality.BLURAY_REMUX.label to "Remux", DebridStreamQuality.CAM.label to "Cam recording")
     private val PICTURE = mapOf("DV" to "Dolby Vision")
