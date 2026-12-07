@@ -3464,4 +3464,6 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="interval_journal_rating_spread">Tus valoraciones</string>
     <string name="interval_journal_export">Exportar a Letterboxd</string>
     <string name="interval_journal_export_qr">Escanea con el móvil para descargar tus películas y luego sube el archivo en letterboxd.com/import.</string>
+    <string name="interval_journal_to_rate">Por valorar</string>
+    <string name="interval_journal_empty_to_rate">Todas las películas que has visto tienen valoración.</string>
 </resources>

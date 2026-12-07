@@ -3597,4 +3597,6 @@
     <string name="interval_journal_rating_spread">Értékeléseid</string>
     <string name="interval_journal_export">Exportálás a Letterboxdra</string>
     <string name="interval_journal_export_qr">Olvasd be a telefonoddal a filmjeid letöltéséhez, majd töltsd fel a fájlt a letterboxd.com/import oldalon.</string>
+    <string name="interval_journal_to_rate">Értékelendő</string>
+    <string name="interval_journal_empty_to_rate">Minden megnézett filmed értékelve van.</string>
 </resources>

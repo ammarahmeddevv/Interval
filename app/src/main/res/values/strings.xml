@@ -3668,4 +3668,6 @@
     <string name="interval_journal_rating_spread">Your ratings</string>
     <string name="interval_journal_export">Export to Letterboxd</string>
     <string name="interval_journal_export_qr">Scan with your phone to download your films, then upload the file at letterboxd.com/import.</string>
+    <string name="interval_journal_to_rate">To rate</string>
+    <string name="interval_journal_empty_to_rate">Every film you\'ve watched has a rating.</string>
 </resources>

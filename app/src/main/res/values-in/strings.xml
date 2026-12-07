@@ -3514,4 +3514,6 @@
     <string name="interval_journal_rating_spread">Rating kamu</string>
     <string name="interval_journal_export">Ekspor ke Letterboxd</string>
     <string name="interval_journal_export_qr">Pindai dengan ponsel untuk mengunduh film kamu, lalu unggah filenya di letterboxd.com/import.</string>
+    <string name="interval_journal_to_rate">Belum dirating</string>
+    <string name="interval_journal_empty_to_rate">Semua film yang kamu tonton sudah punya rating.</string>
 </resources>

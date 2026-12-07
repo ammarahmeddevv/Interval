@@ -3632,4 +3632,6 @@
     <string name="interval_journal_rating_spread">Đánh giá của bạn</string>
     <string name="interval_journal_export">Xuất sang Letterboxd</string>
     <string name="interval_journal_export_qr">Quét bằng điện thoại để tải danh sách phim, rồi tải tệp lên tại letterboxd.com/import.</string>
+    <string name="interval_journal_to_rate">Chưa đánh giá</string>
+    <string name="interval_journal_empty_to_rate">Mọi phim bạn đã xem đều có đánh giá.</string>
 </resources>

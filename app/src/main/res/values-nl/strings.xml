@@ -3607,4 +3607,6 @@
     <string name="interval_journal_rating_spread">Jouw beoordelingen</string>
     <string name="interval_journal_export">Exporteren naar Letterboxd</string>
     <string name="interval_journal_export_qr">Scan met je telefoon om je films te downloaden en upload het bestand daarna op letterboxd.com/import.</string>
+    <string name="interval_journal_to_rate">Te beoordelen</string>
+    <string name="interval_journal_empty_to_rate">Elke film die je hebt gezien heeft een beoordeling.</string>
 </resources>

@@ -3646,4 +3646,6 @@
     <string name="interval_journal_rating_spread">Vaše hodnotenia</string>
     <string name="interval_journal_export">Export do Letterboxd</string>
     <string name="interval_journal_export_qr">Naskenujte telefónom a stiahnite si svoje filmy, potom súbor nahrajte na letterboxd.com/import.</string>
+    <string name="interval_journal_to_rate">Na hodnotenie</string>
+    <string name="interval_journal_empty_to_rate">Každý pozretý film má hodnotenie.</string>
 </resources>

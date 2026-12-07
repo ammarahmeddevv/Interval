@@ -3529,4 +3529,6 @@
     <string name="interval_journal_rating_spread">Οι βαθμολογίες σου</string>
     <string name="interval_journal_export">Εξαγωγή στο Letterboxd</string>
     <string name="interval_journal_export_qr">Σάρωσε με το κινητό για να κατεβάσεις τις ταινίες σου και ανέβασε το αρχείο στο letterboxd.com/import.</string>
+    <string name="interval_journal_to_rate">Για βαθμολόγηση</string>
+    <string name="interval_journal_empty_to_rate">Κάθε ταινία που είδες έχει βαθμολογία.</string>
 </resources>

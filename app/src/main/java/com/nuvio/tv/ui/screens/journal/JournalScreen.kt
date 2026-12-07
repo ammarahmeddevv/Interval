@@ -49,7 +49,7 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
-private enum class JournalTab { Diary, Ratings, Stats }
+private enum class JournalTab { Diary, Ratings, ToRate, Stats }
 
 private val RowShape = RoundedCornerShape(10.dp)
 private val monthFormat = DateTimeFormatter.ofPattern("LLLL yyyy")
@@ -87,6 +87,7 @@ fun JournalScreen(
                             when (entry) {
                                 JournalTab.Diary -> R.string.interval_journal_diary
                                 JournalTab.Ratings -> R.string.interval_journal_ratings
+                                JournalTab.ToRate -> R.string.interval_journal_to_rate
                                 JournalTab.Stats -> R.string.interval_journal_stats
                             }
                         ),
@@ -108,6 +109,7 @@ fun JournalScreen(
         when (tab) {
             JournalTab.Diary -> diary(loaded.diary, onNavigateToDetail)
             JournalTab.Ratings -> ratings(loaded, onNavigateToDetail)
+            JournalTab.ToRate -> toRate(loaded.toRate, onNavigateToDetail)
             JournalTab.Stats -> item { Stats(loaded.stats) }
         }
     }
@@ -149,6 +151,22 @@ private fun LazyListScope.diary(diary: List<DiaryEntry>, onOpen: (String, String
                 onClick = { onOpen(entry.contentId, entry.contentType, null) }
             )
         }
+    }
+}
+
+private fun LazyListScope.toRate(films: List<DiaryEntry>, onOpen: (String, String, String?) -> Unit) {
+    if (films.isEmpty()) {
+        item { Empty(stringResource(R.string.interval_journal_empty_to_rate)) }
+        return
+    }
+    items(films, key = { "rate:${it.contentId}" }) { film ->
+        JournalRow(
+            poster = film.poster,
+            title = film.title,
+            detail = film.watchedAt.date().format(dayFormat),
+            rating = null,
+            onClick = { onOpen(film.contentId, film.contentType, null) }
+        )
     }
 }
 

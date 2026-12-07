@@ -1158,6 +1158,8 @@
     <string name="interval_journal_rating_spread">Dine vurderinger</string>
     <string name="interval_journal_export">Eksporter til Letterboxd</string>
     <string name="interval_journal_export_qr">Skann med telefonen for å laste ned filmene dine, og last så opp filen på letterboxd.com/import.</string>
+    <string name="interval_journal_to_rate">Til vurdering</string>
+    <string name="interval_journal_empty_to_rate">Alle filmer du har sett, har en vurdering.</string>
     <string name="layout_section_sidebar">Navigasjon</string>
     <string name="layout_section_sidebar_desc">Hvor Utforsk vises.</string>
     <string name="layout_discover_location_in_sidebar">Vis i topplinjen</string>

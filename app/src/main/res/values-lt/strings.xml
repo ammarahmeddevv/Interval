@@ -3383,4 +3383,6 @@
     <string name="interval_journal_rating_spread">Jūsų įvertinimai</string>
     <string name="interval_journal_export">Eksportuoti į Letterboxd</string>
     <string name="interval_journal_export_qr">Nuskenuokite telefonu, kad atsisiųstumėte savo filmus, tada įkelkite failą letterboxd.com/import.</string>
+    <string name="interval_journal_to_rate">Įvertinti</string>
+    <string name="interval_journal_empty_to_rate">Kiekvienas žiūrėtas filmas turi įvertinimą.</string>
 </resources>

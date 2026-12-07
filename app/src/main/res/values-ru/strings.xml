@@ -3150,6 +3150,8 @@
     <string name="interval_journal_rating_spread">Ваши оценки</string>
     <string name="interval_journal_export">Экспорт в Letterboxd</string>
     <string name="interval_journal_export_qr">Отсканируйте телефоном, чтобы скачать свои фильмы, затем загрузите файл на letterboxd.com/import.</string>
+    <string name="interval_journal_to_rate">Оценить</string>
+    <string name="interval_journal_empty_to_rate">У каждого просмотренного фильма есть оценка.</string>
     <string name="layout_section_sidebar">Навигация</string>
     <string name="layout_section_sidebar_desc">Где показывать «Обзор».</string>
 </resources>

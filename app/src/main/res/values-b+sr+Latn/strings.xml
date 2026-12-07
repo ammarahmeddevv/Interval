@@ -3203,6 +3203,8 @@
     <string name="interval_journal_rating_spread">Tvoje ocene</string>
     <string name="interval_journal_export">Izvezi na Letterboxd</string>
     <string name="interval_journal_export_qr">Skeniraj telefonom da preuzmeš svoje filmove, pa otpremi fajl na letterboxd.com/import.</string>
+    <string name="interval_journal_to_rate">Za ocenu</string>
+    <string name="interval_journal_empty_to_rate">Svaki film koji si gledao ima ocenu.</string>
     <string name="layout_section_sidebar">Navigacija</string>
     <string name="layout_section_sidebar_desc">Gde se prikazuje Otkrivanje.</string>
 </resources>

@@ -3620,4 +3620,6 @@
     <string name="interval_journal_rating_spread">I tuoi voti</string>
     <string name="interval_journal_export">Esporta su Letterboxd</string>
     <string name="interval_journal_export_qr">Inquadra con il telefono per scaricare i tuoi film, poi carica il file su letterboxd.com/import.</string>
+    <string name="interval_journal_to_rate">Da votare</string>
+    <string name="interval_journal_empty_to_rate">Ogni film che hai visto ha un voto.</string>
 </resources>

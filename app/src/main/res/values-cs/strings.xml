@@ -2870,6 +2870,8 @@
     <string name="interval_journal_rating_spread">Vaše hodnocení</string>
     <string name="interval_journal_export">Export do Letterboxd</string>
     <string name="interval_journal_export_qr">Naskenujte telefonem a stáhněte si své filmy, pak soubor nahrajte na letterboxd.com/import.</string>
+    <string name="interval_journal_to_rate">K hodnocení</string>
+    <string name="interval_journal_empty_to_rate">Každý zhlédnutý film má hodnocení.</string>
     <string name="layout_section_sidebar">Navigace</string>
     <string name="layout_section_sidebar_desc">Kde se zobrazuje Objevovat.</string>
 </resources>

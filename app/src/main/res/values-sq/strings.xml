@@ -2926,6 +2926,8 @@
     <string name="interval_journal_rating_spread">Vlerësimet e tua</string>
     <string name="interval_journal_export">Eksporto në Letterboxd</string>
     <string name="interval_journal_export_qr">Skano me telefon për të shkarkuar filmat e tu, pastaj ngarko skedarin te letterboxd.com/import.</string>
+    <string name="interval_journal_to_rate">Për t\'u vlerësuar</string>
+    <string name="interval_journal_empty_to_rate">Çdo film që ke parë ka një vlerësim.</string>
     <string name="layout_section_sidebar">Navigimi</string>
     <string name="layout_section_sidebar_desc">Ku shfaqet Zbulo.</string>
 </resources>

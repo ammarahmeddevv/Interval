@@ -3632,4 +3632,6 @@
     <string name="interval_journal_rating_spread">Vos notes</string>
     <string name="interval_journal_export">Exporter vers Letterboxd</string>
     <string name="interval_journal_export_qr">Scannez avec votre téléphone pour télécharger vos films, puis importez le fichier sur letterboxd.com/import.</string>
+    <string name="interval_journal_to_rate">À noter</string>
+    <string name="interval_journal_empty_to_rate">Chaque film que vous avez vu a une note.</string>
 </resources>

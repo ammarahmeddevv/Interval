@@ -31,6 +31,8 @@ data class JournalStats(
 data class Journal(
     val diary: List<DiaryEntry> = emptyList(),
     val ratings: List<LocalRating> = emptyList(),
+    /** Spec 4.9's "later" queue: films watched but not rated yet, newest first. */
+    val toRate: List<DiaryEntry> = emptyList(),
     val stats: JournalStats = JournalStats()
 )
 
@@ -66,6 +68,7 @@ fun buildJournal(
     return Journal(
         diary = diary,
         ratings = ratings.sortedByDescending { it.ratedAt },
+        toRate = diary.filter { it.episode == null && !it.contentType.isSeriesType() && it.rating == null }.distinctBy { it.contentId },
         stats = JournalStats(
             thisYear = thisYear.counts(),
             allTime = diary.counts(),

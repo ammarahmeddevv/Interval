@@ -35,6 +35,17 @@ class BuildJournalTest {
     }
 
     @Test
+    fun `to rate holds watched films with no rating, not episodes`() {
+        val journal = buildJournal(
+            watched + WatchedItem("tt3", "movie", "Aftersun", watchedAt = at(2026, 6, 1)),
+            ratings,
+            now = at(2026, 12, 7),
+            zone = ZoneOffset.UTC
+        )
+        assertEquals(listOf("Aftersun"), journal.toRate.map { it.title })
+    }
+
+    @Test
     fun `stats count this year apart and pick the show by episodes`() {
         val stats = buildJournal(watched, ratings, now = at(2026, 12, 7), zone = ZoneOffset.UTC).stats
         assertEquals(JournalCounts(films = 1, episodes = 3, shows = 2), stats.thisYear)

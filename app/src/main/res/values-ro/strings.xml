@@ -3617,4 +3617,6 @@
     <string name="interval_journal_rating_spread">Notele tale</string>
     <string name="interval_journal_export">Exportă în Letterboxd</string>
     <string name="interval_journal_export_qr">Scanează cu telefonul ca să descarci filmele, apoi încarcă fișierul pe letterboxd.com/import.</string>
+    <string name="interval_journal_to_rate">De notat</string>
+    <string name="interval_journal_empty_to_rate">Fiecare film văzut are o notă.</string>
 </resources>

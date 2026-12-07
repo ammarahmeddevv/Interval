@@ -2307,6 +2307,8 @@
     <string name="interval_journal_rating_spread">Deine Bewertungen</string>
     <string name="interval_journal_export">Zu Letterboxd exportieren</string>
     <string name="interval_journal_export_qr">Scanne mit dem Handy, um deine Filme herunterzuladen, und lade die Datei dann auf letterboxd.com/import hoch.</string>
+    <string name="interval_journal_to_rate">Zu bewerten</string>
+    <string name="interval_journal_empty_to_rate">Jeder Film, den du gesehen hast, ist bewertet.</string>
     <string name="layout_section_sidebar">Navigation</string>
     <string name="layout_section_sidebar_desc">Wo Entdecken erscheint.</string>
 </resources>

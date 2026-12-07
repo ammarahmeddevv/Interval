@@ -3681,4 +3681,6 @@
     <string name="interval_journal_rating_spread">تقييماتك</string>
     <string name="interval_journal_export">تصدير إلى Letterboxd</string>
     <string name="interval_journal_export_qr">امسح الرمز بهاتفك لتنزيل أفلامك، ثم ارفع الملف على letterboxd.com/import.</string>
+    <string name="interval_journal_to_rate">للتقييم</string>
+    <string name="interval_journal_empty_to_rate">كل فيلم شاهدته له تقييم.</string>
 </resources>

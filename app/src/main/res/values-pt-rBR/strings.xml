@@ -3474,4 +3474,6 @@
     <string name="interval_journal_rating_spread">Suas avaliações</string>
     <string name="interval_journal_export">Exportar para o Letterboxd</string>
     <string name="interval_journal_export_qr">Escaneie com o celular para baixar seus filmes e depois envie o arquivo em letterboxd.com/import.</string>
+    <string name="interval_journal_to_rate">Para avaliar</string>
+    <string name="interval_journal_empty_to_rate">Todos os filmes que você viu têm avaliação.</string>
 </resources>

@@ -1033,6 +1033,8 @@
     <string name="interval_journal_rating_spread">आपकी रेटिंग</string>
     <string name="interval_journal_export">Letterboxd पर एक्सपोर्ट करें</string>
     <string name="interval_journal_export_qr">अपनी फ़िल्में डाउनलोड करने के लिए फ़ोन से स्कैन करें, फिर फ़ाइल letterboxd.com/import पर अपलोड करें।</string>
+    <string name="interval_journal_to_rate">रेट करना बाकी</string>
+    <string name="interval_journal_empty_to_rate">आपकी देखी हर फ़िल्म की रेटिंग है।</string>
     <string name="layout_section_sidebar">नेविगेशन</string>
     <string name="layout_section_sidebar_desc">डिस्कवर कहाँ दिखे।</string>
     <string name="layout_discover_location_in_sidebar">ऊपर की बार में दिखाएँ</string>

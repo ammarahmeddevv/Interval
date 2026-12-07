@@ -3467,4 +3467,6 @@
     <string name="interval_journal_rating_spread">あなたの評価</string>
     <string name="interval_journal_export">Letterboxdに書き出す</string>
     <string name="interval_journal_export_qr">スマホでスキャンして映画の一覧をダウンロードし、letterboxd.com/import でファイルをアップロードしてください。</string>
+    <string name="interval_journal_to_rate">未評価</string>
+    <string name="interval_journal_empty_to_rate">見た映画はすべて評価済みです。</string>
 </resources>
