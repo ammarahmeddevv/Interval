@@ -3244,4 +3244,17 @@
     <string name="interval_addon_not_responding">সাড়া দিচ্ছে না</string>
     <string name="interval_player_speed">গতি</string>
     <string name="interval_rating_kept_on_tv">এই টিভিতে এই প্রোফাইলের জন্য রাখা হয়</string>
+    <string name="interval_nav_journal">জার্নাল</string>
+    <string name="interval_journal_diary">ডায়েরি</string>
+    <string name="interval_journal_ratings">রেটিং</string>
+    <string name="interval_journal_stats">পরিসংখ্যান</string>
+    <string name="interval_journal_empty_diary">আপনি যে ফিল্ম ও পর্ব শেষ করেন সেগুলো এখানে দেখা যায়।</string>
+    <string name="interval_journal_empty_ratings">আপনি যে টাইটেল রেট করেন সেগুলো এখানে দেখা যায়।</string>
+    <string name="interval_journal_this_year">এই বছর</string>
+    <string name="interval_journal_all_time">সব সময়</string>
+    <string name="interval_journal_films">ফিল্ম</string>
+    <string name="interval_journal_episodes">পর্ব</string>
+    <string name="interval_journal_shows">শো</string>
+    <string name="interval_journal_top_show">সবচেয়ে বেশি দেখা শো</string>
+    <string name="interval_journal_rating_spread">আপনার রেটিং</string>
 </resources>

@@ -3611,4 +3611,17 @@
     <string name="interval_addon_not_responding">לא מגיב</string>
     <string name="interval_player_speed">מהירות</string>
     <string name="interval_rating_kept_on_tv">נשמר לפרופיל הזה בטלוויזיה הזו</string>
+    <string name="interval_nav_journal">יומן</string>
+    <string name="interval_journal_diary">רשומות</string>
+    <string name="interval_journal_ratings">דירוגים</string>
+    <string name="interval_journal_stats">נתונים</string>
+    <string name="interval_journal_empty_diary">כאן יופיעו סרטים ופרקים שסיימת.</string>
+    <string name="interval_journal_empty_ratings">כאן יופיעו כותרים שדירגת.</string>
+    <string name="interval_journal_this_year">השנה</string>
+    <string name="interval_journal_all_time">מאז ומעולם</string>
+    <string name="interval_journal_films">סרטים</string>
+    <string name="interval_journal_episodes">פרקים</string>
+    <string name="interval_journal_shows">סדרות</string>
+    <string name="interval_journal_top_show">הסדרה הנצפית ביותר</string>
+    <string name="interval_journal_rating_spread">הדירוגים שלך</string>
 </resources>

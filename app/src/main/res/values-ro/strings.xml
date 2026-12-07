@@ -3602,4 +3602,17 @@
     <string name="interval_addon_not_responding">Nu răspunde</string>
     <string name="interval_player_speed">Viteză</string>
     <string name="interval_rating_kept_on_tv">Păstrată pentru acest profil pe acest televizor</string>
+    <string name="interval_nav_journal">Jurnal</string>
+    <string name="interval_journal_diary">Însemnări</string>
+    <string name="interval_journal_ratings">Note</string>
+    <string name="interval_journal_stats">Statistici</string>
+    <string name="interval_journal_empty_diary">Aici apar filmele și episoadele pe care le termini.</string>
+    <string name="interval_journal_empty_ratings">Aici apar titlurile pe care le notezi.</string>
+    <string name="interval_journal_this_year">Anul acesta</string>
+    <string name="interval_journal_all_time">Dintotdeauna</string>
+    <string name="interval_journal_films">Filme</string>
+    <string name="interval_journal_episodes">Episoade</string>
+    <string name="interval_journal_shows">Seriale</string>
+    <string name="interval_journal_top_show">Cel mai urmărit serial</string>
+    <string name="interval_journal_rating_spread">Notele tale</string>
 </resources>

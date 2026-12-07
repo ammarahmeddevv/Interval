@@ -50,6 +50,7 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Book
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material.icons.filled.Tv
@@ -1122,6 +1123,7 @@ open class MainActivity : ComponentActivity() {
                             add(Screen.Movies.route)
                             add(Screen.Shows.route)
                             add(Screen.Search.route)
+                            add(Screen.Journal.route)
                             add(Screen.Library.route)
                             if (calendarTabEnabled) add(Screen.Calendar.route)
                             add(Screen.Settings.route)
@@ -1137,6 +1139,7 @@ open class MainActivity : ComponentActivity() {
                     val strNavMovies = stringResource(R.string.interval_nav_movies)
                     val strNavShows = stringResource(R.string.interval_nav_shows)
                     val strNavLibrary = stringResource(R.string.nav_library)
+                    val strNavJournal = stringResource(R.string.interval_nav_journal)
                     val strNavCalendar = stringResource(R.string.nav_calendar)
                     val strNavSettings = stringResource(R.string.nav_settings)
                     val drawerItems = remember(
@@ -1146,6 +1149,7 @@ open class MainActivity : ComponentActivity() {
                         strNavMovies,
                         strNavShows,
                         strNavLibrary,
+                        strNavJournal,
                         strNavCalendar,
                         strNavSettings,
                         discoverLocation,
@@ -1177,6 +1181,7 @@ open class MainActivity : ComponentActivity() {
                                     iconRes = R.raw.sidebar_search
                                 )
                             )
+                            add(DrawerItem(route = Screen.Journal.route, label = strNavJournal, icon = Icons.Default.Book))
                             add(
                                 DrawerItem(
                                     route = Screen.Library.route,

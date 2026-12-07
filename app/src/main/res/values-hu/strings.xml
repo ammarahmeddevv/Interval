@@ -3582,4 +3582,17 @@
     <string name="interval_addon_not_responding">Nem válaszol</string>
     <string name="interval_player_speed">Sebesség</string>
     <string name="interval_rating_kept_on_tv">Ehhez a profilhoz mentve ezen a tévén</string>
+    <string name="interval_nav_journal">Napló</string>
+    <string name="interval_journal_diary">Bejegyzések</string>
+    <string name="interval_journal_ratings">Értékelések</string>
+    <string name="interval_journal_stats">Statisztika</string>
+    <string name="interval_journal_empty_diary">Itt jelennek meg a végignézett filmek és epizódok.</string>
+    <string name="interval_journal_empty_ratings">Itt jelennek meg az általad értékelt címek.</string>
+    <string name="interval_journal_this_year">Idén</string>
+    <string name="interval_journal_all_time">Összesen</string>
+    <string name="interval_journal_films">Filmek</string>
+    <string name="interval_journal_episodes">Epizódok</string>
+    <string name="interval_journal_shows">Sorozatok</string>
+    <string name="interval_journal_top_show">Legtöbbet nézett sorozat</string>
+    <string name="interval_journal_rating_spread">Értékeléseid</string>
 </resources>

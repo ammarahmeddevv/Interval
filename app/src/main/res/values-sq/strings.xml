@@ -2911,6 +2911,19 @@
     <string name="interval_addon_not_responding">Nuk përgjigjet</string>
     <string name="interval_player_speed">Shpejtësia</string>
     <string name="interval_rating_kept_on_tv">Ruhet për këtë profil në këtë televizor</string>
+    <string name="interval_nav_journal">Ditar</string>
+    <string name="interval_journal_diary">Shënime</string>
+    <string name="interval_journal_ratings">Vlerësime</string>
+    <string name="interval_journal_stats">Statistika</string>
+    <string name="interval_journal_empty_diary">Këtu shfaqen filmat dhe episodet që përfundon.</string>
+    <string name="interval_journal_empty_ratings">Këtu shfaqen titujt që vlerëson.</string>
+    <string name="interval_journal_this_year">Këtë vit</string>
+    <string name="interval_journal_all_time">Gjithsej</string>
+    <string name="interval_journal_films">Filma</string>
+    <string name="interval_journal_episodes">Episode</string>
+    <string name="interval_journal_shows">Seriale</string>
+    <string name="interval_journal_top_show">Seriali më i parë</string>
+    <string name="interval_journal_rating_spread">Vlerësimet e tua</string>
     <string name="layout_section_sidebar">Navigimi</string>
     <string name="layout_section_sidebar_desc">Ku shfaqet Zbulo.</string>
 </resources>

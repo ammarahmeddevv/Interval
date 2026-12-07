@@ -2752,6 +2752,19 @@
     <string name="interval_addon_not_responding">Не відповідає</string>
     <string name="interval_player_speed">Швидкість</string>
     <string name="interval_rating_kept_on_tv">Зберігається для цього профілю на цьому телевізорі</string>
+    <string name="interval_nav_journal">Журнал</string>
+    <string name="interval_journal_diary">Щоденник</string>
+    <string name="interval_journal_ratings">Оцінки</string>
+    <string name="interval_journal_stats">Статистика</string>
+    <string name="interval_journal_empty_diary">Тут з\'являються фільми й епізоди, які ви додивилися.</string>
+    <string name="interval_journal_empty_ratings">Тут з\'являються назви, які ви оцінили.</string>
+    <string name="interval_journal_this_year">Цього року</string>
+    <string name="interval_journal_all_time">За весь час</string>
+    <string name="interval_journal_films">Фільми</string>
+    <string name="interval_journal_episodes">Епізоди</string>
+    <string name="interval_journal_shows">Серіали</string>
+    <string name="interval_journal_top_show">Найпереглядуваніший серіал</string>
+    <string name="interval_journal_rating_spread">Ваші оцінки</string>
     <string name="layout_section_sidebar">Навігація</string>
     <string name="layout_section_sidebar_desc">Де показувати «Огляд».</string>
 </resources>

@@ -3619,4 +3619,17 @@
     <string name="interval_addon_not_responding">Yanıt vermiyor</string>
     <string name="interval_player_speed">Hız</string>
     <string name="interval_rating_kept_on_tv">Bu TV\'de bu profil için saklanır</string>
+    <string name="interval_nav_journal">Günlük</string>
+    <string name="interval_journal_diary">Kayıtlar</string>
+    <string name="interval_journal_ratings">Puanlar</string>
+    <string name="interval_journal_stats">İstatistikler</string>
+    <string name="interval_journal_empty_diary">Bitirdiğin filmler ve bölümler burada görünür.</string>
+    <string name="interval_journal_empty_ratings">Puan verdiğin yapımlar burada görünür.</string>
+    <string name="interval_journal_this_year">Bu yıl</string>
+    <string name="interval_journal_all_time">Tüm zamanlar</string>
+    <string name="interval_journal_films">Filmler</string>
+    <string name="interval_journal_episodes">Bölümler</string>
+    <string name="interval_journal_shows">Diziler</string>
+    <string name="interval_journal_top_show">En çok izlenen dizi</string>
+    <string name="interval_journal_rating_spread">Puanların</string>
 </resources>

@@ -1362,6 +1362,13 @@ private fun PlaybackNavHost(
             }
         }
 
+        rootComposable(Screen.Journal.route) {
+            com.nuvio.tv.ui.screens.journal.JournalScreen(
+                onNavigateToDetail = { itemId, itemType, addonBaseUrl ->
+                    navController.navigate(Screen.Detail.createRoute(itemId, itemType, addonBaseUrl))
+                }
+            )
+        }
         rootComposable(Screen.Library.route) {
             LibraryScreen(
                 showBuiltInHeader = !hideBuiltInHeaders,

@@ -3666,4 +3666,17 @@
     <string name="interval_addon_not_responding">لا يستجيب</string>
     <string name="interval_player_speed">السرعة</string>
     <string name="interval_rating_kept_on_tv">محفوظ لهذا الملف الشخصي على هذا التلفاز</string>
+    <string name="interval_nav_journal">اليوميات</string>
+    <string name="interval_journal_diary">المذكرات</string>
+    <string name="interval_journal_ratings">التقييمات</string>
+    <string name="interval_journal_stats">الإحصاءات</string>
+    <string name="interval_journal_empty_diary">تظهر هنا الأفلام والحلقات التي تُنهيها.</string>
+    <string name="interval_journal_empty_ratings">تظهر هنا العناوين التي تقيّمها.</string>
+    <string name="interval_journal_this_year">هذا العام</string>
+    <string name="interval_journal_all_time">كل الأوقات</string>
+    <string name="interval_journal_films">أفلام</string>
+    <string name="interval_journal_episodes">حلقات</string>
+    <string name="interval_journal_shows">مسلسلات</string>
+    <string name="interval_journal_top_show">المسلسل الأكثر مشاهدة</string>
+    <string name="interval_journal_rating_spread">تقييماتك</string>
 </resources>

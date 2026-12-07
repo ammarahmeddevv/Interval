@@ -3617,4 +3617,17 @@
     <string name="interval_addon_not_responding">Ne répond pas</string>
     <string name="interval_player_speed">Vitesse</string>
     <string name="interval_rating_kept_on_tv">Conservée pour ce profil sur ce téléviseur</string>
+    <string name="interval_nav_journal">Journal</string>
+    <string name="interval_journal_diary">Carnet</string>
+    <string name="interval_journal_ratings">Notes</string>
+    <string name="interval_journal_stats">Statistiques</string>
+    <string name="interval_journal_empty_diary">Les films et épisodes que vous terminez apparaissent ici.</string>
+    <string name="interval_journal_empty_ratings">Les titres que vous notez apparaissent ici.</string>
+    <string name="interval_journal_this_year">Cette année</string>
+    <string name="interval_journal_all_time">Depuis toujours</string>
+    <string name="interval_journal_films">Films</string>
+    <string name="interval_journal_episodes">Épisodes</string>
+    <string name="interval_journal_shows">Séries</string>
+    <string name="interval_journal_top_show">Série la plus regardée</string>
+    <string name="interval_journal_rating_spread">Vos notes</string>
 </resources>

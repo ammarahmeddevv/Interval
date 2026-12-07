@@ -3592,4 +3592,17 @@
     <string name="interval_addon_not_responding">Reageert niet</string>
     <string name="interval_player_speed">Snelheid</string>
     <string name="interval_rating_kept_on_tv">Bewaard voor dit profiel op deze tv</string>
+    <string name="interval_nav_journal">Journaal</string>
+    <string name="interval_journal_diary">Dagboek</string>
+    <string name="interval_journal_ratings">Beoordelingen</string>
+    <string name="interval_journal_stats">Statistieken</string>
+    <string name="interval_journal_empty_diary">Films en afleveringen die je uitkijkt, verschijnen hier.</string>
+    <string name="interval_journal_empty_ratings">Titels die je beoordeelt, verschijnen hier.</string>
+    <string name="interval_journal_this_year">Dit jaar</string>
+    <string name="interval_journal_all_time">Altijd</string>
+    <string name="interval_journal_films">Films</string>
+    <string name="interval_journal_episodes">Afleveringen</string>
+    <string name="interval_journal_shows">Series</string>
+    <string name="interval_journal_top_show">Meest bekeken serie</string>
+    <string name="interval_journal_rating_spread">Jouw beoordelingen</string>
 </resources>

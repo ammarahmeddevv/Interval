@@ -3653,4 +3653,17 @@
     <string name="interval_addon_not_responding">Not responding</string>
     <string name="interval_player_speed">Speed</string>
     <string name="interval_rating_kept_on_tv">Kept for this profile on this TV</string>
+    <string name="interval_nav_journal">Journal</string>
+    <string name="interval_journal_diary">Diary</string>
+    <string name="interval_journal_ratings">Ratings</string>
+    <string name="interval_journal_stats">Stats</string>
+    <string name="interval_journal_empty_diary">Films and episodes you finish show up here.</string>
+    <string name="interval_journal_empty_ratings">Titles you rate show up here.</string>
+    <string name="interval_journal_this_year">This year</string>
+    <string name="interval_journal_all_time">All time</string>
+    <string name="interval_journal_films">Films</string>
+    <string name="interval_journal_episodes">Episodes</string>
+    <string name="interval_journal_shows">Shows</string>
+    <string name="interval_journal_top_show">Most-watched show</string>
+    <string name="interval_journal_rating_spread">Your ratings</string>
 </resources>

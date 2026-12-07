@@ -3514,4 +3514,17 @@
     <string name="interval_addon_not_responding">Δεν αποκρίνεται</string>
     <string name="interval_player_speed">Ταχύτητα</string>
     <string name="interval_rating_kept_on_tv">Αποθηκεύεται για αυτό το προφίλ σε αυτή την τηλεόραση</string>
+    <string name="interval_nav_journal">Ημερολόγιο</string>
+    <string name="interval_journal_diary">Καταγραφές</string>
+    <string name="interval_journal_ratings">Βαθμολογίες</string>
+    <string name="interval_journal_stats">Στατιστικά</string>
+    <string name="interval_journal_empty_diary">Εδώ εμφανίζονται οι ταινίες και τα επεισόδια που ολοκληρώνεις.</string>
+    <string name="interval_journal_empty_ratings">Εδώ εμφανίζονται οι τίτλοι που βαθμολογείς.</string>
+    <string name="interval_journal_this_year">Φέτος</string>
+    <string name="interval_journal_all_time">Συνολικά</string>
+    <string name="interval_journal_films">Ταινίες</string>
+    <string name="interval_journal_episodes">Επεισόδια</string>
+    <string name="interval_journal_shows">Σειρές</string>
+    <string name="interval_journal_top_show">Πιο πολυπαρακολουθημένη σειρά</string>
+    <string name="interval_journal_rating_spread">Οι βαθμολογίες σου</string>
 </resources>

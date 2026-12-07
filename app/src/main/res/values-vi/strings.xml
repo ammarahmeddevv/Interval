@@ -3617,4 +3617,17 @@
     <string name="interval_addon_not_responding">Không phản hồi</string>
     <string name="interval_player_speed">Tốc độ</string>
     <string name="interval_rating_kept_on_tv">Lưu cho hồ sơ này trên TV này</string>
+    <string name="interval_nav_journal">Nhật ký</string>
+    <string name="interval_journal_diary">Ghi chép</string>
+    <string name="interval_journal_ratings">Đánh giá</string>
+    <string name="interval_journal_stats">Thống kê</string>
+    <string name="interval_journal_empty_diary">Phim và tập bạn xem xong sẽ hiện ở đây.</string>
+    <string name="interval_journal_empty_ratings">Các tựa bạn đánh giá sẽ hiện ở đây.</string>
+    <string name="interval_journal_this_year">Năm nay</string>
+    <string name="interval_journal_all_time">Mọi lúc</string>
+    <string name="interval_journal_films">Phim</string>
+    <string name="interval_journal_episodes">Tập</string>
+    <string name="interval_journal_shows">Chương trình</string>
+    <string name="interval_journal_top_show">Chương trình xem nhiều nhất</string>
+    <string name="interval_journal_rating_spread">Đánh giá của bạn</string>
 </resources>

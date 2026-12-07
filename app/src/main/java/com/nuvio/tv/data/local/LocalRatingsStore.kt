@@ -25,7 +25,9 @@ data class LocalRating(
     val kind: String? = null,
     val posterUrl: String? = null,
     val season: Int? = null,
-    val episode: Int? = null
+    val episode: Int? = null,
+    val contentId: String? = null,
+    val contentType: String? = null
 )
 
 /**
@@ -61,7 +63,9 @@ class LocalRatingsStore @Inject constructor(
                 kind = media.kind.name.lowercase(),
                 posterUrl = media.posterUrl,
                 season = media.episode?.season,
-                episode = media.episode?.number
+                episode = media.episode?.number,
+                contentId = media.catalog?.contentId,
+                contentType = media.catalog?.contentType
             ))
             if (updated.isEmpty()) prefs.remove(ratingsKey) else prefs[ratingsKey] = gson.toJson(updated)
         }

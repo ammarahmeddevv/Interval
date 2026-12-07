@@ -3423,4 +3423,17 @@
     <string name="interval_addon_not_responding">Не отговаря</string>
     <string name="interval_player_speed">Скорост</string>
     <string name="interval_rating_kept_on_tv">Пази се за този профил на този телевизор</string>
+    <string name="interval_nav_journal">Дневник</string>
+    <string name="interval_journal_diary">Записи</string>
+    <string name="interval_journal_ratings">Оценки</string>
+    <string name="interval_journal_stats">Статистика</string>
+    <string name="interval_journal_empty_diary">Тук се показват филмите и епизодите, които довършите.</string>
+    <string name="interval_journal_empty_ratings">Тук се показват заглавията, които оцените.</string>
+    <string name="interval_journal_this_year">Тази година</string>
+    <string name="interval_journal_all_time">За цялото време</string>
+    <string name="interval_journal_films">Филми</string>
+    <string name="interval_journal_episodes">Епизоди</string>
+    <string name="interval_journal_shows">Сериали</string>
+    <string name="interval_journal_top_show">Най-гледан сериал</string>
+    <string name="interval_journal_rating_spread">Вашите оценки</string>
 </resources>

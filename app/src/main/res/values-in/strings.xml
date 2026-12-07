@@ -3499,4 +3499,17 @@
     <string name="interval_addon_not_responding">Tidak merespons</string>
     <string name="interval_player_speed">Kecepatan</string>
     <string name="interval_rating_kept_on_tv">Disimpan untuk profil ini di TV ini</string>
+    <string name="interval_nav_journal">Jurnal</string>
+    <string name="interval_journal_diary">Catatan</string>
+    <string name="interval_journal_ratings">Rating</string>
+    <string name="interval_journal_stats">Statistik</string>
+    <string name="interval_journal_empty_diary">Film dan episode yang kamu selesaikan muncul di sini.</string>
+    <string name="interval_journal_empty_ratings">Judul yang kamu beri rating muncul di sini.</string>
+    <string name="interval_journal_this_year">Tahun ini</string>
+    <string name="interval_journal_all_time">Sepanjang waktu</string>
+    <string name="interval_journal_films">Film</string>
+    <string name="interval_journal_episodes">Episode</string>
+    <string name="interval_journal_shows">Serial</string>
+    <string name="interval_journal_top_show">Serial paling banyak ditonton</string>
+    <string name="interval_journal_rating_spread">Rating kamu</string>
 </resources>

@@ -2279,6 +2279,19 @@
     <string name="interval_addon_not_responding">பதிலளிக்கவில்லை</string>
     <string name="interval_player_speed">வேகம்</string>
     <string name="interval_rating_kept_on_tv">இந்த டிவியில் இந்த சுயவிவரத்திற்காக சேமிக்கப்படும்</string>
+    <string name="interval_nav_journal">ஜர்னல்</string>
+    <string name="interval_journal_diary">நாட்குறிப்பு</string>
+    <string name="interval_journal_ratings">மதிப்பீடுகள்</string>
+    <string name="interval_journal_stats">புள்ளிவிவரம்</string>
+    <string name="interval_journal_empty_diary">நீங்கள் பார்த்து முடிக்கும் படங்களும் எபிசோடுகளும் இங்கே தோன்றும்.</string>
+    <string name="interval_journal_empty_ratings">நீங்கள் மதிப்பிடும் தலைப்புகள் இங்கே தோன்றும்.</string>
+    <string name="interval_journal_this_year">இந்த ஆண்டு</string>
+    <string name="interval_journal_all_time">எப்போதும்</string>
+    <string name="interval_journal_films">படங்கள்</string>
+    <string name="interval_journal_episodes">எபிசோடுகள்</string>
+    <string name="interval_journal_shows">தொடர்கள்</string>
+    <string name="interval_journal_top_show">அதிகம் பார்த்த தொடர்</string>
+    <string name="interval_journal_rating_spread">உங்கள் மதிப்பீடுகள்</string>
     <string name="layout_section_sidebar">வழிசெலுத்தல்</string>
     <string name="layout_section_sidebar_desc">கண்டறி எங்கே தோன்றும்.</string>
 </resources>

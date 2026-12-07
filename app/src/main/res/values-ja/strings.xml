@@ -3452,4 +3452,17 @@
     <string name="interval_addon_not_responding">応答なし</string>
     <string name="interval_player_speed">速度</string>
     <string name="interval_rating_kept_on_tv">このテレビのこのプロフィールに保存</string>
+    <string name="interval_nav_journal">ジャーナル</string>
+    <string name="interval_journal_diary">日記</string>
+    <string name="interval_journal_ratings">評価</string>
+    <string name="interval_journal_stats">統計</string>
+    <string name="interval_journal_empty_diary">見終わった映画やエピソードがここに表示されます。</string>
+    <string name="interval_journal_empty_ratings">評価したタイトルがここに表示されます。</string>
+    <string name="interval_journal_this_year">今年</string>
+    <string name="interval_journal_all_time">これまで</string>
+    <string name="interval_journal_films">映画</string>
+    <string name="interval_journal_episodes">エピソード</string>
+    <string name="interval_journal_shows">番組</string>
+    <string name="interval_journal_top_show">最も見た番組</string>
+    <string name="interval_journal_rating_spread">あなたの評価</string>
 </resources>

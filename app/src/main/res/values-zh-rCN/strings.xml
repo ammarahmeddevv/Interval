@@ -3249,6 +3249,19 @@
     <string name="interval_addon_not_responding">无响应</string>
     <string name="interval_player_speed">倍速</string>
     <string name="interval_rating_kept_on_tv">保存在这台电视的此个人资料中</string>
+    <string name="interval_nav_journal">观影日志</string>
+    <string name="interval_journal_diary">日记</string>
+    <string name="interval_journal_ratings">评分</string>
+    <string name="interval_journal_stats">统计</string>
+    <string name="interval_journal_empty_diary">看完的电影和剧集会显示在这里。</string>
+    <string name="interval_journal_empty_ratings">你评分的作品会显示在这里。</string>
+    <string name="interval_journal_this_year">今年</string>
+    <string name="interval_journal_all_time">全部时间</string>
+    <string name="interval_journal_films">电影</string>
+    <string name="interval_journal_episodes">剧集</string>
+    <string name="interval_journal_shows">节目</string>
+    <string name="interval_journal_top_show">看得最多的节目</string>
+    <string name="interval_journal_rating_spread">你的评分</string>
     <string name="layout_section_sidebar">导航</string>
     <string name="layout_section_sidebar_desc">“发现”显示的位置。</string>
 </resources>

@@ -3188,6 +3188,19 @@
     <string name="interval_addon_not_responding">Ne odgovara</string>
     <string name="interval_player_speed">Brzina</string>
     <string name="interval_rating_kept_on_tv">Čuva se za ovaj profil na ovom TV-u</string>
+    <string name="interval_nav_journal">Dnevnik</string>
+    <string name="interval_journal_diary">Zapisi</string>
+    <string name="interval_journal_ratings">Ocene</string>
+    <string name="interval_journal_stats">Statistika</string>
+    <string name="interval_journal_empty_diary">Ovde se prikazuju filmovi i epizode koje završiš.</string>
+    <string name="interval_journal_empty_ratings">Ovde se prikazuju naslovi koje oceniš.</string>
+    <string name="interval_journal_this_year">Ove godine</string>
+    <string name="interval_journal_all_time">Ukupno</string>
+    <string name="interval_journal_films">Filmovi</string>
+    <string name="interval_journal_episodes">Epizode</string>
+    <string name="interval_journal_shows">Serije</string>
+    <string name="interval_journal_top_show">Najgledanija serija</string>
+    <string name="interval_journal_rating_spread">Tvoje ocene</string>
     <string name="layout_section_sidebar">Navigacija</string>
     <string name="layout_section_sidebar_desc">Gde se prikazuje Otkrivanje.</string>
 </resources>

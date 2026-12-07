@@ -78,5 +78,5 @@ internal fun Meta.ratingReference(episode: Video? = null): TrackingMediaReferenc
         episodeNumber = episode?.episode,
         episodeTitle = episode?.title
     )
-    return reference.copy(ids = reference.ids.mergeMissing(TrackingExternalIds(imdb = imdbId)))
+    return reference.copy(ids = reference.ids.mergeMissing(TrackingExternalIds(imdb = imdbId)), posterUrl = poster)
 }

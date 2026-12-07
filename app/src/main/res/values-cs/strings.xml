@@ -2855,6 +2855,19 @@
     <string name="interval_addon_not_responding">Neodpovídá</string>
     <string name="interval_player_speed">Rychlost</string>
     <string name="interval_rating_kept_on_tv">Uloženo pro tento profil v této televizi</string>
+    <string name="interval_nav_journal">Deník</string>
+    <string name="interval_journal_diary">Záznamy</string>
+    <string name="interval_journal_ratings">Hodnocení</string>
+    <string name="interval_journal_stats">Statistiky</string>
+    <string name="interval_journal_empty_diary">Zde se zobrazí filmy a epizody, které dokoukáte.</string>
+    <string name="interval_journal_empty_ratings">Zde se zobrazí tituly, které ohodnotíte.</string>
+    <string name="interval_journal_this_year">Letos</string>
+    <string name="interval_journal_all_time">Celkově</string>
+    <string name="interval_journal_films">Filmy</string>
+    <string name="interval_journal_episodes">Epizody</string>
+    <string name="interval_journal_shows">Seriály</string>
+    <string name="interval_journal_top_show">Nejsledovanější seriál</string>
+    <string name="interval_journal_rating_spread">Vaše hodnocení</string>
     <string name="layout_section_sidebar">Navigace</string>
     <string name="layout_section_sidebar_desc">Kde se zobrazuje Objevovat.</string>
 </resources>

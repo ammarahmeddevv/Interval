@@ -2720,6 +2720,19 @@
     <string name="interval_addon_not_responding">Svarer ikke</string>
     <string name="interval_player_speed">Hastighed</string>
     <string name="interval_rating_kept_on_tv">Gemmes for denne profil på dette tv</string>
+    <string name="interval_nav_journal">Journal</string>
+    <string name="interval_journal_diary">Dagbog</string>
+    <string name="interval_journal_ratings">Bedømmelser</string>
+    <string name="interval_journal_stats">Statistik</string>
+    <string name="interval_journal_empty_diary">Film og afsnit, du ser færdig, vises her.</string>
+    <string name="interval_journal_empty_ratings">Titler, du bedømmer, vises her.</string>
+    <string name="interval_journal_this_year">I år</string>
+    <string name="interval_journal_all_time">Altid</string>
+    <string name="interval_journal_films">Film</string>
+    <string name="interval_journal_episodes">Afsnit</string>
+    <string name="interval_journal_shows">Serier</string>
+    <string name="interval_journal_top_show">Mest sete serie</string>
+    <string name="interval_journal_rating_spread">Dine bedømmelser</string>
     <string name="layout_section_sidebar">Navigation</string>
     <string name="layout_section_sidebar_desc">Hvor Udforsk vises.</string>
 </resources>

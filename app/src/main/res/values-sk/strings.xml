@@ -3631,4 +3631,17 @@
     <string name="interval_addon_not_responding">Neodpovedá</string>
     <string name="interval_player_speed">Rýchlosť</string>
     <string name="interval_rating_kept_on_tv">Uložené pre tento profil v tomto televízore</string>
+    <string name="interval_nav_journal">Denník</string>
+    <string name="interval_journal_diary">Záznamy</string>
+    <string name="interval_journal_ratings">Hodnotenia</string>
+    <string name="interval_journal_stats">Štatistiky</string>
+    <string name="interval_journal_empty_diary">Tu sa zobrazia filmy a epizódy, ktoré dopozeráte.</string>
+    <string name="interval_journal_empty_ratings">Tu sa zobrazia tituly, ktoré ohodnotíte.</string>
+    <string name="interval_journal_this_year">Tento rok</string>
+    <string name="interval_journal_all_time">Celkovo</string>
+    <string name="interval_journal_films">Filmy</string>
+    <string name="interval_journal_episodes">Epizódy</string>
+    <string name="interval_journal_shows">Seriály</string>
+    <string name="interval_journal_top_show">Najsledovanejší seriál</string>
+    <string name="interval_journal_rating_spread">Vaše hodnotenia</string>
 </resources>

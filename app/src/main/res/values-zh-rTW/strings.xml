@@ -3249,6 +3249,19 @@
     <string name="interval_addon_not_responding">沒有回應</string>
     <string name="interval_player_speed">倍速</string>
     <string name="interval_rating_kept_on_tv">儲存在這台電視的此個人檔案中</string>
+    <string name="interval_nav_journal">觀影日誌</string>
+    <string name="interval_journal_diary">日記</string>
+    <string name="interval_journal_ratings">評分</string>
+    <string name="interval_journal_stats">統計</string>
+    <string name="interval_journal_empty_diary">看完的電影和集數會顯示在這裡。</string>
+    <string name="interval_journal_empty_ratings">你評分的作品會顯示在這裡。</string>
+    <string name="interval_journal_this_year">今年</string>
+    <string name="interval_journal_all_time">全部時間</string>
+    <string name="interval_journal_films">電影</string>
+    <string name="interval_journal_episodes">集數</string>
+    <string name="interval_journal_shows">節目</string>
+    <string name="interval_journal_top_show">看得最多的節目</string>
+    <string name="interval_journal_rating_spread">你的評分</string>
     <string name="layout_section_sidebar">導覽</string>
     <string name="layout_section_sidebar_desc">「探索」顯示的位置。</string>
 </resources>

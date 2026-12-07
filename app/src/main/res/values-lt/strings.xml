@@ -3368,4 +3368,17 @@
     <string name="interval_addon_not_responding">Neatsako</string>
     <string name="interval_player_speed">Greitis</string>
     <string name="interval_rating_kept_on_tv">Saugoma šiam profiliui šiame televizoriuje</string>
+    <string name="interval_nav_journal">Žurnalas</string>
+    <string name="interval_journal_diary">Dienoraštis</string>
+    <string name="interval_journal_ratings">Įvertinimai</string>
+    <string name="interval_journal_stats">Statistika</string>
+    <string name="interval_journal_empty_diary">Čia rodomi filmai ir epizodai, kuriuos pažiūrite iki galo.</string>
+    <string name="interval_journal_empty_ratings">Čia rodomi jūsų įvertinti pavadinimai.</string>
+    <string name="interval_journal_this_year">Šiais metais</string>
+    <string name="interval_journal_all_time">Iš viso</string>
+    <string name="interval_journal_films">Filmai</string>
+    <string name="interval_journal_episodes">Epizodai</string>
+    <string name="interval_journal_shows">Serialai</string>
+    <string name="interval_journal_top_show">Daugiausiai žiūrėtas serialas</string>
+    <string name="interval_journal_rating_spread">Jūsų įvertinimai</string>
 </resources>
