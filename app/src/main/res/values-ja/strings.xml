@@ -3448,4 +3448,6 @@
     <string name="interval_watch_party_subtitle">ウォッチパーティーを設定とプレーヤーに表示</string>
     <string name="interval_nav_movies">映画</string>
     <string name="interval_nav_shows">番組</string>
+    <string name="interval_addon_answered_in">%1$d ms で応答</string>
+    <string name="interval_addon_not_responding">応答なし</string>
 </resources>

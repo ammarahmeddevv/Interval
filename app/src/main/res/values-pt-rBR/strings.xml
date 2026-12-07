@@ -3455,4 +3455,6 @@
     <string name="interval_watch_party_subtitle">Mostrar Assistir junto nas Configurações e no player</string>
     <string name="interval_nav_movies">Filmes</string>
     <string name="interval_nav_shows">Séries</string>
+    <string name="interval_addon_answered_in">Respondeu em %1$d ms</string>
+    <string name="interval_addon_not_responding">Não responde</string>
 </resources>

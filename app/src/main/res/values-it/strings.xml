@@ -3601,4 +3601,6 @@
     <string name="interval_watch_party_subtitle">Mostra la visione di gruppo nelle impostazioni e nel player</string>
     <string name="interval_nav_movies">Film</string>
     <string name="interval_nav_shows">Serie</string>
+    <string name="interval_addon_answered_in">Risposta in %1$d ms</string>
+    <string name="interval_addon_not_responding">Non risponde</string>
 </resources>

@@ -62,8 +62,11 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.runBlocking
@@ -87,6 +90,7 @@ class AddonManagerViewModel @Inject constructor(
     private val traktPublicListSourceResolver: TraktPublicListSourceResolver,
     private val usenetSourceSettings: UsenetSourceSettings,
     private val trackingAddonConsentController: TrackingAddonConsentController,
+    private val addonHealthCheck: AddonHealthCheck,
     @ApplicationContext private val context: Context
 ) : ViewModel() {
 
@@ -120,6 +124,7 @@ class AddonManagerViewModel @Inject constructor(
 
     init {
         observeInstalledAddons()
+        observeAddonHealth()
         observeBuiltInUsenet()
         observeCatalogPreferences()
         observeCollections()
@@ -1000,6 +1005,25 @@ class AddonManagerViewModel @Inject constructor(
                             isLoading = false,
                             error = null
                         )
+                    }
+                }
+        }
+    }
+
+    private fun observeAddonHealth() {
+        viewModelScope.launch {
+            _uiState.map { state -> state.installedAddons.map { it.baseUrl }.toSet() }
+                .distinctUntilChanged()
+                .collectLatest { urls ->
+                    _uiState.update { it.copy(addonHealth = it.addonHealth.filterKeys(urls::contains)) }
+                    // Pings for a list that changed again are cancelled; their addons are pinged on the next pass.
+                    coroutineScope {
+                        urls.filterNot(_uiState.value.addonHealth::containsKey).forEach { url ->
+                            launch {
+                                val ms = addonHealthCheck.responseTimeMs(url)
+                                _uiState.update { it.copy(addonHealth = it.addonHealth + (url to ms)) }
+                            }
+                        }
                     }
                 }
         }

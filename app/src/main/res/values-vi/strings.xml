@@ -3613,4 +3613,6 @@
     <string name="interval_watch_party_subtitle">Hiện Xem cùng nhau trong Cài đặt và trình phát</string>
     <string name="interval_nav_movies">Phim</string>
     <string name="interval_nav_shows">Chương trình</string>
+    <string name="interval_addon_answered_in">Phản hồi trong %1$d ms</string>
+    <string name="interval_addon_not_responding">Không phản hồi</string>
 </resources>

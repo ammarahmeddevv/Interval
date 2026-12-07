@@ -2288,6 +2288,8 @@
     <string name="interval_watch_party_subtitle">Gemeinsam schauen in den Einstellungen und im Player anzeigen</string>
     <string name="interval_nav_movies">Filme</string>
     <string name="interval_nav_shows">Serien</string>
+    <string name="interval_addon_answered_in">Antwort in %1$d ms</string>
+    <string name="interval_addon_not_responding">Antwortet nicht</string>
     <string name="layout_section_sidebar">Navigation</string>
     <string name="layout_section_sidebar_desc">Wo Entdecken erscheint.</string>
 </resources>

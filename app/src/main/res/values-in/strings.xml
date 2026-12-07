@@ -3495,4 +3495,6 @@
     <string name="interval_watch_party_subtitle">Tampilkan Nonton bareng di Setelan dan pemutar</string>
     <string name="interval_nav_movies">Film</string>
     <string name="interval_nav_shows">Serial</string>
+    <string name="interval_addon_answered_in">Merespons dalam %1$d ms</string>
+    <string name="interval_addon_not_responding">Tidak merespons</string>
 </resources>

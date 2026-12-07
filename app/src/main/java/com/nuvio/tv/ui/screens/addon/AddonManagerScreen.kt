@@ -782,6 +782,8 @@ fun AddonManagerScreen(
                 )
                 is AddonRow.Installed -> AddonCard(
                     addon = row.addon,
+                    healthChecked = row.addon.baseUrl in uiState.addonHealth,
+                    healthMs = uiState.addonHealth[row.addon.baseUrl],
                     isMoving = isMoving,
                     canMove = canReorderAddons,
                     actionsEnabled = actionsEnabled,
@@ -1625,6 +1627,8 @@ internal fun ConfirmAddonChangesDialog(
 private fun AddonCard(
     modifier: Modifier = Modifier,
     addon: Addon,
+    healthChecked: Boolean,
+    healthMs: Long?,
     isMoving: Boolean,
     canMove: Boolean,
     actionsEnabled: Boolean,
@@ -1656,7 +1660,7 @@ private fun AddonCard(
             shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
             scale = ClickableSurfaceDefaults.scale(focusedScale = 1f)
         ) {
-            AddonCardContent(addon = addon, isReadOnly = true)
+            AddonCardContent(addon = addon, isReadOnly = true, healthChecked = healthChecked, healthMs = healthMs)
         }
     } else {
         val internalToggleFocusRequester = remember { FocusRequester() }
@@ -1690,6 +1694,8 @@ private fun AddonCard(
             AddonCardContent(
                 addon = addon,
                 isReadOnly = false,
+                healthChecked = healthChecked,
+                healthMs = healthMs,
                 isMoving = isMoving,
                 canMove = canMove,
                 actionsEnabled = actionsEnabled,
@@ -1710,6 +1716,8 @@ private fun AddonCard(
 private fun AddonCardContent(
     addon: Addon,
     isReadOnly: Boolean,
+    healthChecked: Boolean = false,
+    healthMs: Long? = null,
     isMoving: Boolean = false,
     canMove: Boolean = false,
     actionsEnabled: Boolean = true,
@@ -1820,6 +1828,14 @@ private fun AddonCardContent(
             style = MaterialTheme.typography.bodySmall,
             color = NuvioTheme.colors.TextTertiary
         )
+        if (healthChecked) {
+            Text(
+                text = healthMs?.let { stringResource(R.string.interval_addon_answered_in, it.toInt()) }
+                    ?: stringResource(R.string.interval_addon_not_responding),
+                style = MaterialTheme.typography.bodySmall,
+                color = if (healthMs == null) NuvioTheme.colors.Warning else NuvioTheme.colors.TextTertiary
+            )
+        }
     }
 }
 

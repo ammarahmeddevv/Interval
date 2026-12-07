@@ -3613,4 +3613,6 @@
     <string name="interval_watch_party_subtitle">Afficher le visionnage en groupe dans les réglages et le lecteur</string>
     <string name="interval_nav_movies">Films</string>
     <string name="interval_nav_shows">Séries</string>
+    <string name="interval_addon_answered_in">Réponse en %1$d ms</string>
+    <string name="interval_addon_not_responding">Ne répond pas</string>
 </resources>

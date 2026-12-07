@@ -3510,4 +3510,6 @@
     <string name="interval_watch_party_subtitle">Εμφάνιση της κοινής προβολής στις ρυθμίσεις και στο πρόγραμμα αναπαραγωγής</string>
     <string name="interval_nav_movies">Ταινίες</string>
     <string name="interval_nav_shows">Σειρές</string>
+    <string name="interval_addon_answered_in">Απάντησε σε %1$d ms</string>
+    <string name="interval_addon_not_responding">Δεν αποκρίνεται</string>
 </resources>

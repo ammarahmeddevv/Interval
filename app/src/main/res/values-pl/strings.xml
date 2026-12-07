@@ -3681,4 +3681,6 @@
     <string name="interval_watch_party_subtitle">Pokazuj wspólne oglądanie w ustawieniach i odtwarzaczu</string>
     <string name="interval_nav_movies">Filmy</string>
     <string name="interval_nav_shows">Seriale</string>
+    <string name="interval_addon_answered_in">Odpowiedź w %1$d ms</string>
+    <string name="interval_addon_not_responding">Nie odpowiada</string>
 </resources>

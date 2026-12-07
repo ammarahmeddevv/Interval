@@ -1139,6 +1139,8 @@
     <string name="interval_watch_party_subtitle">Vis felles visning i innstillinger og spilleren</string>
     <string name="interval_nav_movies">Filmer</string>
     <string name="interval_nav_shows">Serier</string>
+    <string name="interval_addon_answered_in">Svarte på %1$d ms</string>
+    <string name="interval_addon_not_responding">Svarer ikke</string>
     <string name="layout_section_sidebar">Navigasjon</string>
     <string name="layout_section_sidebar_desc">Hvor Utforsk vises.</string>
     <string name="layout_discover_location_in_sidebar">Vis i topplinjen</string>

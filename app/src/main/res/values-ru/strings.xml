@@ -3131,6 +3131,8 @@
     <string name="interval_watch_party_subtitle">Показывать совместный просмотр в настройках и плеере</string>
     <string name="interval_nav_movies">Фильмы</string>
     <string name="interval_nav_shows">Сериалы</string>
+    <string name="interval_addon_answered_in">Ответ за %1$d мс</string>
+    <string name="interval_addon_not_responding">Не отвечает</string>
     <string name="layout_section_sidebar">Навигация</string>
     <string name="layout_section_sidebar_desc">Где показывать «Обзор».</string>
 </resources>

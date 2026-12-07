@@ -11,6 +11,8 @@ data class AddonManagerUiState(
     val isInstalling: Boolean = false,
     val installUrl: String = "",
     val installedAddons: List<Addon> = emptyList(),
+    /** Spec 4.12: manifest response time per addon URL; null when it did not answer, absent while checking. */
+    val addonHealth: Map<String, Long?> = emptyMap(),
     val movingAddonKey: String? = null,
     val error: String? = null,
     val transientMessage: String? = null,

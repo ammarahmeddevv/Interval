@@ -2190,6 +2190,8 @@
     <string name="interval_watch_party_subtitle">Prikaži skupno gledanje v nastavitvah in predvajalniku</string>
     <string name="interval_nav_movies">Filmi</string>
     <string name="interval_nav_shows">Serije</string>
+    <string name="interval_addon_answered_in">Odgovor v %1$d ms</string>
+    <string name="interval_addon_not_responding">Se ne odziva</string>
     <string name="layout_section_sidebar">Navigacija</string>
     <string name="layout_section_sidebar_desc">Kje se prikaže Odkrivanje.</string>
 </resources>

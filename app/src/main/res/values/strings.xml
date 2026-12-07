@@ -3649,4 +3649,6 @@
     <string name="interval_watch_party_subtitle">Show Watch party in Settings and the player</string>
     <string name="interval_nav_movies">Movies</string>
     <string name="interval_nav_shows">Shows</string>
+    <string name="interval_addon_answered_in">Answered in %1$d ms</string>
+    <string name="interval_addon_not_responding">Not responding</string>
 </resources>

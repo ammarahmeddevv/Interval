@@ -3615,4 +3615,6 @@
     <string name="interval_watch_party_subtitle">Birlikte izle özelliğini Ayarlar\'da ve oynatıcıda göster</string>
     <string name="interval_nav_movies">Filmler</string>
     <string name="interval_nav_shows">Diziler</string>
+    <string name="interval_addon_answered_in">%1$d ms içinde yanıt verdi</string>
+    <string name="interval_addon_not_responding">Yanıt vermiyor</string>
 </resources>

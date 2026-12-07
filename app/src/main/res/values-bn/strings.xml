@@ -3240,4 +3240,6 @@
     <string name="interval_watch_party_subtitle">সেটিংস ও প্লেয়ারে একসাথে দেখা দেখান</string>
     <string name="interval_nav_movies">সিনেমা</string>
     <string name="interval_nav_shows">সিরিজ</string>
+    <string name="interval_addon_answered_in">%1$d ms-এ সাড়া দিয়েছে</string>
+    <string name="interval_addon_not_responding">সাড়া দিচ্ছে না</string>
 </resources>

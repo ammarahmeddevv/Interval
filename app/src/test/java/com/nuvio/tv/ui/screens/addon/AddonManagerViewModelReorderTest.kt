@@ -90,6 +90,7 @@ class AddonManagerViewModelReorderTest {
             traktPublicListSourceResolver = mockk<TraktPublicListSourceResolver>(relaxed = true),
             usenetSourceSettings = usenetSettings,
             trackingAddonConsentController = mockk<TrackingAddonConsentController>(relaxed = true),
+            addonHealthCheck = mockk<AddonHealthCheck>(relaxed = true),
             context = mockk<Context>(relaxed = true)
         )
         return vm to addonRepository

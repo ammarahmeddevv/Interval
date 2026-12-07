@@ -3606,4 +3606,6 @@
     <string name="interval_watch_party_subtitle">Mostrar Ver en grupo en Configuración y en el reproductor</string>
     <string name="interval_nav_movies">Películas</string>
     <string name="interval_nav_shows">Series</string>
+    <string name="interval_addon_answered_in">Respondió en %1$d ms</string>
+    <string name="interval_addon_not_responding">No responde</string>
 </resources>

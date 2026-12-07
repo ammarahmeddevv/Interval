@@ -3419,4 +3419,6 @@
     <string name="interval_watch_party_subtitle">Показване на съвместното гледане в настройките и плейъра</string>
     <string name="interval_nav_movies">Филми</string>
     <string name="interval_nav_shows">Сериали</string>
+    <string name="interval_addon_answered_in">Отговори за %1$d ms</string>
+    <string name="interval_addon_not_responding">Не отговаря</string>
 </resources>
