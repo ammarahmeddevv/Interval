@@ -470,7 +470,9 @@ fun LibraryScreen(
                     onLongPress = {
                         lastFocusedPosterKey = focusKey
                         viewModel.posterOptions.show(previewForLongPress, item.addonBaseUrl)
-                    }
+                    },
+                    // Same test as the Watched filter chip.
+                    watched = if (item.type.equals("movie", ignoreCase = true)) item.id in watchedMovieIds else item.id in watchedSeriesIds
                 )
             }
         } else if (viewMode == LibraryViewMode.Servers) {

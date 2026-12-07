@@ -43,6 +43,9 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -3033,7 +3036,9 @@ private fun PlayerControlsOverlay(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Row(
-                    horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs),
+                    // Labelled pills plus the extra actions can be wider than the screen; focus scrolls them in.
+                    modifier = Modifier.weight(1f, fill = false).horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     val hasEpisodeContext = uiState.currentSeason != null && uiState.currentEpisode != null
@@ -3060,6 +3065,7 @@ private fun PlayerControlsOverlay(
                         ControlButton(
                             icon = Icons.Default.SkipNext,
                             contentDescription = stringResource(R.string.next_episode_label),
+                            label = stringResource(R.string.next_episode_label),
                             onClick = onPlayNextEpisode,
                             upFocusRequester = progressUpTarget,
                             onDownKey = onHideControls,
@@ -3072,6 +3078,7 @@ private fun PlayerControlsOverlay(
                             icon = Icons.Default.ClosedCaption,
                             iconPainter = customSubtitlePainter,
                             contentDescription = stringResource(R.string.cd_subtitles),
+                            label = stringResource(R.string.cd_subtitles) + ": " + (PlayerControlLabels.subtitle(uiState) ?: stringResource(R.string.subtitle_off)),
                             onClick = onShowSubtitleDialog,
                             upFocusRequester = progressUpTarget,
                             onDownKey = onHideControls,
@@ -3084,6 +3091,7 @@ private fun PlayerControlsOverlay(
                             icon = Icons.AutoMirrored.Filled.VolumeUp,
                             iconPainter = customAudioPainter,
                             contentDescription = stringResource(R.string.cd_audio_tracks),
+                            label = PlayerControlLabels.audio(uiState)?.let { stringResource(R.string.audio_dialog_title) + ": " + it } ?: stringResource(R.string.audio_dialog_title),
                             onClick = onShowAudioDialog,
                             upFocusRequester = progressUpTarget,
                             onDownKey = onHideControls,
@@ -3095,6 +3103,7 @@ private fun PlayerControlsOverlay(
                         ControlButton(
                             icon = Icons.AutoMirrored.Filled.Toc,
                             contentDescription = stringResource(R.string.player_chapters),
+                            label = stringResource(R.string.player_chapters),
                             onClick = onShowChaptersPanel,
                             upFocusRequester = progressUpTarget,
                             onDownKey = onHideControls,
@@ -3106,6 +3115,7 @@ private fun PlayerControlsOverlay(
                         icon = Icons.Default.SwapHoriz,
                         iconPainter = customSourcePainter,
                         contentDescription = stringResource(R.string.cd_sources),
+                        label = PlayerControlLabels.source(uiState.currentStreamName, uiState.currentStreamDescription)?.let { stringResource(R.string.stream_info_source) + ": " + it } ?: stringResource(R.string.cd_sources),
                         onClick = onShowSourcesPanel,
                         upFocusRequester = progressUpTarget,
                         onDownKey = onHideControls,
@@ -3117,6 +3127,7 @@ private fun PlayerControlsOverlay(
                         ControlButton(
                             icon = Icons.Default.Album,
                             contentDescription = stringResource(R.string.player_disc_titles),
+                            label = stringResource(R.string.player_disc_titles),
                             onClick = onShowDiscTitles,
                             upFocusRequester = progressUpTarget,
                             onDownKey = onHideControls,
@@ -3129,6 +3140,7 @@ private fun PlayerControlsOverlay(
                             icon = Icons.AutoMirrored.Filled.List,
                             iconPainter = customEpisodesPainter,
                             contentDescription = stringResource(R.string.cd_episodes),
+                            label = stringResource(R.string.cd_episodes),
                             onClick = onShowEpisodesPanel,
                             upFocusRequester = progressUpTarget,
                             onDownKey = onHideControls,
@@ -3401,15 +3413,13 @@ private fun ControlButton(
     enabled: Boolean = true,
     onDownKey: (() -> Unit)? = null,
     onFocused: (() -> Unit)? = null,
-    contentColor: Color = Color.White
+    contentColor: Color = Color.White,
+    /** Shown as a pill ("Subtitles: English") instead of the icon, per the Player wireframe. */
+    label: String? = null
 ) {
     var isFocused by remember { mutableStateOf(false) }
 
-    IconButton(
-        onClick = onClick,
-        enabled = enabled,
-        modifier = Modifier
-            .size(NuvioTheme.spacing.xxxl)
+    val controlModifier = Modifier
             .then(
                 if (focusRequester != null) Modifier.focusRequester(focusRequester)
                 else Modifier
@@ -3445,7 +3455,39 @@ private fun ControlButton(
             .onFocusChanged {
                 isFocused = it.isFocused
                 if (it.isFocused) onFocused?.invoke()
-            },
+            }
+
+    if (label != null) {
+        Button(
+            onClick = onClick,
+            enabled = enabled,
+            modifier = controlModifier.height(40.dp),
+            colors = ButtonDefaults.colors(
+                containerColor = Color.White.copy(alpha = 0.14f),
+                focusedContainerColor = Color.White,
+                contentColor = contentColor,
+                focusedContentColor = Color.Black
+            ),
+            shape = ButtonDefaults.shape(shape = RoundedCornerShape(50)),
+            scale = ButtonDefaults.scale(focusedScale = 1.04f),
+            contentPadding = PaddingValues(horizontal = 18.dp)
+        ) {
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.widthIn(max = 240.dp)
+            )
+        }
+        return
+    }
+
+    IconButton(
+        onClick = onClick,
+        enabled = enabled,
+        modifier = controlModifier.size(NuvioTheme.spacing.xxxl),
         colors = IconButtonDefaults.colors(
             containerColor = Color.Transparent,
             focusedContainerColor = Color.White,

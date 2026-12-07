@@ -14,8 +14,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Check
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -35,6 +38,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.ColorUtils
 import androidx.tv.material3.Border
+import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import coil3.compose.AsyncImage
@@ -64,6 +68,7 @@ internal fun LibrarySpine(
     onFocused: () -> Unit,
     onClick: () -> Unit,
     onLongPress: () -> Unit,
+    watched: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     var focused by remember { mutableStateOf(false) }
@@ -98,19 +103,20 @@ internal fun LibrarySpine(
             }
     ) {
         Box(Modifier.fillMaxWidth().animateContentSize(tween(220))) {
-            if (focused) OpenSpine(item, colour) else ClosedSpine(item)
+            if (focused) OpenSpine(item, colour, watched) else ClosedSpine(item, watched)
         }
     }
 }
 
 @Composable
-private fun ClosedSpine(item: LibraryEntry) {
+private fun ClosedSpine(item: LibraryEntry, watched: Boolean) {
     Row(
         modifier = Modifier.fillMaxWidth().height(SpineHeight).padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         SpineTitle(item, logoHeight = 17.dp, textStyle = MaterialTheme.typography.titleMedium)
         Spacer(Modifier.weight(1f))
+        if (watched) WatchedMark(Modifier.padding(end = 16.dp))
         addedLabel(item)?.let {
             Text(it, style = MaterialTheme.typography.labelLarge, color = Color.White.copy(alpha = 0.85f), maxLines = 1)
         }
@@ -118,7 +124,7 @@ private fun ClosedSpine(item: LibraryEntry) {
 }
 
 @Composable
-private fun OpenSpine(item: LibraryEntry, colour: Color) {
+private fun OpenSpine(item: LibraryEntry, colour: Color, watched: Boolean) {
     Row(Modifier.fillMaxWidth().height(OpenHeight)) {
         Column(
             modifier = Modifier.weight(0.47f).fillMaxHeight().background(colour).padding(horizontal = 20.dp, vertical = 14.dp),
@@ -139,6 +145,7 @@ private fun OpenSpine(item: LibraryEntry, colour: Color) {
                 )
             }
             Spacer(Modifier.weight(1f))
+            if (watched) WatchedMark()
             addedLabel(item)?.let {
                 Text(it, style = MaterialTheme.typography.labelLarge, color = Color.White.copy(alpha = 0.75f))
             }
@@ -149,6 +156,15 @@ private fun OpenSpine(item: LibraryEntry, colour: Color) {
             contentScale = ContentScale.Crop,
             modifier = Modifier.weight(0.53f).fillMaxHeight()
         )
+    }
+}
+
+/** "✓ Watched", so a finished title reads as one without opening it. */
+@Composable
+private fun WatchedMark(modifier: Modifier = Modifier) {
+    Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        Icon(Icons.Rounded.Check, contentDescription = null, tint = Color.White, modifier = Modifier.size(15.dp))
+        Text(stringResource(R.string.library_watched_filter_watched), style = MaterialTheme.typography.labelLarge, color = Color.White, maxLines = 1)
     }
 }
 
