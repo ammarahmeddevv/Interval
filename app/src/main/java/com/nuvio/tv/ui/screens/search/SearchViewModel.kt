@@ -98,6 +98,7 @@ class SearchViewModel @Inject constructor(
     private var hasRenderedFirstCatalog = false
     private var pendingCatalogResponses = 0
     private var lastNonEmptyQuery: String = ""
+    private var pendingClearJob: Job? = null
     private var revealBatchAfterNextDiscoverFetch = false
     private var hideUnreleasedContent = false
 
@@ -111,6 +112,8 @@ class SearchViewModel @Inject constructor(
          * it waits longer than the suggestion debounce to avoid a request storm per keystroke.
          */
         const val LIVE_SEARCH_DEBOUNCE_MS = 350L
+        // A focus change reports "" and then the old text again within a few ms.
+        const val RECOMPOSITION_ARTIFACT_WINDOW_MS = 300L
 
         const val MAX_SUGGESTIONS = 8
         /** Splits titles and queries into words. */
@@ -265,15 +268,19 @@ class SearchViewModel @Inject constructor(
         }
     }
 
-    private fun onQueryChanged(query: String) {
+    private fun onQueryChanged(query: String, confirmedClear: Boolean = false) {
+        pendingClearJob?.cancel()
         // Skip if query is exactly the same (no change at all)
-        if (query == _uiState.value.query) {
+        if (query == _uiState.value.query && !confirmedClear) {
             return
         }
         
-        // Detect if this is a recomposition artifact: transitioning to empty from the current
+        // Detect if this may be a recomposition artifact: transitioning to empty from the current
         // non-empty query. This happens when focus changes and Compose recomposes the text field.
-        val isRecompositionArtifact = query.isEmpty() && query != _uiState.value.query && _uiState.value.query == lastNonEmptyQuery
+        // The X button and backspacing out look the same, so it is only an artifact if the old
+        // text comes back within the window; otherwise the clear is confirmed below.
+        val isRecompositionArtifact = !confirmedClear && query.isEmpty() &&
+            query != _uiState.value.query && _uiState.value.query == lastNonEmptyQuery
         
         // Track non-empty queries for recomposition detection
         if (query.isNotEmpty()) {
@@ -306,6 +313,10 @@ class SearchViewModel @Inject constructor(
 
         // Skip fetches for recomposition artifacts to avoid unnecessary network calls
         if (isRecompositionArtifact) {
+            pendingClearJob = viewModelScope.launch {
+                kotlinx.coroutines.delay(RECOMPOSITION_ARTIFACT_WINDOW_MS)
+                onQueryChanged("", confirmedClear = true)
+            }
             return
         }
 

@@ -173,6 +173,23 @@ class SearchViewModelSuggestionsTest {
     }
 
     @Test
+    fun `an empty value straight followed by the old text is a focus glitch, not a clear`() = runTest {
+        val viewModel = newViewModel()
+
+        viewModel.onEvent(SearchEvent.QueryChanged("wolf"))
+        advanceUntilIdle()
+        val suggestions = viewModel.uiState.value.suggestions
+        assertTrue(suggestions.isNotEmpty())
+
+        viewModel.onEvent(SearchEvent.QueryChanged(""))
+        viewModel.onEvent(SearchEvent.QueryChanged("wolf"))
+        advanceUntilIdle()
+
+        assertEquals("wolf", viewModel.uiState.value.query)
+        assertEquals(suggestions, viewModel.uiState.value.suggestions)
+    }
+
+    @Test
     fun `a query that matches nothing retires the previous strip`() = runTest {
         val viewModel = newViewModel()
 
