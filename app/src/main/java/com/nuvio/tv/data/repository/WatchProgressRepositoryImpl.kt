@@ -19,6 +19,7 @@ import com.nuvio.tv.domain.model.WatchedItem
 import com.nuvio.tv.domain.model.WatchedMutationKey
 import com.nuvio.tv.core.tmdb.TmdbService
 import com.nuvio.tv.core.tracking.TrackingHistoryItem
+import com.nuvio.tv.core.tracking.TrackingHistoryWriter
 import com.nuvio.tv.core.tracking.TrackingHistoryWriterRegistry
 import com.nuvio.tv.core.tracking.TrackingMediaReference
 import com.nuvio.tv.core.tracking.TrackingProgressProvider
@@ -1286,16 +1287,22 @@ class WatchProgressRepositoryImpl @Inject constructor(
             watchedAtEpochMs = watchedAt
         )
 
+    /** Writers of the connected progress providers, plus write-only sinks (Letterboxd, Serializd) that are enabled. */
+    private suspend fun activeHistoryWriters(): List<TrackingHistoryWriter> {
+        val connectedIds = connectedProgressProviders().mapTo(mutableSetOf()) { it.providerId }
+        return trackingHistoryWriters.writers().filter { writer ->
+            writer.providerId in connectedIds || (writer.isStandaloneSink && writer.isEnabled())
+        }
+    }
+
     private suspend fun broadcastHistoryAdd(
         profileId: Int,
         items: Collection<TrackingHistoryItem>
     ) {
         val items = items.filterNot { ServerItemRef.isServerId(it.media.catalog?.contentId) }
         if (items.isEmpty()) return
-        val connectedIds = connectedProgressProviders().mapTo(mutableSetOf()) { it.providerId }
         supervisorScope {
-            trackingHistoryWriters.writers()
-                .filter { writer -> writer.providerId in connectedIds }
+            activeHistoryWriters()
                 .map { writer ->
                     async {
                         runCatching { writer.addToHistory(profileId, items) }
@@ -1314,10 +1321,8 @@ class WatchProgressRepositoryImpl @Inject constructor(
     ) {
         val items = items.filterNot { ServerItemRef.isServerId(it.catalog?.contentId) }
         if (items.isEmpty()) return
-        val connectedIds = connectedProgressProviders().mapTo(mutableSetOf()) { it.providerId }
         supervisorScope {
-            trackingHistoryWriters.writers()
-                .filter { writer -> writer.providerId in connectedIds }
+            activeHistoryWriters()
                 .map { writer ->
                     async {
                         runCatching { writer.removeFromHistory(profileId, items) }

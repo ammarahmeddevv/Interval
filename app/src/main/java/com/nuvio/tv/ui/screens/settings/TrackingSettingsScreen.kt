@@ -71,8 +71,13 @@ fun TrackingSettingsContent(
     simklViewModel: SimklSettingsViewModel = hiltViewModel(),
     mdbListViewModel: MdbListTrackerViewModel = hiltViewModel(),
     trackingViewModel: TrackingSettingsViewModel = hiltViewModel(),
+    sinksViewModel: TrackingSinksViewModel = hiltViewModel(),
     initialFocusRequester: FocusRequester? = null
 ) {
+    val sinkRows by sinksViewModel.rows.collectAsStateWithLifecycle()
+    val sinkConnect by sinksViewModel.connect.collectAsStateWithLifecycle()
+    val sinkMessage by sinksViewModel.message.collectAsStateWithLifecycle()
+    var activeSink by remember { mutableStateOf<TrackingProviderId?>(null) }
     val traktState by traktViewModel.uiState.collectAsStateWithLifecycle()
     val simklState by simklViewModel.uiState.collectAsStateWithLifecycle()
     val mdbListState by mdbListViewModel.uiState.collectAsStateWithLifecycle()
@@ -103,6 +108,7 @@ fun TrackingSettingsContent(
     var showMdbListLibraryListsDialog by remember { mutableStateOf(false) }
 
     val hasOverlay = activeProvider != null ||
+        activeSink != null ||
         disconnectProvider != null ||
         showLibrarySourceDialog ||
         showWatchProgressDialog ||
@@ -125,7 +131,7 @@ fun TrackingSettingsContent(
             TrackingProviderId.TRAKT -> traktState.mode == TraktConnectionMode.CONNECTED
             TrackingProviderId.SIMKL -> simklState.mode == SimklConnectionMode.CONNECTED
             TrackingProviderId.MDBLIST -> mdbListState.isConnected
-            null -> false
+            TrackingProviderId.LETTERBOXD, TrackingProviderId.SERIALIZD, null -> false
         }
         if (activeProvider == dismissOnConnected && connected) {
             activeProvider = null
@@ -157,6 +163,7 @@ fun TrackingSettingsContent(
             TrackingProviderId.TRAKT -> TrackingFocusTarget.TRAKT
             TrackingProviderId.SIMKL -> TrackingFocusTarget.SIMKL
             TrackingProviderId.MDBLIST -> TrackingFocusTarget.MDBLIST
+            TrackingProviderId.LETTERBOXD, TrackingProviderId.SERIALIZD -> null
         }
         activeProvider = provider
         disconnectProvider = null
@@ -190,6 +197,7 @@ fun TrackingSettingsContent(
                     mdbListViewModel.onConnect()
                 }
             }
+            TrackingProviderId.LETTERBOXD, TrackingProviderId.SERIALIZD -> Unit
         }
     }
 
@@ -241,8 +249,33 @@ fun TrackingSettingsContent(
         onRatingsClick = {
             restoreFocusTarget = TrackingFocusTarget.RATINGS
             showRatingSourceDialog = true
-        }
+        },
+        sinkRows = sinkRows,
+        onSinkClick = { activeSink = it }
     )
+
+    activeSink?.let { sinkId ->
+        sinkRows.firstOrNull { it.providerId == sinkId }?.let { row ->
+            TrackingSinkDialog(
+                row = row,
+                connect = sinkConnect,
+                onStartConnect = { sinksViewModel.startConnect(sinkId) },
+                onStopConnect = sinksViewModel::stopConnect,
+                onAutoLogChanged = { sinksViewModel.setAutoLog(sinkId, it) },
+                onRetry = { sinksViewModel.retryNow(sinkId) },
+                onDisconnect = {
+                    sinksViewModel.disconnect(sinkId)
+                    activeSink = null
+                },
+                onDismiss = {
+                    activeSink = null
+                    sinksViewModel.clearMessage()
+                },
+                onSendHistory = sinksViewModel::sendHistory,
+                message = sinkMessage
+            )
+        }
+    }
 
     when (activeProvider) {
         TrackingProviderId.TRAKT -> {
@@ -302,7 +335,7 @@ fun TrackingSettingsContent(
                 }
             )
         }
-        null -> Unit
+        TrackingProviderId.LETTERBOXD, TrackingProviderId.SERIALIZD, null -> Unit
     }
 
     disconnectProvider?.let { provider ->
@@ -316,6 +349,7 @@ fun TrackingSettingsContent(
                     TrackingProviderId.TRAKT -> R.string.trakt_disconnect_title
                     TrackingProviderId.SIMKL -> R.string.simkl_disconnect_title
                     TrackingProviderId.MDBLIST -> R.string.mdblist_disconnect_title
+                    TrackingProviderId.LETTERBOXD, TrackingProviderId.SERIALIZD -> R.string.tracking_sink_disconnect
                 }
             ),
             subtitle = stringResource(
@@ -323,6 +357,7 @@ fun TrackingSettingsContent(
                     TrackingProviderId.TRAKT -> R.string.trakt_disconnect_subtitle
                     TrackingProviderId.SIMKL -> R.string.simkl_disconnect_subtitle
                     TrackingProviderId.MDBLIST -> R.string.mdblist_disconnect_subtitle
+                    TrackingProviderId.LETTERBOXD, TrackingProviderId.SERIALIZD -> R.string.tracking_sink_disconnect
                 }
             ),
             width = 520.dp,
@@ -344,6 +379,7 @@ fun TrackingSettingsContent(
                             TrackingProviderId.TRAKT -> traktViewModel.onDisconnectClick()
                             TrackingProviderId.SIMKL -> simklViewModel.onDisconnect()
                             TrackingProviderId.MDBLIST -> mdbListViewModel.onDisconnect()
+                            TrackingProviderId.LETTERBOXD, TrackingProviderId.SERIALIZD -> Unit
                         }
                     },
                     primary = true
@@ -563,7 +599,9 @@ internal fun TrackingSettingsOverview(
     mdbListLibraryLists: MdbListLibraryListsUiState = MdbListLibraryListsUiState(),
     onMdbListLibraryListsClick: () -> Unit = {},
     ratingsFocusRequester: FocusRequester? = null,
-    onRatingsClick: () -> Unit = {}
+    onRatingsClick: () -> Unit = {},
+    sinkRows: List<SinkRowUi> = emptyList(),
+    onSinkClick: (TrackingProviderId) -> Unit = {}
 ) {
     val listState = rememberLazyListState()
     val traktPresentation = traktConnectionPresentation(traktState)
@@ -630,6 +668,11 @@ internal fun TrackingSettingsOverview(
                                 .focusRequester(mdbListFocusRequester)
                                 .testTag(TrackingSettingsTestTags.MDBLIST_PROVIDER)
                         )
+                    }
+                }
+                if (sinkRows.isNotEmpty()) {
+                    item(key = "tracking_sinks") {
+                        TrackingSinksGroupCard(rows = sinkRows, onClick = onSinkClick)
                     }
                 }
                 item(key = "tracking_sources") {
@@ -896,6 +939,8 @@ private fun ratingSourceLabel(source: TrackingProviderId?): String = when (sourc
     TrackingProviderId.TRAKT -> stringResource(R.string.trakt_name)
     TrackingProviderId.SIMKL -> stringResource(R.string.simkl_name)
     TrackingProviderId.MDBLIST -> stringResource(R.string.mdblist_name)
+    TrackingProviderId.LETTERBOXD -> stringResource(R.string.letterboxd_name)
+    TrackingProviderId.SERIALIZD -> stringResource(R.string.serializd_name)
     null -> stringResource(R.string.trakt_setting_off)
 }
 
@@ -903,7 +948,7 @@ private fun ratingSourceLabel(source: TrackingProviderId?): String = when (sourc
 private fun ratingSourceDescription(source: TrackingProviderId): String? = when (source) {
     TrackingProviderId.SIMKL -> stringResource(R.string.tracking_ratings_simkl_description)
     TrackingProviderId.MDBLIST -> stringResource(R.string.tracking_ratings_mdblist_description)
-    TrackingProviderId.TRAKT -> null
+    TrackingProviderId.TRAKT, TrackingProviderId.LETTERBOXD, TrackingProviderId.SERIALIZD -> null
 }
 
 @Composable

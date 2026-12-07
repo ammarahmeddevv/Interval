@@ -1337,6 +1337,8 @@
 
 
     <string name="mdblist_name">MDBList</string>
+    <string name="letterboxd_name" translatable="false">Letterboxd</string>
+    <string name="serializd_name" translatable="false">Serializd</string>
     <string name="mdblist_tracking_description">Sync watched history and playback progress across devices</string>
     <string name="mdblist_connected_as">Connected as %1$s</string>
     <string name="mdblist_account_fallback">MDBList user</string>
@@ -3649,6 +3651,31 @@
     <string name="interval_watch_party_subtitle">Show Watch party in Settings and the player</string>
     <string name="interval_more_sources">Media servers, Usenet and plugins</string>
     <string name="interval_more_sources_subtitle">Show their settings in Content &amp; Discovery and Integrations.</string>
+    <string name="tracking_sinks_title">Film &amp; TV diaries</string>
+    <string name="tracking_sinks_subtitle">Log what you watch to Letterboxd and Serializd automatically.</string>
+    <string name="tracking_sink_connected_as">Connected as %1$s</string>
+    <string name="tracking_sink_needs_reconnect">Reconnect needed</string>
+    <string name="tracking_sink_connect_instruction">Scan this with your phone and sign in to %1$s. The page only works on this Wi-Fi for a few minutes.</string>
+    <string name="tracking_sink_connect_waiting">Waiting for you to sign in on your phone…</string>
+    <string name="tracking_sink_no_network">Connect the TV to Wi-Fi to sign in.</string>
+    <string name="tracking_sink_privacy">Your password is stored encrypted on this TV, only to renew your sign-in.</string>
+    <string name="tracking_sink_auto_log">Log automatically</string>
+    <string name="tracking_sink_auto_log_on">On</string>
+    <string name="tracking_sink_auto_log_off">Off</string>
+    <string name="tracking_sink_queue_idle">Everything is up to date.</string>
+    <string name="tracking_sink_queue_pending">%1$d waiting to sync.</string>
+    <string name="tracking_sink_queue_paused">Your sign-in expired. Reconnect to keep logging.</string>
+    <string name="tracking_sink_queue_attention">%1$d could not be matched and were skipped.</string>
+    <string name="tracking_sink_up_to_date">Up to date</string>
+    <string name="tracking_sink_auto_log_paused">%1$s · Automatic logging is off</string>
+    <string name="tracking_sink_retry">Retry now</string>
+    <string name="tracking_sink_disconnect">Disconnect</string>
+    <string name="tracking_sink_last_write">Last write: %1$s</string>
+    <string name="tracking_sink_send_history">Send past watches</string>
+    <string name="tracking_sink_sending">Sending…</string>
+    <string name="tracking_sink_history_unreadable">Couldn\'t read your watch history.</string>
+    <string name="tracking_sink_nothing_new">Nothing new to send.</string>
+    <string name="tracking_sink_queued">Queued %1$d. They sync in the background.</string>
     <string name="interval_nav_movies">Movies</string>
     <string name="interval_nav_shows">Shows</string>
     <string name="interval_addon_answered_in">Answered in %1$d ms</string>

@@ -23,7 +23,8 @@ class TrackingRatingsLocalFallbackTest {
         trackingProviders = TrackingProviderRegistry(emptyList()),
         settings = mockk<TraktSettingsDataStore> { every { ratingSource } returns MutableStateFlow(null) },
         profiles = mockk<ProfileManager> { every { activeProfileId } returns MutableStateFlow(1) },
-        local = local
+        local = local,
+        diary = { mockk(relaxed = true) }
     )
 
     @Test

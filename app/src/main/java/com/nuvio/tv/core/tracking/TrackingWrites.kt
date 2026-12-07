@@ -169,6 +169,15 @@ interface TrackingListWriter {
 interface TrackingHistoryWriter {
     val providerId: TrackingProviderId
 
+    /**
+     * True for write-only sinks (Letterboxd, Serializd) that are not a watch-progress source.
+     * They receive history writes whenever [isEnabled], not only when selected as the progress source.
+     */
+    val isStandaloneSink: Boolean
+        get() = false
+
+    suspend fun isEnabled(): Boolean = true
+
     suspend fun addToHistory(
         profileId: Int,
         items: Collection<TrackingHistoryItem>

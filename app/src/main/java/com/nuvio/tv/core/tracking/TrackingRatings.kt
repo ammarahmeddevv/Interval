@@ -1,6 +1,7 @@
 package com.nuvio.tv.core.tracking
 
 import com.nuvio.tv.core.profile.ProfileManager
+import com.nuvio.tv.core.tracking.sink.toSinkMedia
 import com.nuvio.tv.data.local.LocalRatingsStore
 import com.nuvio.tv.data.local.TraktSettingsDataStore
 import javax.inject.Inject
@@ -46,7 +47,9 @@ class TrackingRatings @Inject constructor(
     private val trackingProviders: TrackingProviderRegistry,
     private val settings: TraktSettingsDataStore,
     private val profiles: ProfileManager,
-    private val local: LocalRatingsStore
+    private val local: LocalRatingsStore,
+    // Lazy: the diary sync reaches the watch history, which reaches back into tracking.
+    private val diary: dagger.Lazy<com.nuvio.tv.core.tracking.sink.DiaryService>
 ) {
     private val providersById = providers.associateBy(TrackingRatingProvider::providerId)
     private val recent = MutableStateFlow<Map<String, Double?>>(emptyMap())
@@ -77,7 +80,16 @@ class TrackingRatings @Inject constructor(
 
     suspend fun rate(media: TrackingMediaReference, rating: Int?): Boolean = withContext(NonCancellable) {
         require(rating == null || rating in 1..MAX)
-        val provider = provider(media) ?: return@withContext runCatching { local.rate(media, rating) }.isSuccess
+        val saved = saveRating(media, rating)
+        // Also to Letterboxd (films) or Serializd (shows) when connected; they get stars out of five.
+        if (saved && rating != null) {
+            runCatching { diary.get().rate(media.toSinkMedia(), rating / 2.0) }
+        }
+        saved
+    }
+
+    private suspend fun saveRating(media: TrackingMediaReference, rating: Int?): Boolean {
+        val provider = provider(media) ?: return runCatching { local.rate(media, rating) }.isSuccess
         val saved = try {
             provider.rate(profiles.activeProfileId.value, media, rating).isComplete
         } catch (error: CancellationException) {
@@ -86,7 +98,7 @@ class TrackingRatings @Inject constructor(
             false
         }
         if (saved) recent.update { it + (media.ratingKey(provider.providerId) to rating?.toDouble()) }
-        saved
+        return saved
     }
 
     suspend fun setSource(source: TrackingProviderId?) {
