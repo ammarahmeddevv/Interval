@@ -500,6 +500,9 @@ fun StreamScreen(
                     streams = uiState.filteredStreams,
                     availableAddons = uiState.availableAddons,
                     sourceChips = uiState.sourceChips,
+                    sourceCounts = remember(uiState.addonStreams) {
+                        uiState.addonStreams.associate { it.addonName to it.streams.size }
+                    },
                     selectedAddonFilter = uiState.selectedAddonFilter,
                     allStreams = uiState.allStreams,
                     qualityFilters = uiState.qualityFilters,
@@ -817,6 +820,7 @@ private fun RightStreamSection(
     streams: List<Stream>,
     availableAddons: List<String>,
     sourceChips: List<SourceChipItem>,
+    sourceCounts: Map<String, Int> = emptyMap(),
     selectedAddonFilter: String?,
     allStreams: List<Stream> = emptyList(),
     qualityFilters: Set<StreamQualityFilter> = emptySet(),
@@ -982,6 +986,7 @@ private fun RightStreamSection(
                         AddonFilterChips(
                             addons = availableAddons,
                             sourceChips = sourceChips,
+                            sourceCounts = sourceCounts,
                             selectedAddon = selectedAddonFilter,
                             isStillFetching = sourceChips.any { it.status == SourceChipStatus.LOADING },
                             onRefresh = {

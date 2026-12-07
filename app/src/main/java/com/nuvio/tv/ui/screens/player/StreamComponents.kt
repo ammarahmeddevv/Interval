@@ -280,7 +280,9 @@ internal fun AddonFilterChips(
     onUpKey: (() -> Unit)? = null,
     onFocusIndexChanged: (Int) -> Unit = {},
     chipListState: LazyListState = rememberLazyListState(),
-    debugTag: String = "AddonFilterChips"
+    debugTag: String = "AddonFilterChips",
+    /** Spec 4.7: how many sources each addon answered with, shown on its chip. */
+    sourceCounts: Map<String, Int> = emptyMap()
 ) {
     val isRtl = isRtlLayout()
     val chipMap = sourceChips.associateBy { it.name }
@@ -480,7 +482,7 @@ internal fun AddonFilterChips(
             val isSelectable = addon in addons && chipStatus == SourceChipStatus.SUCCESS
             val requesterIdx = if (hasRefresh) i + 2 else i + 1
             SourceStatusFilterChip(
-                name = addon,
+                name = sourceCounts[addon]?.let { "$addon  $it" } ?: addon,
                 isSelected = selectedAddon == addon,
                 status = chipStatus,
                 isSelectable = isSelectable,
