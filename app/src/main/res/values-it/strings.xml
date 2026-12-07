@@ -3626,6 +3626,16 @@
     <string name="tracking_sink_history_unreadable">Impossibile leggere la cronologia.</string>
     <string name="tracking_sink_nothing_new">Niente di nuovo da inviare.</string>
     <string name="tracking_sink_queued">%1$d in coda. Si sincronizzano in background.</string>
+    <string name="interval_journal_import">Importa da Letterboxd</string>
+    <string name="interval_journal_import_qr">Inquadra con il telefono, poi scegli lo ZIP da Letterboxd › Settings › Data › Export your data.</string>
+    <string name="interval_journal_import_matching">Abbinamento %1$d di %2$d…</string>
+    <string name="interval_journal_import_done">Film aggiunti al diario: %1$d.</string>
+    <string name="interval_journal_import_done_unmatched">Film aggiunti al diario: %1$d. Non abbinati: %2$d.</string>
+    <string name="web_letterboxd_import_title">Importa da Letterboxd</string>
+    <string name="web_letterboxd_import_subtitle">Scegli lo ZIP esportato da Letterboxd (Settings › Data). I film visti e i voti vengono aggiunti sulla TV.</string>
+    <string name="web_letterboxd_import_choose">Scegli file ZIP</string>
+    <string name="web_letterboxd_import_received">Ricevuto. La TV sta aggiungendo i film.</string>
+    <string name="web_letterboxd_import_error">Questo non è uno ZIP di esportazione di Letterboxd.</string>
     <string name="interval_nav_movies">Film</string>
     <string name="interval_nav_shows">Serie</string>
     <string name="interval_addon_answered_in">Risposta in %1$d ms</string>

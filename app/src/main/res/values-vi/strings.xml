@@ -3638,6 +3638,16 @@
     <string name="tracking_sink_history_unreadable">Không đọc được lịch sử xem.</string>
     <string name="tracking_sink_nothing_new">Không có gì mới để gửi.</string>
     <string name="tracking_sink_queued">Đã xếp hàng %1$d mục. Chúng sẽ đồng bộ ở chế độ nền.</string>
+    <string name="interval_journal_import">Nhập từ Letterboxd</string>
+    <string name="interval_journal_import_qr">Quét bằng điện thoại, rồi chọn tệp ZIP từ Letterboxd › Settings › Data › Export your data.</string>
+    <string name="interval_journal_import_matching">Đang khớp %1$d / %2$d…</string>
+    <string name="interval_journal_import_done">Phim đã thêm vào nhật ký: %1$d.</string>
+    <string name="interval_journal_import_done_unmatched">Phim đã thêm vào nhật ký: %1$d. Không khớp: %2$d.</string>
+    <string name="web_letterboxd_import_title">Nhập từ Letterboxd</string>
+    <string name="web_letterboxd_import_subtitle">Chọn tệp ZIP bạn đã xuất từ Letterboxd (Settings › Data). Phim đã xem và điểm đánh giá sẽ được thêm vào TV.</string>
+    <string name="web_letterboxd_import_choose">Chọn tệp ZIP</string>
+    <string name="web_letterboxd_import_received">Đã nhận. TV đang thêm phim.</string>
+    <string name="web_letterboxd_import_error">Đây không phải tệp ZIP xuất từ Letterboxd.</string>
     <string name="interval_nav_movies">Phim</string>
     <string name="interval_nav_shows">Chương trình</string>
     <string name="interval_addon_answered_in">Phản hồi trong %1$d ms</string>

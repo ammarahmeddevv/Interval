@@ -3270,6 +3270,16 @@
     <string name="tracking_sink_history_unreadable">無法讀取你的觀看紀錄。</string>
     <string name="tracking_sink_nothing_new">沒有新的內容可傳送。</string>
     <string name="tracking_sink_queued">已加入佇列 %1$d 項，將在背景同步。</string>
+    <string name="interval_journal_import">從 Letterboxd 匯入</string>
+    <string name="interval_journal_import_qr">用手機掃描，然後在 Letterboxd › Settings › Data › Export your data 中選擇 ZIP 檔案。</string>
+    <string name="interval_journal_import_matching">正在比對 %1$d / %2$d…</string>
+    <string name="interval_journal_import_done">已加入日記的電影：%1$d 部。</string>
+    <string name="interval_journal_import_done_unmatched">已加入日記的電影：%1$d 部。無法比對：%2$d 部。</string>
+    <string name="web_letterboxd_import_title">從 Letterboxd 匯入</string>
+    <string name="web_letterboxd_import_subtitle">選擇你從 Letterboxd 匯出的 ZIP 檔案（Settings › Data）。看過的電影和評分會加入電視。</string>
+    <string name="web_letterboxd_import_choose">選擇 ZIP 檔案</string>
+    <string name="web_letterboxd_import_received">已收到。電視正在加入電影。</string>
+    <string name="web_letterboxd_import_error">這不是 Letterboxd 匯出的 ZIP 檔案。</string>
     <string name="interval_nav_movies">電影</string>
     <string name="interval_nav_shows">影集</string>
     <string name="interval_addon_answered_in">%1$d 毫秒內回應</string>

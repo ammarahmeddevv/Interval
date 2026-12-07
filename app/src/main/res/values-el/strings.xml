@@ -3535,6 +3535,16 @@
     <string name="tracking_sink_history_unreadable">Δεν ήταν δυνατή η ανάγνωση του ιστορικού σου.</string>
     <string name="tracking_sink_nothing_new">Τίποτα νέο για αποστολή.</string>
     <string name="tracking_sink_queued">%1$d στην ουρά. Συγχρονίζονται στο παρασκήνιο.</string>
+    <string name="interval_journal_import">Εισαγωγή από Letterboxd</string>
+    <string name="interval_journal_import_qr">Σάρωσε με το κινητό και επίλεξε το ZIP από Letterboxd › Settings › Data › Export your data.</string>
+    <string name="interval_journal_import_matching">Αντιστοίχιση %1$d από %2$d…</string>
+    <string name="interval_journal_import_done">Ταινίες που προστέθηκαν στο ημερολόγιο: %1$d.</string>
+    <string name="interval_journal_import_done_unmatched">Ταινίες που προστέθηκαν στο ημερολόγιο: %1$d. Χωρίς αντιστοίχιση: %2$d.</string>
+    <string name="web_letterboxd_import_title">Εισαγωγή από Letterboxd</string>
+    <string name="web_letterboxd_import_subtitle">Επίλεξε το ZIP που εξήγαγες από το Letterboxd (Settings › Data). Οι ταινίες που είδες και οι βαθμολογίες προστίθενται στην τηλεόραση.</string>
+    <string name="web_letterboxd_import_choose">Επιλογή αρχείου ZIP</string>
+    <string name="web_letterboxd_import_received">Ελήφθη. Η τηλεόραση προσθέτει τώρα τις ταινίες.</string>
+    <string name="web_letterboxd_import_error">Αυτό δεν είναι ZIP εξαγωγής του Letterboxd.</string>
     <string name="interval_nav_movies">Ταινίες</string>
     <string name="interval_nav_shows">Σειρές</string>
     <string name="interval_addon_answered_in">Απάντησε σε %1$d ms</string>

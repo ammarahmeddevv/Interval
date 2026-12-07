@@ -89,6 +89,13 @@ class DiaryService @Inject constructor(
         return queued
     }
 
+    /** Records [items] as already on the sites (e.g. imported from Letterboxd), so [backfill] skips them. */
+    fun markSent(items: List<WatchedItem>) {
+        if (items.isEmpty()) return
+        val done = prefs.getStringSet(BACKFILLED, emptySet()).orEmpty() + items.map(DiaryMapping::backfillKey)
+        prefs.edit().putStringSet(BACKFILLED, done).apply()
+    }
+
     private fun targetFor(item: WatchedItem): TrackingProviderId? = when {
         DiaryMapping.isFilm(item) && letterboxdAuth.state.value.isAuthenticated && settings.autoMark(TrackingProviderId.LETTERBOXD).value -> TrackingProviderId.LETTERBOXD
         !DiaryMapping.isFilm(item) && item.episode != null && serializdAuth.state.value.isAuthenticated && settings.autoMark(TrackingProviderId.SERIALIZD).value -> TrackingProviderId.SERIALIZD

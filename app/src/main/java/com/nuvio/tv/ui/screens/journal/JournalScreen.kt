@@ -68,6 +68,7 @@ fun JournalScreen(
 ) {
     val journal by viewModel.journal.collectAsState()
     val export by viewModel.export.collectAsState()
+    val import by viewModel.import.collectAsState()
     var tab by rememberSaveable { mutableStateOf(JournalTab.Diary) }
     val tabFocus = remember { FocusRequester() }
     // Like Library: the page takes focus once it has loaded, which also closes the top bar.
@@ -98,6 +99,12 @@ fun JournalScreen(
                 }
                 Spacer(Modifier.weight(1f))
                 com.nuvio.tv.BarPill(
+                    label = stringResource(R.string.interval_journal_import),
+                    selected = false,
+                    focusRequester = null,
+                    onClick = viewModel::startImport
+                )
+                com.nuvio.tv.BarPill(
                     label = stringResource(R.string.interval_journal_export),
                     selected = false,
                     focusRequester = null,
@@ -120,6 +127,17 @@ fun JournalScreen(
                 serverUrl = state.url,
                 instruction = stringResource(state.error ?: R.string.interval_journal_export_qr),
                 onClose = viewModel::stopExport
+            )
+        }
+    }
+    import?.let { state ->
+        Dialog(onDismissRequest = viewModel::stopImport, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+            QrCodeOverlay(
+                qrBitmap = state.qr,
+                serverUrl = state.url,
+                instruction = stringResource(state.error ?: R.string.interval_journal_import_qr),
+                status = state.status,
+                onClose = viewModel::stopImport
             )
         }
     }

@@ -3389,6 +3389,16 @@
     <string name="tracking_sink_history_unreadable">Nepavyko nuskaityti žiūrėjimo istorijos.</string>
     <string name="tracking_sink_nothing_new">Nėra nieko naujo siųsti.</string>
     <string name="tracking_sink_queued">Eilėje: %1$d. Jie sinchronizuojami fone.</string>
+    <string name="interval_journal_import">Importuoti iš Letterboxd</string>
+    <string name="interval_journal_import_qr">Nuskenuokite telefonu ir pasirinkite ZIP iš Letterboxd › Settings › Data › Export your data.</string>
+    <string name="interval_journal_import_matching">Susiejama %1$d iš %2$d…</string>
+    <string name="interval_journal_import_done">Į dienoraštį įtraukta filmų: %1$d.</string>
+    <string name="interval_journal_import_done_unmatched">Į dienoraštį įtraukta filmų: %1$d. Nesusieta: %2$d.</string>
+    <string name="web_letterboxd_import_title">Importuoti iš Letterboxd</string>
+    <string name="web_letterboxd_import_subtitle">Pasirinkite iš Letterboxd eksportuotą ZIP (Settings › Data). Žiūrėti filmai ir įvertinimai įtraukiami televizoriuje.</string>
+    <string name="web_letterboxd_import_choose">Pasirinkti ZIP failą</string>
+    <string name="web_letterboxd_import_received">Gauta. Televizorius dabar įtraukia filmus.</string>
+    <string name="web_letterboxd_import_error">Tai ne Letterboxd eksporto ZIP.</string>
     <string name="interval_nav_movies">Filmai</string>
     <string name="interval_nav_shows">Serialai</string>
     <string name="interval_addon_answered_in">Atsakė per %1$d ms</string>

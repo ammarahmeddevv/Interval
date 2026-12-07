@@ -3265,6 +3265,16 @@
     <string name="tracking_sink_history_unreadable">আপনার দেখার ইতিহাস পড়া যায়নি।</string>
     <string name="tracking_sink_nothing_new">পাঠানোর মতো নতুন কিছু নেই।</string>
     <string name="tracking_sink_queued">%1$dটি সারিতে যোগ হয়েছে। এগুলো ব্যাকগ্রাউন্ডে সিঙ্ক হবে।</string>
+    <string name="interval_journal_import">Letterboxd থেকে ইমপোর্ট</string>
+    <string name="interval_journal_import_qr">ফোন দিয়ে স্ক্যান করুন, তারপর Letterboxd › Settings › Data › Export your data থেকে ZIP বেছে নিন।</string>
+    <string name="interval_journal_import_matching">%2$dটির মধ্যে %1$dটি মেলানো হচ্ছে…</string>
+    <string name="interval_journal_import_done">আপনার জার্নালে যোগ হওয়া ফিল্ম: %1$d।</string>
+    <string name="interval_journal_import_done_unmatched">আপনার জার্নালে যোগ হওয়া ফিল্ম: %1$d। মেলেনি: %2$d।</string>
+    <string name="web_letterboxd_import_title">Letterboxd থেকে ইমপোর্ট</string>
+    <string name="web_letterboxd_import_subtitle">Letterboxd থেকে এক্সপোর্ট করা ZIP বেছে নিন (Settings › Data)। আপনার দেখা ফিল্ম ও রেটিং টিভিতে যোগ হবে।</string>
+    <string name="web_letterboxd_import_choose">ZIP ফাইল বেছে নিন</string>
+    <string name="web_letterboxd_import_received">পাওয়া গেছে। আপনার টিভি এখন ফিল্মগুলো যোগ করছে।</string>
+    <string name="web_letterboxd_import_error">এটি Letterboxd-এর এক্সপোর্ট ZIP নয়।</string>
     <string name="interval_nav_movies">সিনেমা</string>
     <string name="interval_nav_shows">সিরিজ</string>
     <string name="interval_addon_answered_in">%1$d ms-এ সাড়া দিয়েছে</string>

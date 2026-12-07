@@ -3600,6 +3600,16 @@
     <string name="tracking_sink_history_unreadable">Povijest gledanja nije moguće pročitati.</string>
     <string name="tracking_sink_nothing_new">Nema ničeg novog za slanje.</string>
     <string name="tracking_sink_queued">U redu za slanje: %1$d. Sinkroniziraju se u pozadini.</string>
+    <string name="interval_journal_import">Uvoz s Letterboxda</string>
+    <string name="interval_journal_import_qr">Skeniraj telefonom, zatim odaberi ZIP iz Letterboxd › Settings › Data › Export your data.</string>
+    <string name="interval_journal_import_matching">Uparivanje %1$d od %2$d…</string>
+    <string name="interval_journal_import_done">Filmova dodano u dnevnik: %1$d.</string>
+    <string name="interval_journal_import_done_unmatched">Filmova dodano u dnevnik: %1$d. Neupareno: %2$d.</string>
+    <string name="web_letterboxd_import_title">Uvoz s Letterboxda</string>
+    <string name="web_letterboxd_import_subtitle">Odaberi ZIP koji si izvezao s Letterboxda (Settings › Data). Pogledani filmovi i ocjene dodaju se na TV.</string>
+    <string name="web_letterboxd_import_choose">Odaberi ZIP datoteku</string>
+    <string name="web_letterboxd_import_received">Primljeno. TV sada dodaje filmove.</string>
+    <string name="web_letterboxd_import_error">To nije Letterboxd ZIP izvoz.</string>
     <string name="interval_nav_movies">Filmovi</string>
     <string name="interval_nav_shows">Serije</string>
     <string name="interval_addon_answered_in">Odgovorio za %1$d ms</string>

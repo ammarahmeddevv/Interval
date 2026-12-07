@@ -3613,6 +3613,16 @@
     <string name="tracking_sink_history_unreadable">Je kijkgeschiedenis kon niet worden gelezen.</string>
     <string name="tracking_sink_nothing_new">Niets nieuws om te sturen.</string>
     <string name="tracking_sink_queued">%1$d in de wachtrij. Ze synchroniseren op de achtergrond.</string>
+    <string name="interval_journal_import">Importeren uit Letterboxd</string>
+    <string name="interval_journal_import_qr">Scan met je telefoon en kies de ZIP uit Letterboxd › Settings › Data › Export your data.</string>
+    <string name="interval_journal_import_matching">Koppelen %1$d van %2$d…</string>
+    <string name="interval_journal_import_done">Films toegevoegd aan je dagboek: %1$d.</string>
+    <string name="interval_journal_import_done_unmatched">Films toegevoegd aan je dagboek: %1$d. Niet gekoppeld: %2$d.</string>
+    <string name="web_letterboxd_import_title">Importeren uit Letterboxd</string>
+    <string name="web_letterboxd_import_subtitle">Kies de ZIP die je uit Letterboxd hebt geëxporteerd (Settings › Data). Je bekeken films en beoordelingen komen op je tv.</string>
+    <string name="web_letterboxd_import_choose">ZIP-bestand kiezen</string>
+    <string name="web_letterboxd_import_received">Ontvangen. Je tv voegt de films nu toe.</string>
+    <string name="web_letterboxd_import_error">Dat is geen Letterboxd-export-ZIP.</string>
     <string name="interval_nav_movies">Films</string>
     <string name="interval_nav_shows">Series</string>
     <string name="interval_addon_answered_in">Antwoord in %1$d ms</string>

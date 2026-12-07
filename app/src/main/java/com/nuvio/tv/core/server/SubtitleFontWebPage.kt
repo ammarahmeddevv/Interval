@@ -1,20 +1,42 @@
 package com.nuvio.tv.core.server
 
 import android.content.Context
+import androidx.annotation.StringRes
 import com.nuvio.tv.R
 import com.nuvio.tv.core.util.withAppLocale
 
 internal object SubtitleFontWebPage {
+    fun html(baseContext: Context): String = uploadWebPage(
+        baseContext,
+        title = R.string.web_subtitle_font_title,
+        subtitle = R.string.web_subtitle_font_subtitle,
+        choose = R.string.web_subtitle_font_choose,
+        done = R.string.web_subtitle_font_added,
+        error = R.string.web_subtitle_font_error,
+        accept = ".ttf,.otf",
+        endpoint = "/api/font"
+    )
+}
 
-    fun html(baseContext: Context): String {
+/** A phone page with one file picker that posts the chosen file's bytes to [endpoint]. */
+internal fun uploadWebPage(
+    baseContext: Context,
+    @StringRes title: Int,
+    @StringRes subtitle: Int,
+    @StringRes choose: Int,
+    @StringRes done: Int,
+    @StringRes error: Int,
+    accept: String,
+    endpoint: String
+): String {
         val context = baseContext.withAppLocale()
         val appName = context.getString(R.string.app_name).html()
-        val title = context.getString(R.string.web_subtitle_font_title).html()
-        val subtitle = context.getString(R.string.web_subtitle_font_subtitle).html()
-        val choose = context.getString(R.string.web_subtitle_font_choose).html()
+        val title = context.getString(title).html()
+        val subtitle = context.getString(subtitle).html()
+        val choose = context.getString(choose).html()
         val uploading = context.getString(R.string.web_subtitle_font_uploading).js()
-        val added = context.getString(R.string.web_subtitle_font_added).js()
-        val error = context.getString(R.string.web_subtitle_font_error).js()
+        val added = context.getString(done).js()
+        val error = context.getString(error).js()
         val connectionError = context.getString(R.string.web_subtitle_font_connection_error).js()
 
         return """
@@ -55,7 +77,7 @@ internal object SubtitleFontWebPage {
   <div class="actions">
     <label class="btn" for="font">$choose</label>
   </div>
-  <input id="font" type="file" accept=".ttf,.otf">
+  <input id="font" type="file" accept="$accept">
   <div class="status" id="status"></div>
 </div>
 <script>
@@ -67,7 +89,7 @@ input.addEventListener('change',async()=>{
   if(!file)return;
   show($uploading,false);
   try{
-    const response=await fetch('/api/font',{method:'POST',
+    const response=await fetch('$endpoint',{method:'POST',
       headers:{'Content-Type':'application/octet-stream','X-File-Name':encodeURIComponent(file.name)},body:file});
     if(response.ok){show($added,false)}else{show($error,true)}
   }catch(e){show($connectionError,true)}
@@ -78,11 +100,11 @@ ${WebPageDirection.AUTO_DIRECTION_SCRIPT}
 </body>
 </html>
 """.trimIndent()
-    }
+}
 
-    private fun String.html(): String = replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+private fun String.html(): String = replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
-    private fun String.js(): String = buildString {
+private fun String.js(): String = buildString {
         append('"')
         this@js.forEach { char ->
             when (char) {
@@ -95,4 +117,3 @@ ${WebPageDirection.AUTO_DIRECTION_SCRIPT}
         }
         append('"')
     }
-}

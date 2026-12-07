@@ -3632,6 +3632,16 @@
     <string name="tracking_sink_history_unreadable">לא ניתן לקרוא את היסטוריית הצפייה.</string>
     <string name="tracking_sink_nothing_new">אין משהו חדש לשליחה.</string>
     <string name="tracking_sink_queued">%1$d בתור. הם יסונכרנו ברקע.</string>
+    <string name="interval_journal_import">ייבוא מ-Letterboxd</string>
+    <string name="interval_journal_import_qr">סרקו עם הטלפון ובחרו את ה-ZIP מ-Letterboxd › Settings › Data › Export your data.</string>
+    <string name="interval_journal_import_matching">מתאים %1$d מתוך %2$d…</string>
+    <string name="interval_journal_import_done">סרטים שנוספו ליומן: %1$d.</string>
+    <string name="interval_journal_import_done_unmatched">סרטים שנוספו ליומן: %1$d. לא הותאמו: %2$d.</string>
+    <string name="web_letterboxd_import_title">ייבוא מ-Letterboxd</string>
+    <string name="web_letterboxd_import_subtitle">בחרו את ה-ZIP שייצאתם מ-Letterboxd (Settings › Data). הסרטים שצפיתם בהם והדירוגים יתווספו בטלוויזיה.</string>
+    <string name="web_letterboxd_import_choose">בחירת קובץ ZIP</string>
+    <string name="web_letterboxd_import_received">התקבל. הטלוויזיה מוסיפה עכשיו את הסרטים.</string>
+    <string name="web_letterboxd_import_error">זה לא קובץ ZIP של ייצוא מ-Letterboxd.</string>
     <string name="interval_nav_movies">סרטים</string>
     <string name="interval_nav_shows">סדרות</string>
     <string name="interval_addon_answered_in">ענה תוך %1$d ms</string>

@@ -1164,6 +1164,16 @@
     <string name="tracking_sink_history_unreadable">Kunne ikke lese visningshistorikken.</string>
     <string name="tracking_sink_nothing_new">Ingenting nytt å sende.</string>
     <string name="tracking_sink_queued">%1$d i kø. De synkroniseres i bakgrunnen.</string>
+    <string name="interval_journal_import">Importer fra Letterboxd</string>
+    <string name="interval_journal_import_qr">Skann med telefonen, og velg ZIP-filen fra Letterboxd › Settings › Data › Export your data.</string>
+    <string name="interval_journal_import_matching">Matcher %1$d av %2$d…</string>
+    <string name="interval_journal_import_done">Filmer lagt til i dagboken: %1$d.</string>
+    <string name="interval_journal_import_done_unmatched">Filmer lagt til i dagboken: %1$d. Ikke matchet: %2$d.</string>
+    <string name="web_letterboxd_import_title">Importer fra Letterboxd</string>
+    <string name="web_letterboxd_import_subtitle">Velg ZIP-filen du eksporterte fra Letterboxd (Settings › Data). Filmene du har sett og vurderingene dine legges til på TV-en.</string>
+    <string name="web_letterboxd_import_choose">Velg ZIP-fil</string>
+    <string name="web_letterboxd_import_received">Mottatt. TV-en legger til filmene nå.</string>
+    <string name="web_letterboxd_import_error">Det er ikke en Letterboxd-eksport-ZIP.</string>
     <string name="interval_nav_movies">Filmer</string>
     <string name="interval_nav_shows">Serier</string>
     <string name="interval_addon_answered_in">Svarte på %1$d ms</string>

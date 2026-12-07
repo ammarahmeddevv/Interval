@@ -2932,6 +2932,16 @@
     <string name="tracking_sink_history_unreadable">Historiku i shikimeve nuk u lexua dot.</string>
     <string name="tracking_sink_nothing_new">Asgjë e re për t\'u dërguar.</string>
     <string name="tracking_sink_queued">%1$d në radhë. Sinkronizohen në sfond.</string>
+    <string name="interval_journal_import">Importo nga Letterboxd</string>
+    <string name="interval_journal_import_qr">Skanoje me telefon, pastaj zgjidh ZIP-in nga Letterboxd › Settings › Data › Export your data.</string>
+    <string name="interval_journal_import_matching">Po përputhen %1$d nga %2$d…</string>
+    <string name="interval_journal_import_done">Filma të shtuar në ditar: %1$d.</string>
+    <string name="interval_journal_import_done_unmatched">Filma të shtuar në ditar: %1$d. Pa përputhje: %2$d.</string>
+    <string name="web_letterboxd_import_title">Importo nga Letterboxd</string>
+    <string name="web_letterboxd_import_subtitle">Zgjidh ZIP-in që eksportove nga Letterboxd (Settings › Data). Filmat e parë dhe vlerësimet shtohen në televizor.</string>
+    <string name="web_letterboxd_import_choose">Zgjidh skedarin ZIP</string>
+    <string name="web_letterboxd_import_received">U mor. Televizori po shton filmat tani.</string>
+    <string name="web_letterboxd_import_error">Ky nuk është ZIP eksporti i Letterboxd.</string>
     <string name="interval_nav_movies">Filma</string>
     <string name="interval_nav_shows">Seriale</string>
     <string name="interval_addon_answered_in">U përgjigj në %1$d ms</string>

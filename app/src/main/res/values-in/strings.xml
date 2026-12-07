@@ -3520,6 +3520,16 @@
     <string name="tracking_sink_history_unreadable">Riwayat tontonan tidak bisa dibaca.</string>
     <string name="tracking_sink_nothing_new">Tidak ada yang baru untuk dikirim.</string>
     <string name="tracking_sink_queued">%1$d masuk antrean. Disinkronkan di latar belakang.</string>
+    <string name="interval_journal_import">Impor dari Letterboxd</string>
+    <string name="interval_journal_import_qr">Pindai dengan ponsel, lalu pilih ZIP dari Letterboxd › Settings › Data › Export your data.</string>
+    <string name="interval_journal_import_matching">Mencocokkan %1$d dari %2$d…</string>
+    <string name="interval_journal_import_done">Film ditambahkan ke jurnal: %1$d.</string>
+    <string name="interval_journal_import_done_unmatched">Film ditambahkan ke jurnal: %1$d. Tidak cocok: %2$d.</string>
+    <string name="web_letterboxd_import_title">Impor dari Letterboxd</string>
+    <string name="web_letterboxd_import_subtitle">Pilih ZIP yang kamu ekspor dari Letterboxd (Settings › Data). Film yang sudah ditonton dan ratingmu ditambahkan di TV.</string>
+    <string name="web_letterboxd_import_choose">Pilih file ZIP</string>
+    <string name="web_letterboxd_import_received">Diterima. TV sedang menambahkan film.</string>
+    <string name="web_letterboxd_import_error">Itu bukan ZIP ekspor Letterboxd.</string>
     <string name="interval_nav_movies">Film</string>
     <string name="interval_nav_shows">Serial</string>
     <string name="interval_addon_answered_in">Merespons dalam %1$d ms</string>

@@ -3631,6 +3631,16 @@
     <string name="tracking_sink_history_unreadable">No se pudo leer tu historial.</string>
     <string name="tracking_sink_nothing_new">No hay nada nuevo para enviar.</string>
     <string name="tracking_sink_queued">%1$d en cola. Se sincronizan en segundo plano.</string>
+    <string name="interval_journal_import">Importar desde Letterboxd</string>
+    <string name="interval_journal_import_qr">Escanea con tu teléfono y elige el ZIP de Letterboxd › Settings › Data › Export your data.</string>
+    <string name="interval_journal_import_matching">Identificando %1$d de %2$d…</string>
+    <string name="interval_journal_import_done">Películas agregadas a tu diario: %1$d.</string>
+    <string name="interval_journal_import_done_unmatched">Películas agregadas a tu diario: %1$d. Sin identificar: %2$d.</string>
+    <string name="web_letterboxd_import_title">Importar desde Letterboxd</string>
+    <string name="web_letterboxd_import_subtitle">Elige el ZIP que exportaste de Letterboxd (Settings › Data). Tus películas vistas y calificaciones se agregan en tu televisor.</string>
+    <string name="web_letterboxd_import_choose">Elegir archivo ZIP</string>
+    <string name="web_letterboxd_import_received">Recibido. Tu televisor está agregando las películas.</string>
+    <string name="web_letterboxd_import_error">Ese no es un ZIP de exportación de Letterboxd.</string>
     <string name="interval_nav_movies">Películas</string>
     <string name="interval_nav_shows">Series</string>
     <string name="interval_addon_answered_in">Respondió en %1$d ms</string>

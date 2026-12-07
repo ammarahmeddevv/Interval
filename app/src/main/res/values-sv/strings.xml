@@ -1806,6 +1806,16 @@
     <string name="tracking_sink_history_unreadable">Kunde inte läsa din tittarhistorik.</string>
     <string name="tracking_sink_nothing_new">Inget nytt att skicka.</string>
     <string name="tracking_sink_queued">%1$d i kö. De synkas i bakgrunden.</string>
+    <string name="interval_journal_import">Importera från Letterboxd</string>
+    <string name="interval_journal_import_qr">Skanna med telefonen och välj ZIP-filen från Letterboxd › Settings › Data › Export your data.</string>
+    <string name="interval_journal_import_matching">Matchar %1$d av %2$d…</string>
+    <string name="interval_journal_import_done">Filmer tillagda i dagboken: %1$d.</string>
+    <string name="interval_journal_import_done_unmatched">Filmer tillagda i dagboken: %1$d. Ej matchade: %2$d.</string>
+    <string name="web_letterboxd_import_title">Importera från Letterboxd</string>
+    <string name="web_letterboxd_import_subtitle">Välj ZIP-filen du exporterade från Letterboxd (Settings › Data). Dina sedda filmer och betyg läggs till på tv:n.</string>
+    <string name="web_letterboxd_import_choose">Välj ZIP-fil</string>
+    <string name="web_letterboxd_import_received">Mottaget. Tv:n lägger till filmerna nu.</string>
+    <string name="web_letterboxd_import_error">Det är ingen Letterboxd-export-ZIP.</string>
     <string name="interval_nav_movies">Filmer</string>
     <string name="interval_nav_shows">Serier</string>
     <string name="interval_addon_answered_in">Svarade på %1$d ms</string>

@@ -2313,6 +2313,16 @@
     <string name="tracking_sink_history_unreadable">Dein Verlauf konnte nicht gelesen werden.</string>
     <string name="tracking_sink_nothing_new">Nichts Neues zu senden.</string>
     <string name="tracking_sink_queued">%1$d in der Warteschlange. Sie werden im Hintergrund synchronisiert.</string>
+    <string name="interval_journal_import">Aus Letterboxd importieren</string>
+    <string name="interval_journal_import_qr">Scanne mit dem Handy und wähle die ZIP aus Letterboxd › Settings › Data › Export your data.</string>
+    <string name="interval_journal_import_matching">Zuordnung %1$d von %2$d…</string>
+    <string name="interval_journal_import_done">Filme zum Journal hinzugefügt: %1$d.</string>
+    <string name="interval_journal_import_done_unmatched">Filme zum Journal hinzugefügt: %1$d. Nicht zugeordnet: %2$d.</string>
+    <string name="web_letterboxd_import_title">Aus Letterboxd importieren</string>
+    <string name="web_letterboxd_import_subtitle">Wähle die ZIP, die du aus Letterboxd exportiert hast (Settings › Data). Gesehene Filme und Bewertungen kommen auf deinen Fernseher.</string>
+    <string name="web_letterboxd_import_choose">ZIP-Datei wählen</string>
+    <string name="web_letterboxd_import_received">Empfangen. Dein Fernseher fügt die Filme jetzt hinzu.</string>
+    <string name="web_letterboxd_import_error">Das ist keine Letterboxd-Export-ZIP.</string>
     <string name="interval_nav_movies">Filme</string>
     <string name="interval_nav_shows">Serien</string>
     <string name="interval_addon_answered_in">Antwort in %1$d ms</string>

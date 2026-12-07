@@ -974,6 +974,8 @@ fun MetaDetailsScreen(
                     isMovieWatchedPending = uiState.isMovieWatchedPending,
                     ratingPrompt = uiState.ratingPrompt,
                     onRatingPromptHandled = { viewModel.onEvent(MetaDetailsEvent.OnRatingPromptHandled) },
+                    episodeRatingPrompt = uiState.episodeRatingPrompt,
+                    onEpisodeRatingPromptHandled = { viewModel.onEvent(MetaDetailsEvent.OnEpisodeRatingPromptHandled) },
                     moreLikeThis = uiState.moreLikeThis,
                     moreLikeThisSource = uiState.moreLikeThisSource,
                     posterCardCornerRadiusDp = posterCardCornerRadiusDp,
@@ -1328,6 +1330,8 @@ private fun MetaDetailsContent(
     isMovieWatchedPending: Boolean,
     ratingPrompt: Boolean = false,
     onRatingPromptHandled: () -> Unit = {},
+    episodeRatingPrompt: Pair<Int, Int>? = null,
+    onEpisodeRatingPromptHandled: () -> Unit = {},
     moreLikeThis: List<MetaPreview>,
     moreLikeThisSource: MoreLikeThisSource?,
     posterCardCornerRadiusDp: Int = 12,
@@ -1511,6 +1515,12 @@ private fun MetaDetailsContent(
         if (!ratingPrompt) return@LaunchedEffect
         if (titleRatingState.isAvailable && titleRatingState.rating == null) showRatingDialog = true
         onRatingPromptHandled()
+    }
+    var promptedEpisode by remember(meta.id) { mutableStateOf<Video?>(null) }
+    LaunchedEffect(episodeRatingPrompt) {
+        val (season, episode) = episodeRatingPrompt ?: return@LaunchedEffect
+        promptedEpisode = meta.videos.firstOrNull { it.season == season && it.episode == episode }
+        onEpisodeRatingPromptHandled()
     }
     var showSynopsisOverlay by rememberSaveable(meta.id) { mutableStateOf(false) }
     var showRandomEpisodeOverlay by rememberSaveable(meta.id) { mutableStateOf(false) }
@@ -3332,6 +3342,31 @@ private fun MetaDetailsContent(
                     seasonOptionsDialogSeason = null
                 }
             )
+        }
+
+        promptedEpisode?.let { video ->
+            val season = video.season ?: 0
+            val episode = video.episode ?: 0
+            val media = remember(video) { meta.ratingReference(video) }
+            val state by rememberRatingState(media)
+            // After a series finale, the show's own rating follows the episode's.
+            val close = {
+                promptedEpisode = null
+                if (isSeriesFinale(meta.status, meta.videos, season, episode) &&
+                    titleRatingState.isAvailable && titleRatingState.rating == null
+                ) showRatingDialog = true
+            }
+            if (state.isAvailable && state.rating == null) {
+                RatingDialog(
+                    media = media,
+                    title = video.title.takeIf { it.isNotBlank() } ?: meta.name,
+                    subtitle = stringResource(R.string.season_episode_format, season, episode),
+                    state = state,
+                    onDismiss = close
+                )
+            } else {
+                LaunchedEffect(video) { close() }
+            }
         }
 
         if (showRatingDialog && titleRatingState.isAvailable) {

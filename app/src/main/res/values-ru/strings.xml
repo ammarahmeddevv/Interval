@@ -3156,6 +3156,16 @@
     <string name="tracking_sink_history_unreadable">Не удалось прочитать историю просмотров.</string>
     <string name="tracking_sink_nothing_new">Нечего отправлять.</string>
     <string name="tracking_sink_queued">В очереди: %1$d. Синхронизация идёт в фоне.</string>
+    <string name="interval_journal_import">Импорт из Letterboxd</string>
+    <string name="interval_journal_import_qr">Отсканируйте телефоном и выберите ZIP в Letterboxd › Settings › Data › Export your data.</string>
+    <string name="interval_journal_import_matching">Сопоставление %1$d из %2$d…</string>
+    <string name="interval_journal_import_done">Фильмов добавлено в дневник: %1$d.</string>
+    <string name="interval_journal_import_done_unmatched">Фильмов добавлено в дневник: %1$d. Не сопоставлено: %2$d.</string>
+    <string name="web_letterboxd_import_title">Импорт из Letterboxd</string>
+    <string name="web_letterboxd_import_subtitle">Выберите ZIP, экспортированный из Letterboxd (Settings › Data). Просмотренные фильмы и оценки добавятся на телевизор.</string>
+    <string name="web_letterboxd_import_choose">Выбрать ZIP-файл</string>
+    <string name="web_letterboxd_import_received">Получено. Телевизор добавляет фильмы.</string>
+    <string name="web_letterboxd_import_error">Это не ZIP экспорта Letterboxd.</string>
     <string name="interval_nav_movies">Фильмы</string>
     <string name="interval_nav_shows">Сериалы</string>
     <string name="interval_addon_answered_in">Ответ за %1$d мс</string>

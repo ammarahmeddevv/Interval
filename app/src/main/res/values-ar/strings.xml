@@ -3687,6 +3687,16 @@
     <string name="tracking_sink_history_unreadable">تعذّرت قراءة سجل المشاهدة.</string>
     <string name="tracking_sink_nothing_new">لا جديد للإرسال.</string>
     <string name="tracking_sink_queued">أُضيف %1$d إلى الطابور. تتم مزامنتها في الخلفية.</string>
+    <string name="interval_journal_import">استيراد من Letterboxd</string>
+    <string name="interval_journal_import_qr">امسح الرمز بهاتفك، ثم اختر ملف ZIP من Letterboxd › الإعدادات › البيانات › تصدير بياناتك.</string>
+    <string name="interval_journal_import_matching">جارٍ مطابقة %1$d من %2$d…</string>
+    <string name="interval_journal_import_done">أفلام أُضيفت إلى يومياتك: %1$d.</string>
+    <string name="interval_journal_import_done_unmatched">أفلام أُضيفت إلى يومياتك: %1$d. لم تتم مطابقتها: %2$d.</string>
+    <string name="web_letterboxd_import_title">استيراد من Letterboxd</string>
+    <string name="web_letterboxd_import_subtitle">اختر ملف ZIP الذي صدّرته من Letterboxd (الإعدادات › البيانات). تُضاف أفلامك المشاهدة وتقييماتك على التلفاز.</string>
+    <string name="web_letterboxd_import_choose">اختر ملف ZIP</string>
+    <string name="web_letterboxd_import_received">تم الاستلام. يضيف التلفاز الأفلام الآن.</string>
+    <string name="web_letterboxd_import_error">هذا ليس ملف تصدير ZIP من Letterboxd.</string>
     <string name="interval_nav_movies">أفلام</string>
     <string name="interval_nav_shows">مسلسلات</string>
     <string name="interval_addon_answered_in">استجاب خلال %1$d مللي ثانية</string>

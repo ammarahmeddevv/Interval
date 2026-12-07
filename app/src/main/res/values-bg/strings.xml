@@ -3444,6 +3444,16 @@
     <string name="tracking_sink_history_unreadable">Историята на гледане не можа да бъде прочетена.</string>
     <string name="tracking_sink_nothing_new">Няма нищо ново за изпращане.</string>
     <string name="tracking_sink_queued">%1$d в опашката. Синхронизират се във фонов режим.</string>
+    <string name="interval_journal_import">Импорт от Letterboxd</string>
+    <string name="interval_journal_import_qr">Сканирайте с телефона, после изберете ZIP файла от Letterboxd › Settings › Data › Export your data.</string>
+    <string name="interval_journal_import_matching">Съпоставяне %1$d от %2$d…</string>
+    <string name="interval_journal_import_done">Добавени филми в дневника: %1$d.</string>
+    <string name="interval_journal_import_done_unmatched">Добавени филми в дневника: %1$d. Несъпоставени: %2$d.</string>
+    <string name="web_letterboxd_import_title">Импорт от Letterboxd</string>
+    <string name="web_letterboxd_import_subtitle">Изберете ZIP файла, изнесен от Letterboxd (Settings › Data). Гледаните филми и оценките се добавят на телевизора.</string>
+    <string name="web_letterboxd_import_choose">Избор на ZIP файл</string>
+    <string name="web_letterboxd_import_received">Получено. Телевизорът добавя филмите.</string>
+    <string name="web_letterboxd_import_error">Това не е ZIP експорт от Letterboxd.</string>
     <string name="interval_nav_movies">Филми</string>
     <string name="interval_nav_shows">Сериали</string>
     <string name="interval_addon_answered_in">Отговори за %1$d ms</string>

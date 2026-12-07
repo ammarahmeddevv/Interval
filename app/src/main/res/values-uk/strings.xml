@@ -2773,6 +2773,16 @@
     <string name="tracking_sink_history_unreadable">Не вдалося прочитати історію переглядів.</string>
     <string name="tracking_sink_nothing_new">Немає нічого нового для надсилання.</string>
     <string name="tracking_sink_queued">У черзі: %1$d. Синхронізація йде у фоні.</string>
+    <string name="interval_journal_import">Імпорт з Letterboxd</string>
+    <string name="interval_journal_import_qr">Відскануйте телефоном і виберіть ZIP у Letterboxd › Settings › Data › Export your data.</string>
+    <string name="interval_journal_import_matching">Зіставлення %1$d з %2$d…</string>
+    <string name="interval_journal_import_done">Фільмів додано до щоденника: %1$d.</string>
+    <string name="interval_journal_import_done_unmatched">Фільмів додано до щоденника: %1$d. Не зіставлено: %2$d.</string>
+    <string name="web_letterboxd_import_title">Імпорт з Letterboxd</string>
+    <string name="web_letterboxd_import_subtitle">Виберіть ZIP, експортований з Letterboxd (Settings › Data). Переглянуті фільми й оцінки додадуться на телевізор.</string>
+    <string name="web_letterboxd_import_choose">Вибрати ZIP-файл</string>
+    <string name="web_letterboxd_import_received">Отримано. Телевізор додає фільми.</string>
+    <string name="web_letterboxd_import_error">Це не ZIP експорту Letterboxd.</string>
     <string name="interval_nav_movies">Фільми</string>
     <string name="interval_nav_shows">Серіали</string>
     <string name="interval_addon_answered_in">Відповідь за %1$d мс</string>

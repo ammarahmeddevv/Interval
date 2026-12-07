@@ -453,6 +453,7 @@ class MetaDetailsViewModel @Inject constructor(
             MetaDetailsEvent.OnRemovalCancelled -> cancelPickerRemoval()
             is MetaDetailsEvent.OnShowMessage -> showMessage(event.message, event.isError)
             MetaDetailsEvent.OnRatingPromptHandled -> _uiState.update { it.copy(ratingPrompt = false) }
+            MetaDetailsEvent.OnEpisodeRatingPromptHandled -> _uiState.update { it.copy(episodeRatingPrompt = null) }
             MetaDetailsEvent.OnClearMessage -> clearMessage()
             MetaDetailsEvent.OnLifecyclePause -> handleLifecyclePause()
         }
@@ -660,11 +661,12 @@ class MetaDetailsViewModel @Inject constructor(
             }
                 .distinctUntilChanged()
                 .collectLatest { watchedSet ->
+                val prompt = episodeToPrompt(watchedSet)
                 _uiState.update { state ->
-                    if (state.watchedEpisodes == watchedSet) {
+                    if (state.watchedEpisodes == watchedSet && prompt == null) {
                         state
                     } else {
-                        state.copy(watchedEpisodes = watchedSet)
+                        state.copy(watchedEpisodes = watchedSet, episodeRatingPrompt = prompt ?: state.episodeRatingPrompt)
                     }
                 }
                 reevaluateSeriesWatchedBadge()
@@ -681,6 +683,24 @@ class MetaDetailsViewModel @Inject constructor(
     }
 
     private var lastMovieWatched: Triple<String, String?, Boolean>? = null
+    private var lastEpisodesSeen: Pair<String, Set<Pair<Int, Int>>>? = null
+    private val promptedEpisodes = mutableSetOf<Pair<Int, Int>>()
+
+    /** The episode to offer a rating for: the only one that just became watched, if it was watched in the last few minutes. */
+    private suspend fun episodeToPrompt(watchedSet: Set<Pair<Int, Int>>): Pair<Int, Int>? {
+        val contentId = _effectiveContentId.value
+        val previous = lastEpisodesSeen?.takeIf { it.first == contentId }?.second
+        lastEpisodesSeen = contentId to watchedSet
+        val candidate = newlyWatchedEpisode(previous, watchedSet)?.takeIf { it !in promptedEpisodes } ?: return null
+        // The watched set can fill in stages while the page loads; a fresh history entry tells a real watch apart.
+        val cutoff = System.currentTimeMillis() - EPISODE_RATING_PROMPT_WINDOW_MS
+        val recent = watchProgressRepository.watchedItems.first().any {
+            it.contentId == contentId && it.season == candidate.first && it.episode == candidate.second && it.watchedAt >= cutoff
+        }
+        if (!recent) return null
+        promptedEpisodes += candidate
+        return candidate
+    }
 
     @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
     private fun observeMovieWatched() {
@@ -3565,3 +3585,17 @@ internal fun shouldPromptRating(
     ids: Pair<String, String?>,
     watched: Boolean
 ): Boolean = watched && last != null && last.first == ids.first && last.second == ids.second && !last.third
+
+private const val EPISODE_RATING_PROMPT_WINDOW_MS = 10 * 60_000L
+
+/** The single episode added since [previous] for the same show, or null on a first answer or a batch mark. */
+internal fun newlyWatchedEpisode(previous: Set<Pair<Int, Int>>?, current: Set<Pair<Int, Int>>): Pair<Int, Int>? =
+    previous?.let { (current - it).singleOrNull() }
+
+/** True for the last regular episode of a show that has ended, so the show itself can be rated. */
+internal fun isSeriesFinale(status: String?, videos: List<Video>, season: Int, episode: Int): Boolean {
+    val ended = status?.lowercase()?.let { "ended" in it || "cancel" in it } == true
+    val last = videos.filter { (it.season ?: 0) > 0 && it.episode != null }
+        .maxWithOrNull(compareBy({ it.season }, { it.episode })) ?: return false
+    return ended && last.season == season && last.episode == episode
+}

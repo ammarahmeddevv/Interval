@@ -2300,6 +2300,16 @@
     <string name="tracking_sink_history_unreadable">பார்த்த வரலாற்றைப் படிக்க முடியவில்லை.</string>
     <string name="tracking_sink_nothing_new">அனுப்ப புதிதாக எதுவும் இல்லை.</string>
     <string name="tracking_sink_queued">%1$d வரிசையில் உள்ளன. பின்னணியில் ஒத்திசைக்கப்படும்.</string>
+    <string name="interval_journal_import">Letterboxd-இலிருந்து இறக்குமதி</string>
+    <string name="interval_journal_import_qr">ஃபோனில் ஸ்கேன் செய்து, Letterboxd › Settings › Data › Export your data-இலிருந்து ZIP-ஐத் தேர்ந்தெடுங்கள்.</string>
+    <string name="interval_journal_import_matching">%2$d-இல் %1$d பொருத்தப்படுகிறது…</string>
+    <string name="interval_journal_import_done">உங்கள் நாட்குறிப்பில் சேர்த்த படங்கள்: %1$d.</string>
+    <string name="interval_journal_import_done_unmatched">உங்கள் நாட்குறிப்பில் சேர்த்த படங்கள்: %1$d. பொருந்தாதவை: %2$d.</string>
+    <string name="web_letterboxd_import_title">Letterboxd-இலிருந்து இறக்குமதி</string>
+    <string name="web_letterboxd_import_subtitle">Letterboxd-இலிருந்து ஏற்றுமதி செய்த ZIP-ஐத் தேர்ந்தெடுங்கள் (Settings › Data). பார்த்த படங்களும் மதிப்பீடுகளும் டிவியில் சேர்க்கப்படும்.</string>
+    <string name="web_letterboxd_import_choose">ZIP கோப்பைத் தேர்ந்தெடு</string>
+    <string name="web_letterboxd_import_received">பெறப்பட்டது. டிவி இப்போது படங்களைச் சேர்க்கிறது.</string>
+    <string name="web_letterboxd_import_error">இது Letterboxd ஏற்றுமதி ZIP அல்ல.</string>
     <string name="interval_nav_movies">திரைப்படங்கள்</string>
     <string name="interval_nav_shows">தொடர்கள்</string>
     <string name="interval_addon_answered_in">%1$d ms-இல் பதிலளித்தது</string>
