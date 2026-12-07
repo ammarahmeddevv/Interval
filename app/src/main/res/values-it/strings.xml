@@ -3636,6 +3636,15 @@
     <string name="web_letterboxd_import_choose">Scegli file ZIP</string>
     <string name="web_letterboxd_import_received">Ricevuto. La TV sta aggiungendo i film.</string>
     <string name="web_letterboxd_import_error">Questo non è uno ZIP di esportazione di Letterboxd.</string>
+    <string name="interval_favourite_add">Aggiungi ai preferiti</string>
+    <string name="interval_favourite_remove">Rimuovi dai preferiti</string>
+    <string name="interval_favourite_added">Aggiunto ai preferiti</string>
+    <string name="interval_favourite_removed">Rimosso dai preferiti</string>
+    <string name="interval_favourite_full_films">Hai già quattro film preferiti. Rimuovine uno prima.</string>
+    <string name="interval_favourite_full_shows">Hai già quattro serie preferite. Rimuovine una prima.</string>
+    <string name="interval_journal_favourite_films">Film preferiti</string>
+    <string name="interval_journal_favourite_shows">Serie preferite</string>
+    <string name="interval_journal_favourites_empty">Premi ♥ su un film o una serie per fissarli qui. Quattro per tipo.</string>
     <string name="interval_nav_movies">Film</string>
     <string name="interval_nav_shows">Serie</string>
     <string name="interval_addon_answered_in">Risposta in %1$d ms</string>

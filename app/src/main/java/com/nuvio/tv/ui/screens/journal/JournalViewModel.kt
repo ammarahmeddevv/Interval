@@ -11,6 +11,7 @@ import com.nuvio.tv.core.server.DeviceIpAddress
 import com.nuvio.tv.core.server.LetterboxdExportServer
 import com.nuvio.tv.core.server.LetterboxdImportServer
 import com.nuvio.tv.core.util.readAppLogoBytes
+import com.nuvio.tv.data.local.FavouritesStore
 import com.nuvio.tv.data.local.LocalRatingsStore
 import com.nuvio.tv.data.local.WatchedItemsPreferences
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -35,8 +36,11 @@ class JournalViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     watchedItems: WatchedItemsPreferences,
     localRatings: LocalRatingsStore,
-    private val importer: LetterboxdImporter
+    private val importer: LetterboxdImporter,
+    favouritesStore: FavouritesStore
 ) : ViewModel() {
+    val favourites = favouritesStore.favourites
+
     /** Null until the first read, so the screen can tell loading from empty. */
     val journal: StateFlow<Journal?> = combine(watchedItems.allItems, localRatings.ratings) { watched, ratings ->
         buildJournal(watched, ratings.values)

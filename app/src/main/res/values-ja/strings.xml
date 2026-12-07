@@ -3483,6 +3483,15 @@
     <string name="web_letterboxd_import_choose">ZIP ファイルを選択</string>
     <string name="web_letterboxd_import_received">受け取りました。テレビで映画を追加しています。</string>
     <string name="web_letterboxd_import_error">Letterboxd の書き出し ZIP ではありません。</string>
+    <string name="interval_favourite_add">お気に入りに追加</string>
+    <string name="interval_favourite_remove">お気に入りから削除</string>
+    <string name="interval_favourite_added">お気に入りに追加しました</string>
+    <string name="interval_favourite_removed">お気に入りから削除しました</string>
+    <string name="interval_favourite_full_films">お気に入りの映画はすでに4本あります。先に1本外してください。</string>
+    <string name="interval_favourite_full_shows">お気に入りの番組はすでに4本あります。先に1本外してください。</string>
+    <string name="interval_journal_favourite_films">お気に入りの映画</string>
+    <string name="interval_journal_favourite_shows">お気に入りの番組</string>
+    <string name="interval_journal_favourites_empty">映画や番組で ♥ を押すとここに固定されます。それぞれ4本まで。</string>
     <string name="interval_nav_movies">映画</string>
     <string name="interval_nav_shows">番組</string>
     <string name="interval_addon_answered_in">%1$d ms で応答</string>

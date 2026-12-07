@@ -3545,6 +3545,15 @@
     <string name="web_letterboxd_import_choose">Επιλογή αρχείου ZIP</string>
     <string name="web_letterboxd_import_received">Ελήφθη. Η τηλεόραση προσθέτει τώρα τις ταινίες.</string>
     <string name="web_letterboxd_import_error">Αυτό δεν είναι ZIP εξαγωγής του Letterboxd.</string>
+    <string name="interval_favourite_add">Προσθήκη στα αγαπημένα</string>
+    <string name="interval_favourite_remove">Αφαίρεση από τα αγαπημένα</string>
+    <string name="interval_favourite_added">Προστέθηκε στα αγαπημένα</string>
+    <string name="interval_favourite_removed">Αφαιρέθηκε από τα αγαπημένα</string>
+    <string name="interval_favourite_full_films">Έχεις ήδη τέσσερις αγαπημένες ταινίες. Αφαίρεσε μία πρώτα.</string>
+    <string name="interval_favourite_full_shows">Έχεις ήδη τέσσερις αγαπημένες σειρές. Αφαίρεσε μία πρώτα.</string>
+    <string name="interval_journal_favourite_films">Αγαπημένες ταινίες</string>
+    <string name="interval_journal_favourite_shows">Αγαπημένες σειρές</string>
+    <string name="interval_journal_favourites_empty">Πάτησε ♥ σε μια ταινία ή σειρά για να την καρφιτσώσεις εδώ. Τέσσερις από το καθένα.</string>
     <string name="interval_nav_movies">Ταινίες</string>
     <string name="interval_nav_shows">Σειρές</string>
     <string name="interval_addon_answered_in">Απάντησε σε %1$d ms</string>

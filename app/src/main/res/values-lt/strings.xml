@@ -3399,6 +3399,15 @@
     <string name="web_letterboxd_import_choose">Pasirinkti ZIP failą</string>
     <string name="web_letterboxd_import_received">Gauta. Televizorius dabar įtraukia filmus.</string>
     <string name="web_letterboxd_import_error">Tai ne Letterboxd eksporto ZIP.</string>
+    <string name="interval_favourite_add">Įtraukti į mėgstamus</string>
+    <string name="interval_favourite_remove">Pašalinti iš mėgstamų</string>
+    <string name="interval_favourite_added">Įtraukta į mėgstamus</string>
+    <string name="interval_favourite_removed">Pašalinta iš mėgstamų</string>
+    <string name="interval_favourite_full_films">Jau turite keturis mėgstamus filmus. Pirmiausia pašalinkite vieną.</string>
+    <string name="interval_favourite_full_shows">Jau turite keturis mėgstamus serialus. Pirmiausia pašalinkite vieną.</string>
+    <string name="interval_journal_favourite_films">Mėgstami filmai</string>
+    <string name="interval_journal_favourite_shows">Mėgstami serialai</string>
+    <string name="interval_journal_favourites_empty">Paspauskite ♥ ant filmo ar serialo, kad prisegtumėte čia. Po keturis.</string>
     <string name="interval_nav_movies">Filmai</string>
     <string name="interval_nav_shows">Serialai</string>
     <string name="interval_addon_answered_in">Atsakė per %1$d ms</string>

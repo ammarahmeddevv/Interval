@@ -3648,6 +3648,15 @@
     <string name="web_letterboxd_import_choose">Chọn tệp ZIP</string>
     <string name="web_letterboxd_import_received">Đã nhận. TV đang thêm phim.</string>
     <string name="web_letterboxd_import_error">Đây không phải tệp ZIP xuất từ Letterboxd.</string>
+    <string name="interval_favourite_add">Thêm vào yêu thích</string>
+    <string name="interval_favourite_remove">Xóa khỏi yêu thích</string>
+    <string name="interval_favourite_added">Đã thêm vào yêu thích</string>
+    <string name="interval_favourite_removed">Đã xóa khỏi yêu thích</string>
+    <string name="interval_favourite_full_films">Bạn đã có bốn phim yêu thích. Hãy bỏ một phim trước.</string>
+    <string name="interval_favourite_full_shows">Bạn đã có bốn chương trình yêu thích. Hãy bỏ một cái trước.</string>
+    <string name="interval_journal_favourite_films">Phim yêu thích</string>
+    <string name="interval_journal_favourite_shows">Chương trình yêu thích</string>
+    <string name="interval_journal_favourites_empty">Nhấn ♥ trên phim hoặc chương trình để ghim ở đây. Mỗi loại bốn.</string>
     <string name="interval_nav_movies">Phim</string>
     <string name="interval_nav_shows">Chương trình</string>
     <string name="interval_addon_answered_in">Phản hồi trong %1$d ms</string>

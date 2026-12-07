@@ -1816,6 +1816,15 @@
     <string name="web_letterboxd_import_choose">Välj ZIP-fil</string>
     <string name="web_letterboxd_import_received">Mottaget. Tv:n lägger till filmerna nu.</string>
     <string name="web_letterboxd_import_error">Det är ingen Letterboxd-export-ZIP.</string>
+    <string name="interval_favourite_add">Lägg till i favoriter</string>
+    <string name="interval_favourite_remove">Ta bort från favoriter</string>
+    <string name="interval_favourite_added">Tillagd i favoriter</string>
+    <string name="interval_favourite_removed">Borttagen från favoriter</string>
+    <string name="interval_favourite_full_films">Du har redan fyra favoritfilmer. Ta bort en först.</string>
+    <string name="interval_favourite_full_shows">Du har redan fyra favoritserier. Ta bort en först.</string>
+    <string name="interval_journal_favourite_films">Favoritfilmer</string>
+    <string name="interval_journal_favourite_shows">Favoritserier</string>
+    <string name="interval_journal_favourites_empty">Tryck på ♥ på en film eller serie för att fästa den här. Fyra av varje.</string>
     <string name="interval_nav_movies">Filmer</string>
     <string name="interval_nav_shows">Serier</string>
     <string name="interval_addon_answered_in">Svarade på %1$d ms</string>

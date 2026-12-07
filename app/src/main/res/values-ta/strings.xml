@@ -2310,6 +2310,15 @@
     <string name="web_letterboxd_import_choose">ZIP கோப்பைத் தேர்ந்தெடு</string>
     <string name="web_letterboxd_import_received">பெறப்பட்டது. டிவி இப்போது படங்களைச் சேர்க்கிறது.</string>
     <string name="web_letterboxd_import_error">இது Letterboxd ஏற்றுமதி ZIP அல்ல.</string>
+    <string name="interval_favourite_add">பிடித்தவையில் சேர்</string>
+    <string name="interval_favourite_remove">பிடித்தவையிலிருந்து நீக்கு</string>
+    <string name="interval_favourite_added">பிடித்தவையில் சேர்க்கப்பட்டது</string>
+    <string name="interval_favourite_removed">பிடித்தவையிலிருந்து நீக்கப்பட்டது</string>
+    <string name="interval_favourite_full_films">ஏற்கெனவே நான்கு பிடித்த படங்கள் உள்ளன. முதலில் ஒன்றை நீக்குங்கள்.</string>
+    <string name="interval_favourite_full_shows">ஏற்கெனவே நான்கு பிடித்த தொடர்கள் உள்ளன. முதலில் ஒன்றை நீக்குங்கள்.</string>
+    <string name="interval_journal_favourite_films">பிடித்த படங்கள்</string>
+    <string name="interval_journal_favourite_shows">பிடித்த தொடர்கள்</string>
+    <string name="interval_journal_favourites_empty">ஒரு படம் அல்லது தொடரில் ♥ அழுத்தி இங்கே பொருத்துங்கள். ஒவ்வொன்றிலும் நான்கு.</string>
     <string name="interval_nav_movies">திரைப்படங்கள்</string>
     <string name="interval_nav_shows">தொடர்கள்</string>
     <string name="interval_addon_answered_in">%1$d ms-இல் பதிலளித்தது</string>

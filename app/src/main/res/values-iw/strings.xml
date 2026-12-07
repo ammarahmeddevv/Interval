@@ -3642,6 +3642,15 @@
     <string name="web_letterboxd_import_choose">בחירת קובץ ZIP</string>
     <string name="web_letterboxd_import_received">התקבל. הטלוויזיה מוסיפה עכשיו את הסרטים.</string>
     <string name="web_letterboxd_import_error">זה לא קובץ ZIP של ייצוא מ-Letterboxd.</string>
+    <string name="interval_favourite_add">הוספה למועדפים</string>
+    <string name="interval_favourite_remove">הסרה מהמועדפים</string>
+    <string name="interval_favourite_added">נוסף למועדפים</string>
+    <string name="interval_favourite_removed">הוסר מהמועדפים</string>
+    <string name="interval_favourite_full_films">כבר יש לך ארבעה סרטים מועדפים. הסירו אחד קודם.</string>
+    <string name="interval_favourite_full_shows">כבר יש לך ארבע סדרות מועדפות. הסירו אחת קודם.</string>
+    <string name="interval_journal_favourite_films">סרטים מועדפים</string>
+    <string name="interval_journal_favourite_shows">סדרות מועדפות</string>
+    <string name="interval_journal_favourites_empty">לחצו ♥ על סרט או סדרה כדי להצמיד אותם כאן. ארבעה מכל סוג.</string>
     <string name="interval_nav_movies">סרטים</string>
     <string name="interval_nav_shows">סדרות</string>
     <string name="interval_addon_answered_in">ענה תוך %1$d ms</string>

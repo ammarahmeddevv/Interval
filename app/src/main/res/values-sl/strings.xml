@@ -2225,6 +2225,15 @@
     <string name="web_letterboxd_import_choose">Izberi datoteko ZIP</string>
     <string name="web_letterboxd_import_received">Prejeto. Televizor zdaj dodaja filme.</string>
     <string name="web_letterboxd_import_error">To ni izvozni ZIP iz Letterboxda.</string>
+    <string name="interval_favourite_add">Dodaj med priljubljene</string>
+    <string name="interval_favourite_remove">Odstrani iz priljubljenih</string>
+    <string name="interval_favourite_added">Dodano med priljubljene</string>
+    <string name="interval_favourite_removed">Odstranjeno iz priljubljenih</string>
+    <string name="interval_favourite_full_films">Že imate štiri priljubljene filme. Najprej odstranite enega.</string>
+    <string name="interval_favourite_full_shows">Že imate štiri priljubljene serije. Najprej odstranite eno.</string>
+    <string name="interval_journal_favourite_films">Priljubljeni filmi</string>
+    <string name="interval_journal_favourite_shows">Priljubljene serije</string>
+    <string name="interval_journal_favourites_empty">Pritisnite ♥ na filmu ali seriji, da ga pripnete sem. Po štiri.</string>
     <string name="interval_nav_movies">Filmi</string>
     <string name="interval_nav_shows">Serije</string>
     <string name="interval_addon_answered_in">Odgovor v %1$d ms</string>

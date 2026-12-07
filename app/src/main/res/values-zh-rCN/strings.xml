@@ -3280,6 +3280,15 @@
     <string name="web_letterboxd_import_choose">选择 ZIP 文件</string>
     <string name="web_letterboxd_import_received">已收到。电视正在添加电影。</string>
     <string name="web_letterboxd_import_error">这不是 Letterboxd 导出的 ZIP 文件。</string>
+    <string name="interval_favourite_add">加入最爱</string>
+    <string name="interval_favourite_remove">从最爱中移除</string>
+    <string name="interval_favourite_added">已加入最爱</string>
+    <string name="interval_favourite_removed">已从最爱中移除</string>
+    <string name="interval_favourite_full_films">你已有四部最爱电影。请先移除一部。</string>
+    <string name="interval_favourite_full_shows">你已有四部最爱剧集。请先移除一部。</string>
+    <string name="interval_journal_favourite_films">最爱电影</string>
+    <string name="interval_journal_favourite_shows">最爱剧集</string>
+    <string name="interval_journal_favourites_empty">在电影或剧集上按 ♥ 即可固定在这里。每类四部。</string>
     <string name="interval_nav_movies">电影</string>
     <string name="interval_nav_shows">剧集</string>
     <string name="interval_addon_answered_in">%1$d 毫秒内响应</string>

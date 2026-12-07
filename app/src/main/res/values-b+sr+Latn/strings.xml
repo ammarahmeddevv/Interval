@@ -3219,6 +3219,15 @@
     <string name="web_letterboxd_import_choose">Izaberi ZIP datoteku</string>
     <string name="web_letterboxd_import_received">Primljeno. TV sada dodaje filmove.</string>
     <string name="web_letterboxd_import_error">To nije Letterboxd ZIP izvoz.</string>
+    <string name="interval_favourite_add">Dodaj u omiljene</string>
+    <string name="interval_favourite_remove">Ukloni iz omiljenih</string>
+    <string name="interval_favourite_added">Dodato u omiljene</string>
+    <string name="interval_favourite_removed">Uklonjeno iz omiljenih</string>
+    <string name="interval_favourite_full_films">Već imaš četiri omiljena filma. Prvo ukloni jedan.</string>
+    <string name="interval_favourite_full_shows">Već imaš četiri omiljene serije. Prvo ukloni jednu.</string>
+    <string name="interval_journal_favourite_films">Omiljeni filmovi</string>
+    <string name="interval_journal_favourite_shows">Omiljene serije</string>
+    <string name="interval_journal_favourites_empty">Pritisni ♥ na filmu ili seriji da ga zakačiš ovde. Po četiri od svakog.</string>
     <string name="interval_nav_movies">Filmovi</string>
     <string name="interval_nav_shows">Serije</string>
     <string name="interval_addon_answered_in">Odgovorio za %1$d ms</string>

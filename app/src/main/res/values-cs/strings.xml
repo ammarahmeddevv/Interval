@@ -2886,6 +2886,15 @@
     <string name="web_letterboxd_import_choose">Vybrat soubor ZIP</string>
     <string name="web_letterboxd_import_received">Přijato. Televize teď filmy přidává.</string>
     <string name="web_letterboxd_import_error">Toto není exportní ZIP z Letterboxd.</string>
+    <string name="interval_favourite_add">Přidat do oblíbených</string>
+    <string name="interval_favourite_remove">Odebrat z oblíbených</string>
+    <string name="interval_favourite_added">Přidáno do oblíbených</string>
+    <string name="interval_favourite_removed">Odebráno z oblíbených</string>
+    <string name="interval_favourite_full_films">Už máte čtyři oblíbené filmy. Nejdřív jeden odeberte.</string>
+    <string name="interval_favourite_full_shows">Už máte čtyři oblíbené seriály. Nejdřív jeden odeberte.</string>
+    <string name="interval_journal_favourite_films">Oblíbené filmy</string>
+    <string name="interval_journal_favourite_shows">Oblíbené seriály</string>
+    <string name="interval_journal_favourites_empty">Stiskněte ♥ u filmu nebo seriálu a připněte ho sem. Od každého čtyři.</string>
     <string name="interval_nav_movies">Filmy</string>
     <string name="interval_nav_shows">Seriály</string>
     <string name="interval_addon_answered_in">Odpověď za %1$d ms</string>

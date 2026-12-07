@@ -3650,6 +3650,15 @@
     <string name="web_letterboxd_import_choose">ZIP dosyası seç</string>
     <string name="web_letterboxd_import_received">Alındı. TV filmleri şimdi ekliyor.</string>
     <string name="web_letterboxd_import_error">Bu bir Letterboxd dışa aktarma ZIP\'i değil.</string>
+    <string name="interval_favourite_add">Favorilere ekle</string>
+    <string name="interval_favourite_remove">Favorilerden çıkar</string>
+    <string name="interval_favourite_added">Favorilere eklendi</string>
+    <string name="interval_favourite_removed">Favorilerden çıkarıldı</string>
+    <string name="interval_favourite_full_films">Zaten dört favori filmin var. Önce birini çıkar.</string>
+    <string name="interval_favourite_full_shows">Zaten dört favori dizin var. Önce birini çıkar.</string>
+    <string name="interval_journal_favourite_films">Favori filmler</string>
+    <string name="interval_journal_favourite_shows">Favori diziler</string>
+    <string name="interval_journal_favourites_empty">Bir film veya dizide ♥ tuşuna basarak buraya sabitle. Her birinden dört.</string>
     <string name="interval_nav_movies">Filmler</string>
     <string name="interval_nav_shows">Diziler</string>
     <string name="interval_addon_answered_in">%1$d ms içinde yanıt verdi</string>

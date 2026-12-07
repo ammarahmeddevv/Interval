@@ -3275,6 +3275,15 @@
     <string name="web_letterboxd_import_choose">ZIP ফাইল বেছে নিন</string>
     <string name="web_letterboxd_import_received">পাওয়া গেছে। আপনার টিভি এখন ফিল্মগুলো যোগ করছে।</string>
     <string name="web_letterboxd_import_error">এটি Letterboxd-এর এক্সপোর্ট ZIP নয়।</string>
+    <string name="interval_favourite_add">প্রিয়তে যোগ করুন</string>
+    <string name="interval_favourite_remove">প্রিয় থেকে সরান</string>
+    <string name="interval_favourite_added">প্রিয়তে যোগ হয়েছে</string>
+    <string name="interval_favourite_removed">প্রিয় থেকে সরানো হয়েছে</string>
+    <string name="interval_favourite_full_films">আপনার ইতিমধ্যে চারটি প্রিয় ফিল্ম আছে। আগে একটি সরান।</string>
+    <string name="interval_favourite_full_shows">আপনার ইতিমধ্যে চারটি প্রিয় শো আছে। আগে একটি সরান।</string>
+    <string name="interval_journal_favourite_films">প্রিয় ফিল্ম</string>
+    <string name="interval_journal_favourite_shows">প্রিয় শো</string>
+    <string name="interval_journal_favourites_empty">কোনো ফিল্ম বা শোতে ♥ চাপুন, এখানে রাখতে। প্রতিটির চারটি।</string>
     <string name="interval_nav_movies">সিনেমা</string>
     <string name="interval_nav_shows">সিরিজ</string>
     <string name="interval_addon_answered_in">%1$d ms-এ সাড়া দিয়েছে</string>

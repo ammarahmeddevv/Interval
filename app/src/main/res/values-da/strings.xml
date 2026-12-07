@@ -2751,6 +2751,15 @@
     <string name="web_letterboxd_import_choose">Vælg ZIP-fil</string>
     <string name="web_letterboxd_import_received">Modtaget. Dit tv tilføjer filmene nu.</string>
     <string name="web_letterboxd_import_error">Det er ikke en Letterboxd-eksport-ZIP.</string>
+    <string name="interval_favourite_add">Føj til favoritter</string>
+    <string name="interval_favourite_remove">Fjern fra favoritter</string>
+    <string name="interval_favourite_added">Føjet til favoritter</string>
+    <string name="interval_favourite_removed">Fjernet fra favoritter</string>
+    <string name="interval_favourite_full_films">Du har allerede fire favoritfilm. Fjern en først.</string>
+    <string name="interval_favourite_full_shows">Du har allerede fire favoritserier. Fjern en først.</string>
+    <string name="interval_journal_favourite_films">Favoritfilm</string>
+    <string name="interval_journal_favourite_shows">Favoritserier</string>
+    <string name="interval_journal_favourites_empty">Tryk på ♥ på en film eller serie for at fastgøre den her. Fire af hver.</string>
     <string name="interval_nav_movies">Film</string>
     <string name="interval_nav_shows">Serier</string>
     <string name="interval_addon_answered_in">Svarede på %1$d ms</string>

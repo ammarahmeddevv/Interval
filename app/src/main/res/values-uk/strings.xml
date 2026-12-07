@@ -2783,6 +2783,15 @@
     <string name="web_letterboxd_import_choose">Вибрати ZIP-файл</string>
     <string name="web_letterboxd_import_received">Отримано. Телевізор додає фільми.</string>
     <string name="web_letterboxd_import_error">Це не ZIP експорту Letterboxd.</string>
+    <string name="interval_favourite_add">Додати до улюбленого</string>
+    <string name="interval_favourite_remove">Прибрати з улюбленого</string>
+    <string name="interval_favourite_added">Додано до улюбленого</string>
+    <string name="interval_favourite_removed">Прибрано з улюбленого</string>
+    <string name="interval_favourite_full_films">У вас уже чотири улюблені фільми. Спершу приберіть один.</string>
+    <string name="interval_favourite_full_shows">У вас уже чотири улюблені серіали. Спершу приберіть один.</string>
+    <string name="interval_journal_favourite_films">Улюблені фільми</string>
+    <string name="interval_journal_favourite_shows">Улюблені серіали</string>
+    <string name="interval_journal_favourites_empty">Натисніть ♥ на фільмі чи серіалі, щоб закріпити його тут. По чотири.</string>
     <string name="interval_nav_movies">Фільми</string>
     <string name="interval_nav_shows">Серіали</string>
     <string name="interval_addon_answered_in">Відповідь за %1$d мс</string>

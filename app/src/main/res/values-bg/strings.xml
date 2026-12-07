@@ -3454,6 +3454,15 @@
     <string name="web_letterboxd_import_choose">Избор на ZIP файл</string>
     <string name="web_letterboxd_import_received">Получено. Телевизорът добавя филмите.</string>
     <string name="web_letterboxd_import_error">Това не е ZIP експорт от Letterboxd.</string>
+    <string name="interval_favourite_add">Добави в любими</string>
+    <string name="interval_favourite_remove">Премахни от любими</string>
+    <string name="interval_favourite_added">Добавено в любими</string>
+    <string name="interval_favourite_removed">Премахнато от любими</string>
+    <string name="interval_favourite_full_films">Вече имате четири любими филма. Първо премахнете един.</string>
+    <string name="interval_favourite_full_shows">Вече имате четири любими сериала. Първо премахнете един.</string>
+    <string name="interval_journal_favourite_films">Любими филми</string>
+    <string name="interval_journal_favourite_shows">Любими сериали</string>
+    <string name="interval_journal_favourites_empty">Натиснете ♥ на филм или сериал, за да го закачите тук. По четири от всеки.</string>
     <string name="interval_nav_movies">Филми</string>
     <string name="interval_nav_shows">Сериали</string>
     <string name="interval_addon_answered_in">Отговори за %1$d ms</string>

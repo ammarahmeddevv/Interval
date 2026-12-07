@@ -41,6 +41,7 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import coil3.compose.AsyncImage
 import com.nuvio.tv.R
+import com.nuvio.tv.data.local.Favourite
 import com.nuvio.tv.ui.components.LightweightCard
 import com.nuvio.tv.ui.screens.addon.QrCodeOverlay
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -69,6 +70,7 @@ fun JournalScreen(
     val journal by viewModel.journal.collectAsState()
     val export by viewModel.export.collectAsState()
     val import by viewModel.import.collectAsState()
+    val favourites by viewModel.favourites.collectAsState()
     var tab by rememberSaveable { mutableStateOf(JournalTab.Diary) }
     val tabFocus = remember { FocusRequester() }
     // Like Library: the page takes focus once it has loaded, which also closes the top bar.
@@ -117,7 +119,10 @@ fun JournalScreen(
             JournalTab.Diary -> diary(loaded.diary, onNavigateToDetail)
             JournalTab.Ratings -> ratings(loaded, onNavigateToDetail)
             JournalTab.ToRate -> toRate(loaded.toRate, onNavigateToDetail)
-            JournalTab.Stats -> item { Stats(loaded.stats) }
+            JournalTab.Stats -> {
+                favourites(favourites, onNavigateToDetail)
+                item { Stats(loaded.stats) }
+            }
         }
     }
     export?.let { state ->
@@ -167,6 +172,27 @@ private fun LazyListScope.diary(diary: List<DiaryEntry>, onOpen: (String, String
                 ).joinToString("   "),
                 rating = entry.rating,
                 onClick = { onOpen(entry.contentId, entry.contentType, null) }
+            )
+        }
+    }
+}
+
+private fun LazyListScope.favourites(favourites: List<Favourite>, onOpen: (String, String, String?) -> Unit) {
+    if (favourites.isEmpty()) {
+        item { Empty(stringResource(R.string.interval_journal_favourites_empty)) }
+        return
+    }
+    for ((isShow, group) in favourites.groupBy { it.isShow }.toSortedMap()) {
+        item(key = "fav-heading:$isShow") {
+            Heading(stringResource(if (isShow) R.string.interval_journal_favourite_shows else R.string.interval_journal_favourite_films))
+        }
+        items(group, key = { "fav:${it.contentId}" }) { favourite ->
+            JournalRow(
+                poster = favourite.poster,
+                title = favourite.title,
+                detail = favourite.year.orEmpty(),
+                rating = null,
+                onClick = { onOpen(favourite.contentId, favourite.contentType, null) }
             )
         }
     }

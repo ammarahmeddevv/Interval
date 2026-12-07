@@ -3697,6 +3697,15 @@
     <string name="web_letterboxd_import_choose">اختر ملف ZIP</string>
     <string name="web_letterboxd_import_received">تم الاستلام. يضيف التلفاز الأفلام الآن.</string>
     <string name="web_letterboxd_import_error">هذا ليس ملف تصدير ZIP من Letterboxd.</string>
+    <string name="interval_favourite_add">أضف إلى المفضلة</string>
+    <string name="interval_favourite_remove">أزل من المفضلة</string>
+    <string name="interval_favourite_added">أُضيف إلى المفضلة</string>
+    <string name="interval_favourite_removed">أُزيل من المفضلة</string>
+    <string name="interval_favourite_full_films">لديك أربعة أفلام مفضلة بالفعل. أزل واحدًا أولًا.</string>
+    <string name="interval_favourite_full_shows">لديك أربعة مسلسلات مفضلة بالفعل. أزل واحدًا أولًا.</string>
+    <string name="interval_journal_favourite_films">الأفلام المفضلة</string>
+    <string name="interval_journal_favourite_shows">المسلسلات المفضلة</string>
+    <string name="interval_journal_favourites_empty">اضغط ♥ على فيلم أو مسلسل لتثبيته هنا. أربعة من كل نوع.</string>
     <string name="interval_nav_movies">أفلام</string>
     <string name="interval_nav_shows">مسلسلات</string>
     <string name="interval_addon_answered_in">استجاب خلال %1$d مللي ثانية</string>

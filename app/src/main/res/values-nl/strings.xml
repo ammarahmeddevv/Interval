@@ -3623,6 +3623,15 @@
     <string name="web_letterboxd_import_choose">ZIP-bestand kiezen</string>
     <string name="web_letterboxd_import_received">Ontvangen. Je tv voegt de films nu toe.</string>
     <string name="web_letterboxd_import_error">Dat is geen Letterboxd-export-ZIP.</string>
+    <string name="interval_favourite_add">Toevoegen aan favorieten</string>
+    <string name="interval_favourite_remove">Verwijderen uit favorieten</string>
+    <string name="interval_favourite_added">Toegevoegd aan favorieten</string>
+    <string name="interval_favourite_removed">Verwijderd uit favorieten</string>
+    <string name="interval_favourite_full_films">Je hebt al vier favoriete films. Verwijder er eerst een.</string>
+    <string name="interval_favourite_full_shows">Je hebt al vier favoriete series. Verwijder er eerst een.</string>
+    <string name="interval_journal_favourite_films">Favoriete films</string>
+    <string name="interval_journal_favourite_shows">Favoriete series</string>
+    <string name="interval_journal_favourites_empty">Druk op ♥ bij een film of serie om die hier vast te zetten. Vier van elk.</string>
     <string name="interval_nav_movies">Films</string>
     <string name="interval_nav_shows">Series</string>
     <string name="interval_addon_answered_in">Antwoord in %1$d ms</string>

@@ -2942,6 +2942,15 @@
     <string name="web_letterboxd_import_choose">Zgjidh skedarin ZIP</string>
     <string name="web_letterboxd_import_received">U mor. Televizori po shton filmat tani.</string>
     <string name="web_letterboxd_import_error">Ky nuk është ZIP eksporti i Letterboxd.</string>
+    <string name="interval_favourite_add">Shto te të preferuarat</string>
+    <string name="interval_favourite_remove">Hiq nga të preferuarat</string>
+    <string name="interval_favourite_added">U shtua te të preferuarat</string>
+    <string name="interval_favourite_removed">U hoq nga të preferuarat</string>
+    <string name="interval_favourite_full_films">Ke tashmë katër filma të preferuar. Hiq njërin më parë.</string>
+    <string name="interval_favourite_full_shows">Ke tashmë katër seriale të preferuara. Hiq njërin më parë.</string>
+    <string name="interval_journal_favourite_films">Filmat e preferuar</string>
+    <string name="interval_journal_favourite_shows">Serialet e preferuara</string>
+    <string name="interval_journal_favourites_empty">Shtyp ♥ te një film ose serial për ta fiksuar këtu. Katër nga secili.</string>
     <string name="interval_nav_movies">Filma</string>
     <string name="interval_nav_shows">Seriale</string>
     <string name="interval_addon_answered_in">U përgjigj në %1$d ms</string>

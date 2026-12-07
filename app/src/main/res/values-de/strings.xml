@@ -2323,6 +2323,15 @@
     <string name="web_letterboxd_import_choose">ZIP-Datei wählen</string>
     <string name="web_letterboxd_import_received">Empfangen. Dein Fernseher fügt die Filme jetzt hinzu.</string>
     <string name="web_letterboxd_import_error">Das ist keine Letterboxd-Export-ZIP.</string>
+    <string name="interval_favourite_add">Zu Favoriten hinzufügen</string>
+    <string name="interval_favourite_remove">Aus Favoriten entfernen</string>
+    <string name="interval_favourite_added">Zu Favoriten hinzugefügt</string>
+    <string name="interval_favourite_removed">Aus Favoriten entfernt</string>
+    <string name="interval_favourite_full_films">Du hast schon vier Lieblingsfilme. Entferne zuerst einen.</string>
+    <string name="interval_favourite_full_shows">Du hast schon vier Lieblingsserien. Entferne zuerst eine.</string>
+    <string name="interval_journal_favourite_films">Lieblingsfilme</string>
+    <string name="interval_journal_favourite_shows">Lieblingsserien</string>
+    <string name="interval_journal_favourites_empty">Drücke ♥ bei einem Film oder einer Serie, um sie hier anzuheften. Je vier.</string>
     <string name="interval_nav_movies">Filme</string>
     <string name="interval_nav_shows">Serien</string>
     <string name="interval_addon_answered_in">Antwort in %1$d ms</string>

@@ -3633,6 +3633,15 @@
     <string name="web_letterboxd_import_choose">Alege fișierul ZIP</string>
     <string name="web_letterboxd_import_received">Primit. Televizorul adaugă acum filmele.</string>
     <string name="web_letterboxd_import_error">Acesta nu este un ZIP de export Letterboxd.</string>
+    <string name="interval_favourite_add">Adaugă la favorite</string>
+    <string name="interval_favourite_remove">Elimină din favorite</string>
+    <string name="interval_favourite_added">Adăugat la favorite</string>
+    <string name="interval_favourite_removed">Eliminat din favorite</string>
+    <string name="interval_favourite_full_films">Ai deja patru filme favorite. Elimină unul mai întâi.</string>
+    <string name="interval_favourite_full_shows">Ai deja patru seriale favorite. Elimină unul mai întâi.</string>
+    <string name="interval_journal_favourite_films">Filme favorite</string>
+    <string name="interval_journal_favourite_shows">Seriale favorite</string>
+    <string name="interval_journal_favourites_empty">Apasă ♥ pe un film sau serial ca să-l fixezi aici. Câte patru.</string>
     <string name="interval_nav_movies">Filme</string>
     <string name="interval_nav_shows">Seriale</string>
     <string name="interval_addon_answered_in">A răspuns în %1$d ms</string>

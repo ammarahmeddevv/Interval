@@ -1049,6 +1049,15 @@
     <string name="web_letterboxd_import_choose">ZIP फ़ाइल चुनें</string>
     <string name="web_letterboxd_import_received">मिल गया। आपका टीवी अब फ़िल्में जोड़ रहा है।</string>
     <string name="web_letterboxd_import_error">यह Letterboxd की एक्सपोर्ट ZIP नहीं है।</string>
+    <string name="interval_favourite_add">पसंदीदा में जोड़ें</string>
+    <string name="interval_favourite_remove">पसंदीदा से हटाएँ</string>
+    <string name="interval_favourite_added">पसंदीदा में जोड़ा गया</string>
+    <string name="interval_favourite_removed">पसंदीदा से हटाया गया</string>
+    <string name="interval_favourite_full_films">आपकी पहले से चार पसंदीदा फ़िल्में हैं। पहले एक हटाएँ।</string>
+    <string name="interval_favourite_full_shows">आपके पहले से चार पसंदीदा शो हैं। पहले एक हटाएँ।</string>
+    <string name="interval_journal_favourite_films">पसंदीदा फ़िल्में</string>
+    <string name="interval_journal_favourite_shows">पसंदीदा शो</string>
+    <string name="interval_journal_favourites_empty">किसी फ़िल्म या शो पर ♥ दबाकर उसे यहाँ पिन करें। हर एक के चार।</string>
     <string name="interval_nav_movies">फ़िल्में</string>
     <string name="interval_nav_shows">शो</string>
     <string name="interval_addon_answered_in">%1$d ms में जवाब दिया</string>

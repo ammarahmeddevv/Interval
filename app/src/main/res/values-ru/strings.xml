@@ -3166,6 +3166,15 @@
     <string name="web_letterboxd_import_choose">Выбрать ZIP-файл</string>
     <string name="web_letterboxd_import_received">Получено. Телевизор добавляет фильмы.</string>
     <string name="web_letterboxd_import_error">Это не ZIP экспорта Letterboxd.</string>
+    <string name="interval_favourite_add">Добавить в избранное</string>
+    <string name="interval_favourite_remove">Убрать из избранного</string>
+    <string name="interval_favourite_added">Добавлено в избранное</string>
+    <string name="interval_favourite_removed">Убрано из избранного</string>
+    <string name="interval_favourite_full_films">У вас уже четыре любимых фильма. Сначала уберите один.</string>
+    <string name="interval_favourite_full_shows">У вас уже четыре любимых сериала. Сначала уберите один.</string>
+    <string name="interval_journal_favourite_films">Любимые фильмы</string>
+    <string name="interval_journal_favourite_shows">Любимые сериалы</string>
+    <string name="interval_journal_favourites_empty">Нажмите ♥ на фильме или сериале, чтобы закрепить его здесь. По четыре.</string>
     <string name="interval_nav_movies">Фильмы</string>
     <string name="interval_nav_shows">Сериалы</string>
     <string name="interval_addon_answered_in">Ответ за %1$d мс</string>

@@ -339,6 +339,8 @@ fun HeroContentSection(
                             )
                         }
 
+                        FavouriteButton(meta = meta, onFocused = onHeroActionFocused)
+
                         if (trailerAvailable) {
                             ActionIconButtonPainter(
                                 painter = trailerPainter,
@@ -573,7 +575,7 @@ private fun ActionIconButtonPainter(
 
 @OptIn(ExperimentalTvMaterial3Api::class, ExperimentalComposeUiApi::class)
 @Composable
-private fun ActionIconButton(
+internal fun ActionIconButton(
     icon: androidx.compose.ui.graphics.vector.ImageVector? = null,
     painter: Painter? = null,
     contentDescription: String,

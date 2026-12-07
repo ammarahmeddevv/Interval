@@ -3613,6 +3613,15 @@
     <string name="web_letterboxd_import_choose">ZIP fájl kiválasztása</string>
     <string name="web_letterboxd_import_received">Megérkezett. A tévé most adja hozzá a filmeket.</string>
     <string name="web_letterboxd_import_error">Ez nem Letterboxd export ZIP.</string>
+    <string name="interval_favourite_add">Hozzáadás a kedvencekhez</string>
+    <string name="interval_favourite_remove">Eltávolítás a kedvencek közül</string>
+    <string name="interval_favourite_added">Hozzáadva a kedvencekhez</string>
+    <string name="interval_favourite_removed">Eltávolítva a kedvencek közül</string>
+    <string name="interval_favourite_full_films">Már négy kedvenc filmed van. Előbb távolíts el egyet.</string>
+    <string name="interval_favourite_full_shows">Már négy kedvenc sorozatod van. Előbb távolíts el egyet.</string>
+    <string name="interval_journal_favourite_films">Kedvenc filmek</string>
+    <string name="interval_journal_favourite_shows">Kedvenc sorozatok</string>
+    <string name="interval_journal_favourites_empty">Nyomd meg a ♥ gombot egy filmen vagy sorozaton, hogy ide kitűzd. Mindből négy.</string>
     <string name="interval_nav_movies">Filmek</string>
     <string name="interval_nav_shows">Sorozatok</string>
     <string name="interval_addon_answered_in">Válaszidő: %1$d ms</string>
