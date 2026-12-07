@@ -1060,6 +1060,8 @@
     <string name="interval_journal_favourites_empty">किसी फ़िल्म या शो पर ♥ दबाकर उसे यहाँ पिन करें। हर एक के चार।</string>
     <string name="interval_home_from_watchlist">आपकी वॉचलिस्ट से</string>
     <string name="interval_home_because_you_gave">क्योंकि आपने %1$s को %2$s★ दिए</string>
+    <string name="interval_history_watched">आपने इसे %1$s को देखा</string>
+    <string name="interval_history_episodes">देखे गए एपिसोड: %1$d, आख़िरी %2$s को</string>
     <string name="interval_nav_movies">फ़िल्में</string>
     <string name="interval_nav_shows">शो</string>
     <string name="interval_addon_answered_in">%1$d ms में जवाब दिया</string>

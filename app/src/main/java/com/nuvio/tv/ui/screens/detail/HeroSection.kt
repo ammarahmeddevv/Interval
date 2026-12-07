@@ -400,6 +400,8 @@ fun HeroContentSection(
                         tmdbRating = tmdbRating,
                         yearInCredit = creditLine != null && creditYear != null
                     )
+
+                    TitleHistoryLine(meta = meta)
                 }
             }
         }

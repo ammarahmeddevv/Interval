@@ -3291,6 +3291,8 @@
     <string name="interval_journal_favourites_empty">在电影或剧集上按 ♥ 即可固定在这里。每类四部。</string>
     <string name="interval_home_from_watchlist">来自你的待看清单</string>
     <string name="interval_home_because_you_gave">因为你给了《%1$s》%2$s★</string>
+    <string name="interval_history_watched">你于 %1$s 看过</string>
+    <string name="interval_history_episodes">已看 %1$d 集，最近一次是 %2$s</string>
     <string name="interval_nav_movies">电影</string>
     <string name="interval_nav_shows">剧集</string>
     <string name="interval_addon_answered_in">%1$d 毫秒内响应</string>

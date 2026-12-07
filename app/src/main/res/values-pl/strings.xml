@@ -3727,6 +3727,8 @@
     <string name="interval_journal_favourites_empty">Naciśnij ♥ przy filmie lub serialu, aby go tu przypiąć. Po cztery.</string>
     <string name="interval_home_from_watchlist">Z twojej listy do obejrzenia</string>
     <string name="interval_home_because_you_gave">Bo dałeś %1$s %2$s★</string>
+    <string name="interval_history_watched">Obejrzane %1$s</string>
+    <string name="interval_history_episodes">Obejrzane odcinki: %1$d, ostatni %2$s</string>
     <string name="interval_nav_movies">Filmy</string>
     <string name="interval_nav_shows">Seriale</string>
     <string name="interval_addon_answered_in">Odpowiedź w %1$d ms</string>

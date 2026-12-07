@@ -3501,6 +3501,8 @@
     <string name="interval_journal_favourites_empty">Aperte ♥ em um filme ou série para fixá-lo aqui. Quatro de cada.</string>
     <string name="interval_home_from_watchlist">Da sua lista para assistir</string>
     <string name="interval_home_because_you_gave">Porque você deu %2$s★ para %1$s</string>
+    <string name="interval_history_watched">Você assistiu em %1$s</string>
+    <string name="interval_history_episodes">Episódios assistidos: %1$d, o último em %2$s</string>
     <string name="interval_nav_movies">Filmes</string>
     <string name="interval_nav_shows">Séries</string>
     <string name="interval_addon_answered_in">Respondeu em %1$d ms</string>

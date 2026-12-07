@@ -2762,6 +2762,8 @@
     <string name="interval_journal_favourites_empty">Tryk på ♥ på en film eller serie for at fastgøre den her. Fire af hver.</string>
     <string name="interval_home_from_watchlist">Fra din se-liste</string>
     <string name="interval_home_because_you_gave">Fordi du gav %1$s %2$s★</string>
+    <string name="interval_history_watched">Du så den %1$s</string>
+    <string name="interval_history_episodes">Sete afsnit: %1$d, senest %2$s</string>
     <string name="interval_nav_movies">Film</string>
     <string name="interval_nav_shows">Serier</string>
     <string name="interval_addon_answered_in">Svarede på %1$d ms</string>

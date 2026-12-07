@@ -3541,6 +3541,8 @@
     <string name="interval_journal_favourites_empty">Tekan ♥ pada film atau serial untuk menyematkannya di sini. Masing-masing empat.</string>
     <string name="interval_home_from_watchlist">Dari daftar tontonanmu</string>
     <string name="interval_home_because_you_gave">Karena kamu memberi %1$s %2$s★</string>
+    <string name="interval_history_watched">Kamu menontonnya pada %1$s</string>
+    <string name="interval_history_episodes">Episode ditonton: %1$d, terakhir %2$s</string>
     <string name="interval_nav_movies">Film</string>
     <string name="interval_nav_shows">Serial</string>
     <string name="interval_addon_answered_in">Merespons dalam %1$d ms</string>

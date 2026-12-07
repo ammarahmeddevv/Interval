@@ -3673,6 +3673,8 @@
     <string name="interval_journal_favourites_empty">Stlačte ♥ pri filme alebo seriáli a pripnite ho sem. Od každého štyri.</string>
     <string name="interval_home_from_watchlist">Z tvojho zoznamu na pozretie</string>
     <string name="interval_home_because_you_gave">Pretože si dal %1$s %2$s★</string>
+    <string name="interval_history_watched">Videl si to %1$s</string>
+    <string name="interval_history_episodes">Pozreté diely: %1$d, naposledy %2$s</string>
     <string name="interval_nav_movies">Filmy</string>
     <string name="interval_nav_shows">Seriály</string>
     <string name="interval_addon_answered_in">Odpoveď za %1$d ms</string>

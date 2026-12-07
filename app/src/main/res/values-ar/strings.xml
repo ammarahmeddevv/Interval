@@ -3708,6 +3708,8 @@
     <string name="interval_journal_favourites_empty">اضغط ♥ على فيلم أو مسلسل لتثبيته هنا. أربعة من كل نوع.</string>
     <string name="interval_home_from_watchlist">من قائمة المشاهدة</string>
     <string name="interval_home_because_you_gave">لأنك منحت %1$s %2$s★</string>
+    <string name="interval_history_watched">شاهدته في %1$s</string>
+    <string name="interval_history_episodes">حلقات تمت مشاهدتها: %1$d، آخرها في %2$s</string>
     <string name="interval_nav_movies">أفلام</string>
     <string name="interval_nav_shows">مسلسلات</string>
     <string name="interval_addon_answered_in">استجاب خلال %1$d مللي ثانية</string>

@@ -2794,6 +2794,8 @@
     <string name="interval_journal_favourites_empty">Натисніть ♥ на фільмі чи серіалі, щоб закріпити його тут. По чотири.</string>
     <string name="interval_home_from_watchlist">Зі списку до перегляду</string>
     <string name="interval_home_because_you_gave">Бо ви поставили %1$s %2$s★</string>
+    <string name="interval_history_watched">Ви дивилися %1$s</string>
+    <string name="interval_history_episodes">Переглянуто серій: %1$d, остання %2$s</string>
     <string name="interval_nav_movies">Фільми</string>
     <string name="interval_nav_shows">Серіали</string>
     <string name="interval_addon_answered_in">Відповідь за %1$d мс</string>
