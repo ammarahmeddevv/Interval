@@ -180,7 +180,9 @@ Nuvio's model is kept (max 6, id 1 primary, PIN, per-profile DataStores). Each p
 If Letterboxd grants API access later, a real connection replaces the CSV path behind the same screen.
 
 ## 7. What stays out of the default UI
-Watch party, calendar (as a tab), media servers, usenet and the plugins UI stay in code but are reachable only in Advanced settings. The Nuvio account, Supabase sync, supporters and QR sign-in are removed from the UI and their network calls are disabled.
+Watch party, calendar (as a tab), media servers, usenet and the plugins UI stay in code but are reachable only in Advanced settings. Supporters stay out of the UI.
+
+**Decided 2026-12-09: the Nuvio account stays.** Its sign-in (QR) and sync are kept, because addons, Continue Watching, history and the library for every profile come through it. Without it each TV would need its addons added by hand.
 
 ## 8. Open items for the build plan
 - Whether the four-step onboarding needs a "household" (multi-profile) step up front or after first play.
