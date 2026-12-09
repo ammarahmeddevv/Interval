@@ -3611,6 +3611,10 @@ private const val META_LOAD_TIMEOUT_MS = 12_000L
 internal fun newlyWatchedEpisode(previous: Set<Pair<Int, Int>>?, current: Set<Pair<Int, Int>>): Pair<Int, Int>? =
     previous?.let { (current - it).singleOrNull() }
 
+/** True for the last listed episode of a regular season, so the season itself can be rated. */
+internal fun isSeasonFinale(videos: List<Video>, season: Int, episode: Int): Boolean =
+    season > 0 && videos.filter { it.season == season }.mapNotNull { it.episode }.maxOrNull() == episode
+
 /** True for the last regular episode of a show that has ended, so the show itself can be rated. */
 internal fun isSeriesFinale(status: String?, videos: List<Video>, season: Int, episode: Int): Boolean {
     val ended = status?.lowercase()?.let { "ended" in it || "cancel" in it } == true

@@ -82,7 +82,7 @@ class TrackingRatings @Inject constructor(
         require(rating == null || rating in 1..MAX)
         val saved = saveRating(media, rating)
         // Also to Letterboxd (films) or Serializd (shows) when connected; they get stars out of five.
-        if (saved && rating != null) {
+        if (saved && rating != null && !media.isWholeSeason) {
             runCatching { diary.get().rate(media.toSinkMedia(), rating / 2.0) }
         }
         saved
@@ -111,6 +111,8 @@ class TrackingRatings @Inject constructor(
         providersById.keys.filter { it in connected }.sortedBy { it.ordinal }
 
     private fun provider(media: TrackingMediaReference): TrackingRatingProvider? {
+        // No service takes a season's own rating, and a show-level call would overwrite the show's.
+        if (media.isWholeSeason) return null
         val source = source.value ?: return null
         if (!trackingProviders.isAuthenticated(source)) return null
         return providersById[source]?.takeIf { it.supports(media) }

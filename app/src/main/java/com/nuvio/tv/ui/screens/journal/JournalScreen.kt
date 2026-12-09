@@ -248,7 +248,10 @@ private fun LazyListScope.ratings(journal: Journal, rows: RowFocus, onOpen: (Str
             poster = rating.posterUrl,
             title = rating.title.orEmpty(),
             detail = listOfNotNull(
-                rating.episode?.let { stringResource(R.string.season_episode_format, rating.season ?: 0, it) },
+                rating.episode?.let {
+                    if (it == com.nuvio.tv.core.tracking.WHOLE_SEASON_EPISODE) stringResource(R.string.episodes_season, rating.season ?: 0)
+                    else stringResource(R.string.season_episode_format, rating.season ?: 0, it)
+                },
                 rating.ratedAt.date().format(dayFormat)
             ).joinToString("   "),
             rating = rating.value,

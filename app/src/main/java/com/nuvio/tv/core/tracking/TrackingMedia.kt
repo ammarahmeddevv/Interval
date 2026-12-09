@@ -50,6 +50,18 @@ data class TrackingCatalogReference(
     val videoId: String? = null
 )
 
+/**
+ * A whole season stands in as episode 0 of it. Season ratings stay on the TV (spec 4.10).
+ * shortcut: a real episode numbered 0 would read as its season; give seasons their own field if one turns up.
+ */
+const val WHOLE_SEASON_EPISODE = 0
+
+val TrackingMediaReference.isWholeSeason: Boolean
+    get() = episode?.number == WHOLE_SEASON_EPISODE
+
+fun TrackingMediaReference.wholeSeason(season: Int): TrackingMediaReference =
+    copy(episode = TrackingEpisode(season = season, number = WHOLE_SEASON_EPISODE))
+
 data class TrackingMediaReference(
     val kind: TrackingMediaKind,
     val title: String? = null,

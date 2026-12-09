@@ -50,4 +50,33 @@ class TrackingRatingsLocalFallbackTest {
         assertNotEquals(localRatingKey(film.copy(kind = TrackingMediaKind.SHOW)), localRatingKey(episode))
         assertTrue(localRatingKey(episode).endsWith(":2:5"))
     }
+
+    @Test
+    fun `a season rates apart from its show and episodes, on the TV only, and skips the diary`() = runTest {
+        val show = film.copy(kind = TrackingMediaKind.SHOW)
+        val season = show.wholeSeason(2)
+        assertTrue(season.isWholeSeason)
+        assertNotEquals(localRatingKey(show), localRatingKey(season))
+        assertNotEquals(localRatingKey(show.copy(episode = TrackingEpisode(season = 2, number = 1))), localRatingKey(season))
+
+        val provider = mockk<TrackingRatingProvider>(relaxed = true) {
+            every { providerId } returns TrackingProviderId.TRAKT
+            every { supports(any()) } returns true
+        }
+        val diary = mockk<com.nuvio.tv.core.tracking.sink.DiaryService>(relaxed = true)
+        val local = mockk<LocalRatingsStore>(relaxed = true) { every { ratings } returns MutableStateFlow(emptyMap()) }
+        val subject = TrackingRatings(
+            providers = setOf(provider),
+            trackingProviders = mockk(relaxed = true) { every { isAuthenticated(any()) } returns true },
+            settings = mockk<TraktSettingsDataStore> { every { ratingSource } returns MutableStateFlow(TrackingProviderId.TRAKT) },
+            profiles = mockk<ProfileManager> { every { activeProfileId } returns MutableStateFlow(1) },
+            local = local,
+            diary = { diary }
+        )
+        assertTrue(subject.current(season).isLocal)
+        assertTrue(subject.rate(season, 8))
+        coVerify { local.rate(season, 8, any()) }
+        coVerify(exactly = 0) { provider.rate(any(), any(), any()) }
+        coVerify(exactly = 0) { diary.rate(any(), any()) }
+    }
 }

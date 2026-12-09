@@ -156,6 +156,7 @@ import com.nuvio.tv.ui.components.TrailerPlayer
 import com.nuvio.tv.ui.components.posteroptions.TrackingRemovalConfirmationDialog
 import com.nuvio.tv.core.tracking.LOCAL_LIBRARY_LIST_KEY
 import com.nuvio.tv.core.tracking.supportsMembershipFor
+import com.nuvio.tv.core.tracking.wholeSeason
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
@@ -1517,6 +1518,8 @@ private fun MetaDetailsContent(
         onRatingPromptHandled()
     }
     var promptedEpisode by remember(meta.id) { mutableStateOf<Video?>(null) }
+    // The season (and the episode that ended it) whose own rating follows a season finale's.
+    var promptedSeason by remember(meta.id) { mutableStateOf<Pair<Int, Int>?>(null) }
     LaunchedEffect(episodeRatingPrompt) {
         val (season, episode) = episodeRatingPrompt ?: return@LaunchedEffect
         promptedEpisode = meta.videos.firstOrNull { it.season == season && it.episode == episode }
@@ -3349,12 +3352,10 @@ private fun MetaDetailsContent(
             val episode = video.episode ?: 0
             val media = remember(video) { meta.ratingReference(video) }
             val state by rememberRatingState(media)
-            // After a series finale, the show's own rating follows the episode's.
+            // After a season finale, the season's own rating follows the episode's.
             val close = {
                 promptedEpisode = null
-                if (isSeriesFinale(meta.status, meta.videos, season, episode) &&
-                    titleRatingState.isAvailable && titleRatingState.rating == null
-                ) showRatingDialog = true
+                if (isSeasonFinale(meta.videos, season, episode)) promptedSeason = season to episode
             }
             if (state.isAvailable && state.rating == null) {
                 RatingDialog(
@@ -3366,6 +3367,29 @@ private fun MetaDetailsContent(
                 )
             } else {
                 LaunchedEffect(video) { close() }
+            }
+        }
+
+        promptedSeason?.let { (season, episode) ->
+            val media = remember(season) { meta.ratingReference().wholeSeason(season) }
+            val state by rememberRatingState(media)
+            // After a series finale, the show's own rating follows the season's.
+            val close = {
+                promptedSeason = null
+                if (isSeriesFinale(meta.status, meta.videos, season, episode) &&
+                    titleRatingState.isAvailable && titleRatingState.rating == null
+                ) showRatingDialog = true
+            }
+            if (state.isAvailable && state.rating == null) {
+                RatingDialog(
+                    media = media,
+                    title = meta.name,
+                    subtitle = stringResource(R.string.episodes_season, season),
+                    state = state,
+                    onDismiss = close
+                )
+            } else {
+                LaunchedEffect(season) { close() }
             }
         }
 

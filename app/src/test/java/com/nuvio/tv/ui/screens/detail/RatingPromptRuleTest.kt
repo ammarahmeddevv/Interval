@@ -39,4 +39,14 @@ class RatingPromptRuleTest {
         assertFalse(isSeriesFinale("Ended", videos, 2, 1))
         assertFalse(isSeriesFinale(null, videos, 2, 2))
     }
+
+    @Test
+    fun `the season prompt follows the last episode of a regular season`() {
+        fun v(s: Int, e: Int) = Video(id = "x:$s:$e", title = "", released = null, thumbnail = null, season = s, episode = e, overview = null)
+        val videos = listOf(v(0, 3), v(1, 1), v(1, 2), v(2, 1))
+        assertTrue(isSeasonFinale(videos, 1, 2))
+        assertTrue(isSeasonFinale(videos, 2, 1))
+        assertFalse(isSeasonFinale(videos, 1, 1))
+        assertFalse(isSeasonFinale(videos, 0, 3))
+    }
 }
