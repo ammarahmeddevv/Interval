@@ -73,6 +73,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -591,6 +592,11 @@ fun AddonManagerScreen(
                                     shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
                                     scale = ClickableSurfaceDefaults.scale(focusedScale = 1f)
                                 ) {
+                                    val installKey = if (LocalLayoutDirection.current == LayoutDirection.Rtl) {
+                                        android.view.KeyEvent.KEYCODE_DPAD_LEFT
+                                    } else {
+                                        android.view.KeyEvent.KEYCODE_DPAD_RIGHT
+                                    }
                                     Box(modifier = Modifier.padding(NuvioTheme.spacing.md)) {
                                         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                                             BasicTextField(
@@ -599,6 +605,18 @@ fun AddonManagerScreen(
                                                 modifier = Modifier
                                                     .fillMaxWidth()
                                                     .focusRequester(textFieldFocusRequester)
+                                                    // Interval: once the keyboard is closed the D-pad only moved the cursor, so focus was stuck here.
+                                                    .onPreviewKeyEvent { event ->
+                                                        val target = when (event.nativeKeyEvent.keyCode) {
+                                                            installKey -> installButtonFocusRequester
+                                                            android.view.KeyEvent.KEYCODE_DPAD_DOWN -> manageFromPhoneFocusRequester
+                                                            else -> return@onPreviewKeyEvent false
+                                                        }
+                                                        if (event.nativeKeyEvent.action == android.view.KeyEvent.ACTION_DOWN) {
+                                                            runCatching { target.requestFocus() }
+                                                        }
+                                                        true
+                                                    }
                                                     .onFocusChanged {
                                                         if (!it.isFocused && isEditing) {
                                                             isEditing = false
