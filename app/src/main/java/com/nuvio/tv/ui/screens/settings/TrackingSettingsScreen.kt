@@ -457,11 +457,11 @@ fun TrackingSettingsContent(
         SettingsSingleChoiceDialog(
             title = stringResource(R.string.trakt_more_like_this_source_dialog_title),
             subtitle = stringResource(R.string.trakt_more_like_this_source_dialog_subtitle),
-            options = listOf(
+            options = listOfNotNull(
                 SettingsPickerOption(
                     MoreLikeThisSourcePreference.TRAKT,
                     stringResource(R.string.trakt_more_like_this_source_trakt)
-                ),
+                ).takeIf { traktState.traktUsable() },
                 SettingsPickerOption(
                     MoreLikeThisSourcePreference.TMDB,
                     stringResource(R.string.trakt_more_like_this_source_tmdb)
@@ -471,7 +471,7 @@ fun TrackingSettingsContent(
                     stringResource(R.string.trakt_more_like_this_source_simkl)
                 )
             ),
-            selectedValue = traktState.moreLikeThisSource,
+            selectedValue = traktState.shownMoreLikeThisSource(),
             onOptionSelected = { source ->
                 traktViewModel.onMoreLikeThisSourceSelected(source)
                 showMoreLikeThisSourceDialog = false
@@ -608,8 +608,7 @@ internal fun TrackingSettingsOverview(
     val simklPresentation = simklConnectionPresentation(simklState)
     val mdbListPresentation = mdbListConnectionPresentation(mdbListState)
     val traktConnected = traktState.mode == TraktConnectionMode.CONNECTED
-    // A build without Trakt app keys cannot sign in, so the row only shows when it can work.
-    val showTrakt = traktState.credentialsConfigured || traktConnected
+    val showTrakt = traktState.traktUsable()
     val traktProgressActive = trackingState.watchProgressSource == WatchProgressSource.TRAKT
 
     Column(
@@ -707,7 +706,7 @@ internal fun TrackingSettingsOverview(
                             SettingsActionRow(
                                 title = stringResource(R.string.trakt_more_like_this_source_title),
                                 subtitle = stringResource(R.string.trakt_more_like_this_source_subtitle),
-                                value = moreLikeThisSourceLabel(traktState.moreLikeThisSource),
+                                value = moreLikeThisSourceLabel(traktState.shownMoreLikeThisSource()),
                                 enabled = true,
                                 onClick = onMoreLikeThisClick,
                                 modifier = Modifier
@@ -929,6 +928,14 @@ private fun librarySourceLabel(mode: LibrarySourceMode): String = when (mode) {
     LibrarySourceMode.MDBLIST -> stringResource(R.string.mdblist_name)
     LibrarySourceMode.LOCAL -> stringResource(R.string.trakt_library_source_nuvio)
 }
+
+/** A build without Trakt app keys cannot sign in, so Trakt only shows when it can work. */
+private fun TraktUiState.traktUsable() = credentialsConfigured || mode == TraktConnectionMode.CONNECTED
+
+/** Without Trakt, Details falls back to TMDB for "More like this", so that is what Settings shows. */
+private fun TraktUiState.shownMoreLikeThisSource() =
+    if (moreLikeThisSource == MoreLikeThisSourcePreference.TRAKT && !traktUsable()) MoreLikeThisSourcePreference.TMDB
+    else moreLikeThisSource
 
 @Composable
 private fun moreLikeThisSourceLabel(source: MoreLikeThisSourcePreference): String = when (source) {
