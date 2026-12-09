@@ -921,6 +921,10 @@ class SearchViewModel @Inject constructor(
                 val isPlaceholder = row.isLoading &&
                     row.items.firstOrNull()?.id?.startsWith("__placeholder_") == true
                 isPlaceholder || row.items.isNotEmpty()
+            }.let { rows ->
+                dedupeAcrossRows(rows) { row ->
+                    row.isLoading && row.items.firstOrNull()?.id?.startsWith("__placeholder_") == true
+                }
             }
             val filteredRows = if (hideUnreleasedContent) {
                 val today = LocalDate.now()
