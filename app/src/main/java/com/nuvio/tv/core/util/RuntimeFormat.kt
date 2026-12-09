@@ -21,6 +21,8 @@ fun formatRuntimeMinutes(totalMinutes: Int, locale: Locale = Locale.getDefault()
         if (hours > 0) add(Measure(hours, MeasureUnit.HOUR))
         if (minutes > 0) add(Measure(minutes, MeasureUnit.MINUTE))
     }
+    // ICU is always there on a device (minSdk 24); JVM unit tests get a null stub, so they see the plain form.
     return MeasureFormat.getInstance(locale, MeasureFormat.FormatWidth.NARROW)
-        .formatMeasures(*parts.toTypedArray())
+        ?.formatMeasures(*parts.toTypedArray())
+        ?: listOfNotNull(hours.takeIf { it > 0 }?.let { "${it}h" }, minutes.takeIf { it > 0 }?.let { "${it}m" }).joinToString(" ")
 }

@@ -15,6 +15,12 @@ import org.junit.Test
 import retrofit2.Response
 
 class TraktAuthServiceTest {
+    // These tests reach Trakt's refresh call only in a build made with Trakt app keys in local.properties.
+    @org.junit.Before
+    fun needsTraktKeys() = org.junit.Assume.assumeTrue(
+        com.nuvio.tv.BuildConfig.TRAKT_CLIENT_ID.isNotBlank() && com.nuvio.tv.BuildConfig.TRAKT_CLIENT_SECRET.isNotBlank()
+    )
+
     @Test
     fun `refresh token 400 clears credentials and prevents another refresh`() = runTest {
         val traktApi = mockk<TraktApi>()
