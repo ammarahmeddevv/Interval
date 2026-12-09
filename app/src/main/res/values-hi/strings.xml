@@ -1073,9 +1073,8 @@
     <string name="interval_welcome_sources_body">Interval Cinemeta से फ़िल्में और शो ढूँढता है, पर उसकी अपनी कोई स्ट्रीम नहीं है। स्ट्रीम ऐडऑन उन्हें देता है। एक चुनें, या फ़ोन से उसका लिंक भेजें।</string>
     <string name="interval_welcome_later">बाद में</string>
     <string name="interval_welcome_history_title">अपना इतिहास लाएँ</string>
-    <string name="interval_welcome_history_body">अपना Letterboxd एक्सपोर्ट जर्नल में लाएँ, या Trakt जोड़ें। दोनों बाद में भी कर सकते हैं।</string>
+    <string name="interval_welcome_history_body">अपना Letterboxd एक्सपोर्ट जर्नल में इम्पोर्ट करें। यह बाद में भी कर सकते हैं।</string>
     <string name="interval_welcome_letterboxd">Letterboxd से इंपोर्ट करें</string>
-    <string name="interval_welcome_trakt">Trakt जोड़ें</string>
     <string name="interval_welcome_again">स्वागत फिर दिखाएँ</string>
     <string name="interval_welcome_again_subtitle">पहली बार के चरण फिर से चलाएँ। कुछ भी रीसेट नहीं होगा।</string>
     <string name="interval_home_new_this_week">इस हफ़्ते नया</string>

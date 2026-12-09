@@ -3721,9 +3721,8 @@
     <string name="interval_welcome_sources_body">يجد Interval الأفلام والمسلسلات عبر Cinemeta لكن ليس لديه بثّ خاص به. توفّره إضافة بثّ. اختر واحدة أو أرسل رابطها من هاتفك.</string>
     <string name="interval_welcome_later">لاحقًا</string>
     <string name="interval_welcome_history_title">أحضر سجلّك</string>
-    <string name="interval_welcome_history_body">استورد ملف Letterboxd إلى اليوميات أو اربط Trakt. يمكنك فعل أيٍّ منهما لاحقًا.</string>
+    <string name="interval_welcome_history_body">استورد ملف التصدير من Letterboxd إلى اليوميات. يمكنك فعل ذلك لاحقًا.</string>
     <string name="interval_welcome_letterboxd">استيراد من Letterboxd</string>
-    <string name="interval_welcome_trakt">ربط Trakt</string>
     <string name="interval_welcome_again">عرض الترحيب مجددًا</string>
     <string name="interval_welcome_again_subtitle">أعد خطوات التشغيل الأول. لن يُعاد ضبط أي شيء.</string>
     <string name="interval_home_new_this_week">جديد هذا الأسبوع</string>

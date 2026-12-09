@@ -3507,9 +3507,8 @@
     <string name="interval_welcome_sources_body">Interval は Cinemeta で映画やドラマを探しますが、自前のストリームはありません。ストリームはストリームアドオンが提供します。1つ選ぶか、スマートフォンからリンクを送ってください。</string>
     <string name="interval_welcome_later">後で</string>
     <string name="interval_welcome_history_title">履歴を引き継ぐ</string>
-    <string name="interval_welcome_history_body">Letterboxd のエクスポートをジャーナルに取り込むか、Trakt に接続します。どちらも後でできます。</string>
+    <string name="interval_welcome_history_body">Letterboxd のエクスポートをジャーナルに読み込みます。あとからでもできます。</string>
     <string name="interval_welcome_letterboxd">Letterboxd から取り込む</string>
-    <string name="interval_welcome_trakt">Trakt に接続</string>
     <string name="interval_welcome_again">ようこそ画面をもう一度表示</string>
     <string name="interval_welcome_again_subtitle">初回の手順をもう一度行います。何もリセットされません。</string>
     <string name="interval_home_new_this_week">今週の新作</string>

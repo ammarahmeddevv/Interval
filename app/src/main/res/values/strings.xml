@@ -3710,9 +3710,8 @@
     <string name="interval_welcome_sources_body">Interval finds films and shows with Cinemeta but has no streams of its own. A stream addon supplies them. Pick one, or send its link from your phone.</string>
     <string name="interval_welcome_later">Later</string>
     <string name="interval_welcome_history_title">Bring your history</string>
-    <string name="interval_welcome_history_body">Import your Letterboxd export into the Journal, or connect Trakt. You can do either later.</string>
+    <string name="interval_welcome_history_body">Import your Letterboxd export into the Journal. You can do this later.</string>
     <string name="interval_welcome_letterboxd">Import from Letterboxd</string>
-    <string name="interval_welcome_trakt">Connect Trakt</string>
     <string name="interval_welcome_again">Show the welcome again</string>
     <string name="interval_welcome_again_subtitle">Run the first-run steps again. Nothing is reset.</string>
     <string name="interval_home_new_this_week">New this week</string>

@@ -3637,9 +3637,8 @@
     <string name="interval_welcome_sources_body">Az Interval a Cinemetával talál filmeket és sorozatokat, de saját streamje nincs. Ezeket egy stream-kiegészítő adja. Válassz egyet, vagy küldd el a linkjét a telefonodról.</string>
     <string name="interval_welcome_later">Később</string>
     <string name="interval_welcome_history_title">Hozd magaddal az előzményeidet</string>
-    <string name="interval_welcome_history_body">Importáld a Letterboxd-exportodat a Naplóba, vagy kapcsold be a Traktot. Később is megteheted.</string>
+    <string name="interval_welcome_history_body">Importáld a Letterboxd-exportodat a Naplóba. Ezt később is megteheted.</string>
     <string name="interval_welcome_letterboxd">Importálás Letterboxdból</string>
-    <string name="interval_welcome_trakt">Trakt összekapcsolása</string>
     <string name="interval_welcome_again">Üdvözlés újra</string>
     <string name="interval_welcome_again_subtitle">Az első indítás lépései újra. Semmi sem áll vissza.</string>
     <string name="interval_home_new_this_week">Újdonságok a héten</string>

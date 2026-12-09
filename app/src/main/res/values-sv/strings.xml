@@ -1840,9 +1840,8 @@
     <string name="interval_welcome_sources_body">Interval hittar filmer och serier med Cinemeta men har inga egna strömmar. Dem levererar ett strömtillägg. Välj ett, eller skicka länken från telefonen.</string>
     <string name="interval_welcome_later">Senare</string>
     <string name="interval_welcome_history_title">Ta med din historik</string>
-    <string name="interval_welcome_history_body">Importera din Letterboxd-export till Dagboken, eller anslut Trakt. Det går att göra senare.</string>
+    <string name="interval_welcome_history_body">Importera din Letterboxd-export till Journalen. Du kan också göra det senare.</string>
     <string name="interval_welcome_letterboxd">Importera från Letterboxd</string>
-    <string name="interval_welcome_trakt">Anslut Trakt</string>
     <string name="interval_welcome_again">Visa välkomsten igen</string>
     <string name="interval_welcome_again_subtitle">Gå igenom stegen från första start igen. Inget återställs.</string>
     <string name="interval_home_new_this_week">Nytt den här veckan</string>

@@ -3666,9 +3666,8 @@
     <string name="interval_welcome_sources_body">Interval מוצא סרטים וסדרות דרך Cinemeta, אבל אין לו שידורים משלו. תוסף שידורים מספק אותם. בחר אחד, או שלח את הקישור שלו מהטלפון.</string>
     <string name="interval_welcome_later">אחר כך</string>
     <string name="interval_welcome_history_title">הבא את ההיסטוריה שלך</string>
-    <string name="interval_welcome_history_body">ייבא את הייצוא מ-Letterboxd ליומן, או חבר את Trakt. אפשר גם אחר כך.</string>
+    <string name="interval_welcome_history_body">ייבאו את הייצוא מ-Letterboxd ליומן. אפשר לעשות זאת גם מאוחר יותר.</string>
     <string name="interval_welcome_letterboxd">ייבוא מ-Letterboxd</string>
-    <string name="interval_welcome_trakt">חיבור Trakt</string>
     <string name="interval_welcome_again">הצג שוב את מסך הפתיחה</string>
     <string name="interval_welcome_again_subtitle">עבור שוב על שלבי ההפעלה הראשונה. שום דבר לא מתאפס.</string>
     <string name="interval_home_new_this_week">חדש השבוע</string>

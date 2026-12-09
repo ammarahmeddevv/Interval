@@ -3554,9 +3554,8 @@
     <string name="interval_welcome_sources_body">Interval menemukan film dan serial lewat Cinemeta, tapi tidak punya stream sendiri. Add-on stream yang menyediakannya. Pilih satu, atau kirim tautannya dari ponsel.</string>
     <string name="interval_welcome_later">Nanti</string>
     <string name="interval_welcome_history_title">Bawa riwayatmu</string>
-    <string name="interval_welcome_history_body">Impor ekspor Letterboxd ke Jurnal, atau hubungkan Trakt. Bisa juga nanti.</string>
+    <string name="interval_welcome_history_body">Impor ekspor Letterboxd Anda ke Jurnal. Anda juga bisa melakukannya nanti.</string>
     <string name="interval_welcome_letterboxd">Impor dari Letterboxd</string>
-    <string name="interval_welcome_trakt">Hubungkan Trakt</string>
     <string name="interval_welcome_again">Tampilkan sambutan lagi</string>
     <string name="interval_welcome_again_subtitle">Ulangi langkah pertama kali. Tidak ada yang direset.</string>
     <string name="interval_home_new_this_week">Baru minggu ini</string>

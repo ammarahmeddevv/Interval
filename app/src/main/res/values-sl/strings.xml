@@ -2249,9 +2249,8 @@
     <string name="interval_welcome_sources_body">Interval najde filme in serije prek Cinemeta, nima pa lastnih pretokov. Te ponuja dodatek za pretoke. Izberi enega ali pošlji povezavo s telefona.</string>
     <string name="interval_welcome_later">Pozneje</string>
     <string name="interval_welcome_history_title">Prinesi svojo zgodovino</string>
-    <string name="interval_welcome_history_body">Uvozi izvoz iz Letterboxda v Dnevnik ali poveži Trakt. Oboje lahko tudi pozneje.</string>
+    <string name="interval_welcome_history_body">Uvozite izvoz iz Letterboxd v Dnevnik. To lahko storite tudi pozneje.</string>
     <string name="interval_welcome_letterboxd">Uvozi iz Letterboxda</string>
-    <string name="interval_welcome_trakt">Poveži Trakt</string>
     <string name="interval_welcome_again">Znova pokaži dobrodošlico</string>
     <string name="interval_welcome_again_subtitle">Ponovi korake prvega zagona. Nič se ne ponastavi.</string>
     <string name="interval_home_new_this_week">Novo ta teden</string>

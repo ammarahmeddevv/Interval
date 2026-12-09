@@ -2966,9 +2966,8 @@
     <string name="interval_welcome_sources_body">Interval gjen filma dhe seriale me Cinemeta, por nuk ka transmetime të vetat. I jep një shtojcë transmetimesh. Zgjidh një, ose dërgo lidhjen nga telefoni.</string>
     <string name="interval_welcome_later">Më vonë</string>
     <string name="interval_welcome_history_title">Sill historikun tënd</string>
-    <string name="interval_welcome_history_body">Importo eksportin e Letterboxd në Ditar, ose lidh Trakt. Mund ta bësh edhe më vonë.</string>
+    <string name="interval_welcome_history_body">Importoni eksportin nga Letterboxd në Ditar. Mund ta bëni edhe më vonë.</string>
     <string name="interval_welcome_letterboxd">Importo nga Letterboxd</string>
-    <string name="interval_welcome_trakt">Lidh Trakt</string>
     <string name="interval_welcome_again">Shfaq sërish mirëseardhjen</string>
     <string name="interval_welcome_again_subtitle">Përsërit hapat e nisjes së parë. Asgjë nuk rivendoset.</string>
     <string name="interval_home_new_this_week">Të reja këtë javë</string>

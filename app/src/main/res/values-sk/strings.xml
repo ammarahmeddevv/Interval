@@ -3686,9 +3686,8 @@
     <string name="interval_welcome_sources_body">Interval hľadá filmy a seriály cez Cinemeta, ale nemá vlastné streamy. Tie dodáva doplnok so streamami. Vyber si jeden alebo pošli jeho odkaz z telefónu.</string>
     <string name="interval_welcome_later">Neskôr</string>
     <string name="interval_welcome_history_title">Prenes svoju históriu</string>
-    <string name="interval_welcome_history_body">Importuj export z Letterboxdu do Denníka alebo pripoj Trakt. Oboje ide aj neskôr.</string>
+    <string name="interval_welcome_history_body">Importujte export z Letterboxd do Denníka. Môžete to urobiť aj neskôr.</string>
     <string name="interval_welcome_letterboxd">Importovať z Letterboxdu</string>
-    <string name="interval_welcome_trakt">Pripojiť Trakt</string>
     <string name="interval_welcome_again">Znova zobraziť uvítanie</string>
     <string name="interval_welcome_again_subtitle">Prejdi znova kroky prvého spustenia. Nič sa neresetuje.</string>
     <string name="interval_home_new_this_week">Novinky tohto týždňa</string>

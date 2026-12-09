@@ -3627,9 +3627,8 @@
     <string name="interval_welcome_sources_body">O Interval encontra filmes e séries com o Cinemeta, mas não tem streams próprios. Um suplemento de streams fornece-os. Escolhe um ou envia a ligação a partir do telemóvel.</string>
     <string name="interval_welcome_later">Mais tarde</string>
     <string name="interval_welcome_history_title">Traz o teu histórico</string>
-    <string name="interval_welcome_history_body">Importa a exportação do Letterboxd para o Diário ou liga o Trakt. Podes fazê-lo mais tarde.</string>
+    <string name="interval_welcome_history_body">Importe a sua exportação do Letterboxd para o Diário. Pode fazê-lo mais tarde.</string>
     <string name="interval_welcome_letterboxd">Importar do Letterboxd</string>
-    <string name="interval_welcome_trakt">Ligar o Trakt</string>
     <string name="interval_welcome_again">Mostrar as boas-vindas outra vez</string>
     <string name="interval_welcome_again_subtitle">Repete os passos do primeiro arranque. Nada é reposto.</string>
     <string name="interval_home_new_this_week">Novidades da semana</string>

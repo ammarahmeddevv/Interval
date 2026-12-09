@@ -3672,9 +3672,8 @@
     <string name="interval_welcome_sources_body">Interval tìm phim và chương trình qua Cinemeta nhưng không có luồng riêng. Tiện ích luồng sẽ cung cấp chúng. Chọn một cái, hoặc gửi liên kết từ điện thoại.</string>
     <string name="interval_welcome_later">Để sau</string>
     <string name="interval_welcome_history_title">Mang lịch sử của bạn</string>
-    <string name="interval_welcome_history_body">Nhập bản xuất Letterboxd vào Nhật ký, hoặc kết nối Trakt. Bạn có thể làm sau.</string>
+    <string name="interval_welcome_history_body">Nhập bản xuất Letterboxd vào Nhật ký. Bạn cũng có thể làm việc này sau.</string>
     <string name="interval_welcome_letterboxd">Nhập từ Letterboxd</string>
-    <string name="interval_welcome_trakt">Kết nối Trakt</string>
     <string name="interval_welcome_again">Hiện lại màn chào mừng</string>
     <string name="interval_welcome_again_subtitle">Làm lại các bước lần đầu. Không có gì bị đặt lại.</string>
     <string name="interval_home_new_this_week">Mới trong tuần này</string>

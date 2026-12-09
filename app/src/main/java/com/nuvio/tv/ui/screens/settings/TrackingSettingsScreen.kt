@@ -608,6 +608,8 @@ internal fun TrackingSettingsOverview(
     val simklPresentation = simklConnectionPresentation(simklState)
     val mdbListPresentation = mdbListConnectionPresentation(mdbListState)
     val traktConnected = traktState.mode == TraktConnectionMode.CONNECTED
+    // A build without Trakt app keys cannot sign in, so the row only shows when it can work.
+    val showTrakt = traktState.credentialsConfigured || traktConnected
     val traktProgressActive = trackingState.watchProgressSource == WatchProgressSource.TRAKT
 
     Column(
@@ -632,7 +634,7 @@ internal fun TrackingSettingsOverview(
                         title = stringResource(R.string.tracking_accounts_title),
                         subtitle = stringResource(R.string.tracking_accounts_subtitle)
                     ) {
-                        SettingsActionRow(
+                        if (showTrakt) SettingsActionRow(
                             title = stringResource(R.string.trakt_name),
                             subtitle = traktPresentation.subtitle,
                             value = traktPresentation.value,
@@ -654,6 +656,7 @@ internal fun TrackingSettingsOverview(
                             onClick = onSimklClick,
                             modifier = Modifier
                                 .focusRequester(simklFocusRequester)
+                                .then(if (showTrakt) Modifier else Modifier.focusRequester(traktFocusRequester))
                                 .testTag(TrackingSettingsTestTags.SIMKL_PROVIDER)
                         )
                         SettingsActionRow(

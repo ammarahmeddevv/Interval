@@ -3647,9 +3647,8 @@
     <string name="interval_welcome_sources_body">Interval vindt films en series met Cinemeta, maar heeft geen eigen streams. Die levert een stream-add-on. Kies er een, of stuur de link vanaf je telefoon.</string>
     <string name="interval_welcome_later">Later</string>
     <string name="interval_welcome_history_title">Neem je geschiedenis mee</string>
-    <string name="interval_welcome_history_body">Importeer je Letterboxd-export in het Dagboek, of koppel Trakt. Kan ook later.</string>
+    <string name="interval_welcome_history_body">Importeer je Letterboxd-export in het Dagboek. Dat kan ook later.</string>
     <string name="interval_welcome_letterboxd">Importeren uit Letterboxd</string>
-    <string name="interval_welcome_trakt">Trakt koppelen</string>
     <string name="interval_welcome_again">Welkom opnieuw tonen</string>
     <string name="interval_welcome_again_subtitle">Doorloop de stappen van de eerste start opnieuw. Er wordt niets gereset.</string>
     <string name="interval_home_new_this_week">Nieuw deze week</string>

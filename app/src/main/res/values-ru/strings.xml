@@ -3190,9 +3190,8 @@
     <string name="interval_welcome_sources_body">Interval находит фильмы и сериалы через Cinemeta, но своих потоков у него нет. Их даёт аддон потоков. Выберите один или отправьте его ссылку с телефона.</string>
     <string name="interval_welcome_later">Позже</string>
     <string name="interval_welcome_history_title">Перенесите историю</string>
-    <string name="interval_welcome_history_body">Импортируйте выгрузку Letterboxd в Дневник или подключите Trakt. Это можно сделать позже.</string>
+    <string name="interval_welcome_history_body">Импортируйте выгрузку из Letterboxd в Дневник. Это можно сделать и позже.</string>
     <string name="interval_welcome_letterboxd">Импорт из Letterboxd</string>
-    <string name="interval_welcome_trakt">Подключить Trakt</string>
     <string name="interval_welcome_again">Показать приветствие снова</string>
     <string name="interval_welcome_again_subtitle">Пройти шаги первого запуска ещё раз. Ничего не сбрасывается.</string>
     <string name="interval_home_new_this_week">Новое на этой неделе</string>

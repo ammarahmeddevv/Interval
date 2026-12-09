@@ -3569,9 +3569,8 @@
     <string name="interval_welcome_sources_body">Το Interval βρίσκει ταινίες και σειρές μέσω Cinemeta, αλλά δεν έχει δικές του ροές. Τις δίνει ένα πρόσθετο ροών. Διάλεξε ένα ή στείλε τον σύνδεσμο από το κινητό.</string>
     <string name="interval_welcome_later">Αργότερα</string>
     <string name="interval_welcome_history_title">Φέρε το ιστορικό σου</string>
-    <string name="interval_welcome_history_body">Εισήγαγε την εξαγωγή του Letterboxd στο Ημερολόγιο ή σύνδεσε το Trakt. Μπορείς και αργότερα.</string>
+    <string name="interval_welcome_history_body">Εισαγάγετε την εξαγωγή σας από το Letterboxd στο Ημερολόγιο. Μπορείτε να το κάνετε και αργότερα.</string>
     <string name="interval_welcome_letterboxd">Εισαγωγή από Letterboxd</string>
-    <string name="interval_welcome_trakt">Σύνδεση Trakt</string>
     <string name="interval_welcome_again">Ξανά το καλωσόρισμα</string>
     <string name="interval_welcome_again_subtitle">Ξανά τα βήματα της πρώτης εκκίνησης. Τίποτα δεν μηδενίζεται.</string>
     <string name="interval_home_new_this_week">Νέα αυτή την εβδομάδα</string>

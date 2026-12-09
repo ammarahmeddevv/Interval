@@ -3672,9 +3672,8 @@
     <string name="interval_welcome_sources_body">Interval trouve films et séries avec Cinemeta, mais n’a pas de flux à lui. Un add-on de flux les fournit. Choisis-en un, ou envoie son lien depuis ton téléphone.</string>
     <string name="interval_welcome_later">Plus tard</string>
     <string name="interval_welcome_history_title">Apporte ton historique</string>
-    <string name="interval_welcome_history_body">Importe ton export Letterboxd dans le Journal, ou connecte Trakt. Tu peux le faire plus tard.</string>
+    <string name="interval_welcome_history_body">Importez votre export Letterboxd dans le Journal. Vous pouvez aussi le faire plus tard.</string>
     <string name="interval_welcome_letterboxd">Importer depuis Letterboxd</string>
-    <string name="interval_welcome_trakt">Connecter Trakt</string>
     <string name="interval_welcome_again">Revoir l’accueil</string>
     <string name="interval_welcome_again_subtitle">Refaire les étapes du premier lancement. Rien n’est réinitialisé.</string>
     <string name="interval_home_new_this_week">Nouveau cette semaine</string>

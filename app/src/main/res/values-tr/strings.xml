@@ -3674,9 +3674,8 @@
     <string name="interval_welcome_sources_body">Interval filmleri ve dizileri Cinemeta ile bulur ama kendi yayınları yoktur. Onları bir yayın eklentisi sağlar. Birini seç ya da bağlantısını telefonundan gönder.</string>
     <string name="interval_welcome_later">Sonra</string>
     <string name="interval_welcome_history_title">Geçmişini getir</string>
-    <string name="interval_welcome_history_body">Letterboxd dışa aktarımını Günlüğe aktar ya da Trakt’ı bağla. İkisini de sonra yapabilirsin.</string>
+    <string name="interval_welcome_history_body">Letterboxd dışa aktarımınızı Günlüğe aktarın. Bunu daha sonra da yapabilirsiniz.</string>
     <string name="interval_welcome_letterboxd">Letterboxd’dan içe aktar</string>
-    <string name="interval_welcome_trakt">Trakt’ı bağla</string>
     <string name="interval_welcome_again">Karşılamayı yeniden göster</string>
     <string name="interval_welcome_again_subtitle">İlk açılış adımlarını yeniden yap. Hiçbir şey sıfırlanmaz.</string>
     <string name="interval_home_new_this_week">Bu hafta yeni</string>

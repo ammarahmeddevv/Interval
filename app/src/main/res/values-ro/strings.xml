@@ -3657,9 +3657,8 @@
     <string name="interval_welcome_sources_body">Interval găsește filme și seriale cu Cinemeta, dar nu are streamuri proprii. Le oferă un supliment de streamuri. Alege unul sau trimite linkul de pe telefon.</string>
     <string name="interval_welcome_later">Mai târziu</string>
     <string name="interval_welcome_history_title">Adu-ți istoricul</string>
-    <string name="interval_welcome_history_body">Importă exportul Letterboxd în Jurnal sau conectează Trakt. Poți face asta și mai târziu.</string>
+    <string name="interval_welcome_history_body">Importă exportul din Letterboxd în Jurnal. Poți face asta și mai târziu.</string>
     <string name="interval_welcome_letterboxd">Importă din Letterboxd</string>
-    <string name="interval_welcome_trakt">Conectează Trakt</string>
     <string name="interval_welcome_again">Arată din nou bun venit</string>
     <string name="interval_welcome_again_subtitle">Reia pașii primei porniri. Nu se resetează nimic.</string>
     <string name="interval_home_new_this_week">Nou săptămâna aceasta</string>

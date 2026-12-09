@@ -2334,9 +2334,8 @@
     <string name="interval_welcome_sources_body">Interval Cinemeta மூலம் படங்களையும் தொடர்களையும் கண்டறிகிறது, ஆனால் அதற்குச் சொந்த ஸ்ட்ரீம்கள் இல்லை. ஸ்ட்ரீம் துணைநிரல் அவற்றைத் தருகிறது. ஒன்றைத் தேர்ந்தெடுக்கவும், அல்லது தொலைபேசியிலிருந்து இணைப்பை அனுப்பவும்.</string>
     <string name="interval_welcome_later">பின்னர்</string>
     <string name="interval_welcome_history_title">உங்கள் வரலாற்றைக் கொண்டு வாருங்கள்</string>
-    <string name="interval_welcome_history_body">Letterboxd ஏற்றுமதியை நாட்குறிப்பில் இறக்குமதி செய்யவும், அல்லது Trakt-ஐ இணைக்கவும். பின்னரும் செய்யலாம்.</string>
+    <string name="interval_welcome_history_body">உங்கள் Letterboxd ஏற்றுமதியை ஜர்னலில் இறக்குமதி செய்யுங்கள். இதைப் பிறகும் செய்யலாம்.</string>
     <string name="interval_welcome_letterboxd">Letterboxd-இலிருந்து இறக்குமதி</string>
-    <string name="interval_welcome_trakt">Trakt-ஐ இணை</string>
     <string name="interval_welcome_again">வரவேற்பை மீண்டும் காட்டு</string>
     <string name="interval_welcome_again_subtitle">முதல் இயக்கப் படிகளை மீண்டும் செய்யவும். எதுவும் மீட்டமைக்கப்படாது.</string>
     <string name="interval_home_new_this_week">இந்த வாரம் புதியவை</string>

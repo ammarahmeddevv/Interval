@@ -3423,9 +3423,8 @@
     <string name="interval_welcome_sources_body">Interval randa filmus ir serialus per Cinemeta, bet savų srautų neturi. Juos teikia srautų priedas. Pasirink vieną arba atsiųsk jo nuorodą iš telefono.</string>
     <string name="interval_welcome_later">Vėliau</string>
     <string name="interval_welcome_history_title">Atsinešk savo istoriją</string>
-    <string name="interval_welcome_history_body">Importuok Letterboxd eksportą į Dienoraštį arba prijunk Trakt. Galima ir vėliau.</string>
+    <string name="interval_welcome_history_body">Importuokite Letterboxd eksportą į Dienoraštį. Tai galite padaryti ir vėliau.</string>
     <string name="interval_welcome_letterboxd">Importuoti iš Letterboxd</string>
-    <string name="interval_welcome_trakt">Prijungti Trakt</string>
     <string name="interval_welcome_again">Rodyti pasveikinimą dar kartą</string>
     <string name="interval_welcome_again_subtitle">Pakartok pirmojo paleidimo žingsnius. Niekas nenustatoma iš naujo.</string>
     <string name="interval_home_new_this_week">Nauja šią savaitę</string>

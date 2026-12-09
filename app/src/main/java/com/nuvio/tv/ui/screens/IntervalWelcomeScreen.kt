@@ -78,7 +78,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 /** Where the welcome hands over once it is done: Home, or the page a step's button names. */
-enum class WelcomeExit { HOME, ADDONS, JOURNAL, TRAKT }
+enum class WelcomeExit { HOME, ADDONS, JOURNAL }
 
 @HiltViewModel
 class IntervalWelcomeViewModel @Inject constructor(
@@ -203,7 +203,6 @@ fun IntervalWelcomeScreen(
                         Body(stringResource(R.string.interval_welcome_history_body))
                         Actions {
                             HeroButton(stringResource(R.string.interval_welcome_letterboxd), primary = true, onClick = { finish(WelcomeExit.JOURNAL) }, modifier = Modifier.focusRequester(primaryFocus))
-                            HeroButton(stringResource(R.string.interval_welcome_trakt), primary = false, onClick = { finish(WelcomeExit.TRAKT) })
                             HeroButton(stringResource(R.string.interval_welcome_skip), primary = false, onClick = { finish(WelcomeExit.HOME) })
                         }
                     }

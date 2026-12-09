@@ -3299,9 +3299,8 @@
     <string name="interval_welcome_sources_body">Interval Cinemeta দিয়ে সিনেমা ও শো খোঁজে, কিন্তু নিজের কোনো স্ট্রিম নেই। স্ট্রিম অ্যাডঅন সেগুলো দেয়। একটি বাছুন, বা ফোন থেকে লিংক পাঠান।</string>
     <string name="interval_welcome_later">পরে</string>
     <string name="interval_welcome_history_title">আপনার ইতিহাস আনুন</string>
-    <string name="interval_welcome_history_body">Letterboxd এক্সপোর্ট জার্নালে আনুন, বা Trakt যুক্ত করুন। পরেও করতে পারেন।</string>
+    <string name="interval_welcome_history_body">আপনার Letterboxd এক্সপোর্ট জার্নালে ইমপোর্ট করুন। এটা পরেও করতে পারেন।</string>
     <string name="interval_welcome_letterboxd">Letterboxd থেকে আনুন</string>
-    <string name="interval_welcome_trakt">Trakt যুক্ত করুন</string>
     <string name="interval_welcome_again">স্বাগতম আবার দেখান</string>
     <string name="interval_welcome_again_subtitle">প্রথমবারের ধাপগুলো আবার চালান। কিছুই রিসেট হবে না।</string>
     <string name="interval_home_new_this_week">এই সপ্তাহে নতুন</string>

@@ -3504,9 +3504,8 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="interval_welcome_sources_body">Interval encuentra películas y series con Cinemeta, pero no tiene streams propios. Los ofrece un complemento de streams. Elige uno o envía su enlace desde el móvil.</string>
     <string name="interval_welcome_later">Más tarde</string>
     <string name="interval_welcome_history_title">Trae tu historial</string>
-    <string name="interval_welcome_history_body">Importa tu exportación de Letterboxd al Diario o conecta Trakt. Puedes hacerlo más tarde.</string>
+    <string name="interval_welcome_history_body">Importa tu exportación de Letterboxd al Diario. Puedes hacerlo más tarde.</string>
     <string name="interval_welcome_letterboxd">Importar de Letterboxd</string>
-    <string name="interval_welcome_trakt">Conectar Trakt</string>
     <string name="interval_welcome_again">Mostrar la bienvenida de nuevo</string>
     <string name="interval_welcome_again_subtitle">Repite los pasos del primer inicio. No se restablece nada.</string>
     <string name="interval_home_new_this_week">Novedades de esta semana</string>

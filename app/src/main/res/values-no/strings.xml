@@ -1198,9 +1198,8 @@
     <string name="interval_welcome_sources_body">Interval finner filmer og serier med Cinemeta, men har ingen egne strømmer. Dem leverer et strømmetillegg. Velg ett, eller send lenken fra telefonen.</string>
     <string name="interval_welcome_later">Senere</string>
     <string name="interval_welcome_history_title">Ta med historikken din</string>
-    <string name="interval_welcome_history_body">Importer Letterboxd-eksporten til Dagboken, eller koble til Trakt. Begge deler kan gjøres senere.</string>
+    <string name="interval_welcome_history_body">Importer Letterboxd-eksporten din til Journalen. Du kan også gjøre det senere.</string>
     <string name="interval_welcome_letterboxd">Importer fra Letterboxd</string>
-    <string name="interval_welcome_trakt">Koble til Trakt</string>
     <string name="interval_welcome_again">Vis velkomsten igjen</string>
     <string name="interval_welcome_again_subtitle">Gå gjennom stegene fra første oppstart igjen. Ingenting tilbakestilles.</string>
     <string name="interval_home_new_this_week">Nytt denne uken</string>

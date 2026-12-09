@@ -2807,9 +2807,8 @@
     <string name="interval_welcome_sources_body">Interval знаходить фільми й серіали через Cinemeta, але власних потоків не має. Їх дає додаток потоків. Виберіть один або надішліть його посилання з телефона.</string>
     <string name="interval_welcome_later">Пізніше</string>
     <string name="interval_welcome_history_title">Перенесіть історію</string>
-    <string name="interval_welcome_history_body">Імпортуйте вивантаження Letterboxd у Щоденник або під’єднайте Trakt. Можна й пізніше.</string>
+    <string name="interval_welcome_history_body">Імпортуйте вивантаження з Letterboxd у Щоденник. Це можна зробити й пізніше.</string>
     <string name="interval_welcome_letterboxd">Імпорт із Letterboxd</string>
-    <string name="interval_welcome_trakt">Під’єднати Trakt</string>
     <string name="interval_welcome_again">Показати привітання знову</string>
     <string name="interval_welcome_again_subtitle">Пройти кроки першого запуску ще раз. Нічого не скидається.</string>
     <string name="interval_home_new_this_week">Нове цього тижня</string>

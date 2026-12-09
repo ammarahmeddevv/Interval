@@ -782,7 +782,6 @@ open class MainActivity : ComponentActivity() {
                                     com.nuvio.tv.ui.screens.WelcomeExit.HOME -> null
                                     com.nuvio.tv.ui.screens.WelcomeExit.ADDONS -> Screen.AddonManager.route
                                     com.nuvio.tv.ui.screens.WelcomeExit.JOURNAL -> Screen.Journal.route
-                                    com.nuvio.tv.ui.screens.WelcomeExit.TRAKT -> Screen.Tracking.route
                                 }
                                 lifecycleScope.launch {
                                     val shouldRunRemoteOnboardingSync =

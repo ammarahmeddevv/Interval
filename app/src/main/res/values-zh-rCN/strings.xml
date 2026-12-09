@@ -3304,9 +3304,8 @@
     <string name="interval_welcome_sources_body">Interval 通过 Cinemeta 查找电影和剧集,但自身没有串流。串流由串流插件提供。选择一个,或从手机发送它的链接。</string>
     <string name="interval_welcome_later">稍后</string>
     <string name="interval_welcome_history_title">带上你的记录</string>
-    <string name="interval_welcome_history_body">把 Letterboxd 导出导入日志,或连接 Trakt。也可以稍后再做。</string>
+    <string name="interval_welcome_history_body">将 Letterboxd 导出文件导入日志。也可以稍后再做。</string>
     <string name="interval_welcome_letterboxd">从 Letterboxd 导入</string>
-    <string name="interval_welcome_trakt">连接 Trakt</string>
     <string name="interval_welcome_again">再次显示欢迎页</string>
     <string name="interval_welcome_again_subtitle">重新进行首次启动步骤。不会重置任何内容。</string>
     <string name="interval_home_new_this_week">本周新片</string>
