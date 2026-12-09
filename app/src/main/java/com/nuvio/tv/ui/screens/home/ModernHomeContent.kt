@@ -1176,9 +1176,16 @@ fun ModernHomeContent(
                 item = activeCarouselItemState.value,
                 inLibrary = heroInLibrary,
                 libraryPending = heroStatusKey != null && heroStatusKey in uiState.posterLibraryPending,
+                hasProgress = (activeCarouselItemState.value?.payload as? ModernPayload.Catalog)?.itemId?.let { id ->
+                    uiState.continueWatchingItems.any { it is ContinueWatchingItem.InProgress && it.contentId() == id }
+                } == true,
                 onPlay = { item ->
                     when (val payload = item.payload) {
-                        is ModernPayload.ContinueWatching -> onContinueWatchingClick(payload.item)
+                        is ModernPayload.ContinueWatching -> {
+                            val cw = payload.item
+                            if (cw is ContinueWatchingItem.NextUp && !cw.info.hasAired) onNavigateToDetail(cw.contentId(), cw.contentType(), "")
+                            else onContinueWatchingClick(cw)
+                        }
                         is ModernPayload.Catalog -> onHeroPlay(payload.itemId, payload.itemType, payload.addonBaseUrl)
                         else -> Unit
                     }

@@ -66,6 +66,8 @@ internal fun IntervalHeroActions(
     item: ModernCarouselItem?,
     inLibrary: Boolean,
     libraryPending: Boolean,
+    /** The catalog title already has progress, so its Play (which goes through Details) resumes. */
+    hasProgress: Boolean,
     onPlay: (ModernCarouselItem) -> Unit,
     onTrailer: (ModernCarouselItem) -> Unit,
     onToggleLibrary: (ModernCarouselItem) -> Unit,
@@ -95,6 +97,8 @@ internal fun IntervalHeroActions(
         val playLabel = when (payload) {
             is ModernPayload.ContinueWatching -> when (val cw = payload.item) {
                 is ContinueWatchingItem.InProgress -> stringResource(R.string.cw_resume)
+                // Not out yet: there is nothing to play, so the button opens the title instead.
+                is ContinueWatchingItem.NextUp if !cw.info.hasAired -> stringResource(R.string.tmdb_details_title)
                 is ContinueWatchingItem.NextUp -> {
                     val season = cw.info.season
                     val episode = cw.info.episode
@@ -102,7 +106,7 @@ internal fun IntervalHeroActions(
                     else stringResource(R.string.hero_play)
                 }
             }
-            is ModernPayload.Catalog -> stringResource(R.string.hero_play)
+            is ModernPayload.Catalog -> stringResource(if (hasProgress) R.string.cw_resume else R.string.hero_play)
             else -> return@Row // collection folders open, they don't play
         }
         HeroButton(label = playLabel, primary = true, onClick = { onPlay(item) }, modifier = Modifier.focusRequester(playRequester))
