@@ -1514,7 +1514,9 @@ private fun ModernCarouselCard(
                     Text(
                         text = item.title,
                         style = titleStyle.copy(
-                            textDirection = item.title.contentTextDirection()
+                            textDirection = item.title.contentTextDirection(),
+                            // No logo and no scrim here: the shadow keeps white text readable on bright art.
+                            shadow = androidx.compose.ui.graphics.Shadow(Color.Black.copy(alpha = 0.85f), blurRadius = 10f)
                         ),
                         color = Color.White,
                         maxLines = 2,
