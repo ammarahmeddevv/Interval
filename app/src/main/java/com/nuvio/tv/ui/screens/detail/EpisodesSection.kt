@@ -1341,7 +1341,9 @@ fun SeasonOptionsDialog(
     onDismiss: () -> Unit,
     onMarkSeasonWatched: () -> Unit,
     onMarkSeasonUnwatched: () -> Unit,
-    onMarkPreviousSeasonsWatched: () -> Unit = {}
+    onMarkPreviousSeasonsWatched: () -> Unit = {},
+    seasonRating: Double? = null,
+    onRateSeason: (() -> Unit)? = null
 ) {
     val primaryFocusRequester = remember { FocusRequester() }
 
@@ -1377,6 +1379,22 @@ fun SeasonOptionsDialog(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(stringResource(R.string.episodes_mark_previous_seasons_watched))
+            }
+        }
+
+        if (onRateSeason != null) {
+            Button(
+                onClick = onRateSeason,
+                colors = ButtonDefaults.colors(
+                    containerColor = NuvioTheme.colors.BackgroundCard,
+                    contentColor = NuvioTheme.colors.TextPrimary
+                ),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(
+                    seasonRating?.let { stringResource(R.string.rating_rated, formatRating(it)) }
+                        ?: stringResource(R.string.rating_rate_season)
+                )
             }
         }
     }

@@ -1602,6 +1602,7 @@
     <string name="interval_journal_shows">Serije</string>
     <string name="interval_journal_top_show">Najgledanija serija</string>
     <string name="interval_journal_rating_spread">Tvoje ocjene</string>
+    <string name="interval_journal_episode_average">Prosjek epizoda %1$s</string>
     <string name="interval_journal_export">Izvezi na Letterboxd</string>
     <string name="interval_journal_export_qr">Skeniraj telefonom da preuzmeš svoje filmove, zatim učitaj datoteku na letterboxd.com/import.</string>
     <string name="interval_journal_to_rate">Za ocjenu</string>

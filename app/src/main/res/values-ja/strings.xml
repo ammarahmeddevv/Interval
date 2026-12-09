@@ -3542,6 +3542,7 @@
     <string name="interval_journal_shows">番組</string>
     <string name="interval_journal_top_show">最も見た番組</string>
     <string name="interval_journal_rating_spread">あなたの評価</string>
+    <string name="interval_journal_episode_average">エピソード平均 %1$s</string>
     <string name="interval_journal_export">Letterboxdに書き出す</string>
     <string name="interval_journal_export_qr">スマホでスキャンして映画の一覧をダウンロードし、letterboxd.com/import でファイルをアップロードしてください。</string>
     <string name="interval_journal_to_rate">未評価</string>

@@ -3709,6 +3709,7 @@
     <string name="interval_journal_shows">Diziler</string>
     <string name="interval_journal_top_show">En çok izlenen dizi</string>
     <string name="interval_journal_rating_spread">Puanların</string>
+    <string name="interval_journal_episode_average">Bölüm ortalaması %1$s</string>
     <string name="interval_journal_export">Letterboxd\'a aktar</string>
     <string name="interval_journal_export_qr">Filmlerini indirmek için telefonunla tara, ardından dosyayı letterboxd.com/import adresine yükle.</string>
     <string name="interval_journal_to_rate">Puanlanacak</string>

@@ -3,6 +3,7 @@
     <string name="rating_rate">Beoordelen</string>
     <string name="rating_your_rating">Je beoordeling</string>
     <string name="rating_rate_episode">Aflevering beoordelen</string>
+    <string name="rating_rate_season">Seizoen beoordelen</string>
     <string name="rating_rated">Beoordeeld met %1$s/10</string>
     <string name="rating_value">%1$s uit 10</string>
     <string name="rating_syncs_to">Synchroniseert met %1$s</string>

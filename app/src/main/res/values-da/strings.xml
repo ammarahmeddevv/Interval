@@ -2810,6 +2810,7 @@
     <string name="interval_journal_shows">Serier</string>
     <string name="interval_journal_top_show">Mest sete serie</string>
     <string name="interval_journal_rating_spread">Dine bedømmelser</string>
+    <string name="interval_journal_episode_average">Gennemsnit for afsnit %1$s</string>
     <string name="interval_journal_export">Eksportér til Letterboxd</string>
     <string name="interval_journal_export_qr">Scan med din telefon for at hente dine film, og upload så filen på letterboxd.com/import.</string>
     <string name="interval_journal_to_rate">Skal bedømmes</string>

@@ -3721,6 +3721,7 @@
     <string name="interval_journal_shows">Seriály</string>
     <string name="interval_journal_top_show">Najsledovanejší seriál</string>
     <string name="interval_journal_rating_spread">Vaše hodnotenia</string>
+    <string name="interval_journal_episode_average">Priemer epizód %1$s</string>
     <string name="interval_journal_export">Export do Letterboxd</string>
     <string name="interval_journal_export_qr">Naskenujte telefónom a stiahnite si svoje filmy, potom súbor nahrajte na letterboxd.com/import.</string>
     <string name="interval_journal_to_rate">Na hodnotenie</string>

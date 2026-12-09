@@ -3,6 +3,7 @@
     <string name="rating_rate">Classificar</string>
     <string name="rating_your_rating">A tua classificação</string>
     <string name="rating_rate_episode">Classificar episódio</string>
+    <string name="rating_rate_season">Classificar temporada</string>
     <string name="rating_rated">Classificado com %1$s/10</string>
     <string name="rating_value">%1$s de 10</string>
     <string name="rating_syncs_to">Sincroniza com %1$s</string>

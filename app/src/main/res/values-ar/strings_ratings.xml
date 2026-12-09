@@ -3,6 +3,7 @@
     <string name="rating_rate">قيّم</string>
     <string name="rating_your_rating">تقييمك</string>
     <string name="rating_rate_episode">قيّم الحلقة</string>
+    <string name="rating_rate_season">قيّم الموسم</string>
     <string name="rating_rated">قيّمت %1$s/10</string>
     <string name="rating_value">%1$s من 10</string>
     <string name="rating_syncs_to">تُزامَن مع %1$s</string>

@@ -3,6 +3,7 @@
     <string name="rating_rate">Acordă o notă</string>
     <string name="rating_your_rating">Nota ta</string>
     <string name="rating_rate_episode">Notează episodul</string>
+    <string name="rating_rate_season">Notează sezonul</string>
     <string name="rating_rated">Notat %1$s/10</string>
     <string name="rating_value">%1$s din 10</string>
     <string name="rating_syncs_to">Se sincronizează cu %1$s</string>

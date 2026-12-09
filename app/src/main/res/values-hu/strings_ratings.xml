@@ -3,6 +3,7 @@
     <string name="rating_rate">Értékelés</string>
     <string name="rating_your_rating">Saját értékelésed</string>
     <string name="rating_rate_episode">Epizód értékelése</string>
+    <string name="rating_rate_season">Évad értékelése</string>
     <string name="rating_rated">Értékelve: %1$s/10</string>
     <string name="rating_value">%1$s / 10</string>
     <string name="rating_syncs_to">Szinkronizálás ide: %1$s</string>

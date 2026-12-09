@@ -1520,6 +1520,8 @@ private fun MetaDetailsContent(
     var promptedEpisode by remember(meta.id) { mutableStateOf<Video?>(null) }
     // The season (and the episode that ended it) whose own rating follows a season finale's.
     var promptedSeason by remember(meta.id) { mutableStateOf<Pair<Int, Int>?>(null) }
+    // Spec 4.9: a season can also be rated by hand from its options, not only after the finale.
+    var ratingSeason by remember(meta.id) { mutableStateOf<Int?>(null) }
     LaunchedEffect(episodeRatingPrompt) {
         val (season, episode) = episodeRatingPrompt ?: return@LaunchedEffect
         promptedEpisode = meta.videos.firstOrNull { it.season == season && it.episode == episode }
@@ -3327,6 +3329,8 @@ private fun MetaDetailsContent(
             val hasPreviousSeasons = remember(season, seasons) {
                 seasons.any { it != 0 && it < season }
             }
+            val seasonMedia = remember(season) { meta.ratingReference().wholeSeason(season) }
+            val seasonRatingState by rememberRatingState(seasonMedia)
             SeasonOptionsDialog(
                 season = season,
                 isFullyWatched = isSeasonFullyWatched(season),
@@ -3343,7 +3347,26 @@ private fun MetaDetailsContent(
                 onMarkPreviousSeasonsWatched = {
                     onMarkPreviousSeasonsWatched(season)
                     seasonOptionsDialogSeason = null
-                }
+                },
+                seasonRating = seasonRatingState.rating,
+                onRateSeason = if (season > 0 && seasonRatingState.isAvailable) {
+                    {
+                        seasonOptionsDialogSeason = null
+                        ratingSeason = season
+                    }
+                } else null
+            )
+        }
+
+        ratingSeason?.let { season ->
+            val media = remember(season) { meta.ratingReference().wholeSeason(season) }
+            val state by rememberRatingState(media)
+            RatingDialog(
+                media = media,
+                title = meta.name,
+                subtitle = stringResource(R.string.episodes_season, season),
+                state = state,
+                onDismiss = { ratingSeason = null }
             )
         }
 

@@ -3,6 +3,7 @@
     <string name="rating_rate">Hodnotiť</string>
     <string name="rating_your_rating">Vaše hodnotenie</string>
     <string name="rating_rate_episode">Hodnotiť epizódu</string>
+    <string name="rating_rate_season">Hodnotiť sériu</string>
     <string name="rating_rated">Ohodnotené %1$s/10</string>
     <string name="rating_value">%1$s z 10</string>
     <string name="rating_syncs_to">Synchronizuje sa s %1$s</string>

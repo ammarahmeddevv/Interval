@@ -2,6 +2,7 @@
     <string name="rating_rate">Puan ver</string>
     <string name="rating_your_rating">Puanınız</string>
     <string name="rating_rate_episode">Bölüme puan ver</string>
+    <string name="rating_rate_season">Sezona puan ver</string>
     <string name="rating_rated">Puanlandı %1$s/10</string>
     <string name="rating_value">10 üzerinden %1$s</string>
     <string name="rating_syncs_to">%1$s ile eşitlenir</string>

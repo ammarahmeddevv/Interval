@@ -2842,6 +2842,7 @@
     <string name="interval_journal_shows">Серіали</string>
     <string name="interval_journal_top_show">Найпереглядуваніший серіал</string>
     <string name="interval_journal_rating_spread">Ваші оцінки</string>
+    <string name="interval_journal_episode_average">Середня за серіями %1$s</string>
     <string name="interval_journal_export">Експорт у Letterboxd</string>
     <string name="interval_journal_export_qr">Відскануйте телефоном, щоб завантажити свої фільми, потім вивантажте файл на letterboxd.com/import.</string>
     <string name="interval_journal_to_rate">Оцінити</string>

@@ -252,7 +252,11 @@ private fun LazyListScope.ratings(journal: Journal, rows: RowFocus, onOpen: (Str
                     if (it == com.nuvio.tv.core.tracking.WHOLE_SEASON_EPISODE) stringResource(R.string.episodes_season, rating.season ?: 0)
                     else stringResource(R.string.season_episode_format, rating.season ?: 0, it)
                 },
-                rating.ratedAt.date().format(dayFormat)
+                rating.ratedAt.date().format(dayFormat),
+                rating.contentId
+                    ?.takeIf { rating.season == null && rating.episode == null }
+                    ?.let { journal.episodeAverages[it] }
+                    ?.let { stringResource(R.string.interval_journal_episode_average, stars(it)) }
             ).joinToString("   "),
             rating = rating.value,
             onClick = {

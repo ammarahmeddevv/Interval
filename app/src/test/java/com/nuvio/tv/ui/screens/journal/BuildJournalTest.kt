@@ -54,4 +54,20 @@ class BuildJournalTest {
         assertEquals(2, stats.ratingSpread[8])
         assertEquals(1, stats.ratingSpread[6])
     }
+
+    @Test
+    fun `episode average leaves out whole-season ratings and other shows`() {
+        val journal = buildJournal(
+            watched,
+            ratings + listOf(
+                LocalRating(value = 4, ratedAt = 7, contentId = "tt9", contentType = "series", season = 1, episode = 3),
+                LocalRating(value = 10, ratedAt = 8, contentId = "tt9", contentType = "series", season = 1, episode = 0),
+                LocalRating(value = 2, ratedAt = 9, contentId = "tt9", contentType = "series")
+            ),
+            now = at(2026, 12, 7),
+            zone = ZoneOffset.UTC
+        )
+        // (7 + 4) / 2 = 5.5 rounds to 6, i.e. three stars
+        assertEquals(mapOf("tt9" to 6), journal.episodeAverages)
+    }
 }

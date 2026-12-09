@@ -3001,6 +3001,7 @@
     <string name="interval_journal_shows">Seriale</string>
     <string name="interval_journal_top_show">Seriali më i parë</string>
     <string name="interval_journal_rating_spread">Vlerësimet e tua</string>
+    <string name="interval_journal_episode_average">Mesatarja e episodeve %1$s</string>
     <string name="interval_journal_export">Eksporto në Letterboxd</string>
     <string name="interval_journal_export_qr">Skano me telefon për të shkarkuar filmat e tu, pastaj ngarko skedarin te letterboxd.com/import.</string>
     <string name="interval_journal_to_rate">Për t\'u vlerësuar</string>

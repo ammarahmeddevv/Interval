@@ -3225,6 +3225,7 @@
     <string name="interval_journal_shows">Сериалы</string>
     <string name="interval_journal_top_show">Самый просматриваемый сериал</string>
     <string name="interval_journal_rating_spread">Ваши оценки</string>
+    <string name="interval_journal_episode_average">Средняя по сериям %1$s</string>
     <string name="interval_journal_export">Экспорт в Letterboxd</string>
     <string name="interval_journal_export_qr">Отсканируйте телефоном, чтобы скачать свои фильмы, затем загрузите файл на letterboxd.com/import.</string>
     <string name="interval_journal_to_rate">Оценить</string>

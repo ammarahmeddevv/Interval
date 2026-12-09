@@ -3756,6 +3756,7 @@
     <string name="interval_journal_shows">مسلسلات</string>
     <string name="interval_journal_top_show">المسلسل الأكثر مشاهدة</string>
     <string name="interval_journal_rating_spread">تقييماتك</string>
+    <string name="interval_journal_episode_average">متوسط الحلقات %1$s</string>
     <string name="interval_journal_export">تصدير إلى Letterboxd</string>
     <string name="interval_journal_export_qr">امسح الرمز بهاتفك لتنزيل أفلامك، ثم ارفع الملف على letterboxd.com/import.</string>
     <string name="interval_journal_to_rate">للتقييم</string>

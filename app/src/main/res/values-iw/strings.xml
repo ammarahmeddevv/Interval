@@ -3701,6 +3701,7 @@
     <string name="interval_journal_shows">סדרות</string>
     <string name="interval_journal_top_show">הסדרה הנצפית ביותר</string>
     <string name="interval_journal_rating_spread">הדירוגים שלך</string>
+    <string name="interval_journal_episode_average">ממוצע הפרקים %1$s</string>
     <string name="interval_journal_export">ייצוא ל-Letterboxd</string>
     <string name="interval_journal_export_qr">סרקו בטלפון כדי להוריד את הסרטים שלכם, ואז העלו את הקובץ ב-letterboxd.com/import.</string>
     <string name="interval_journal_to_rate">לדירוג</string>

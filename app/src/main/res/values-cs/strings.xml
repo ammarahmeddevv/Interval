@@ -2945,6 +2945,7 @@
     <string name="interval_journal_shows">Seriály</string>
     <string name="interval_journal_top_show">Nejsledovanější seriál</string>
     <string name="interval_journal_rating_spread">Vaše hodnocení</string>
+    <string name="interval_journal_episode_average">Průměr epizod %1$s</string>
     <string name="interval_journal_export">Export do Letterboxd</string>
     <string name="interval_journal_export_qr">Naskenujte telefonem a stáhněte si své filmy, pak soubor nahrajte na letterboxd.com/import.</string>
     <string name="interval_journal_to_rate">K hodnocení</string>

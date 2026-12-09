@@ -3707,6 +3707,7 @@
     <string name="interval_journal_shows">Chương trình</string>
     <string name="interval_journal_top_show">Chương trình xem nhiều nhất</string>
     <string name="interval_journal_rating_spread">Đánh giá của bạn</string>
+    <string name="interval_journal_episode_average">Trung bình các tập %1$s</string>
     <string name="interval_journal_export">Xuất sang Letterboxd</string>
     <string name="interval_journal_export_qr">Quét bằng điện thoại để tải danh sách phim, rồi tải tệp lên tại letterboxd.com/import.</string>
     <string name="interval_journal_to_rate">Chưa đánh giá</string>

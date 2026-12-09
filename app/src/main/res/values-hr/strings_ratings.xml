@@ -3,6 +3,7 @@
     <string name="rating_rate">Ocijeni</string>
     <string name="rating_your_rating">Tvoja ocjena</string>
     <string name="rating_rate_episode">Ocijeni epizodu</string>
+    <string name="rating_rate_season">Ocijeni sezonu</string>
     <string name="rating_rated">Ocijenjeno %1$s/10</string>
     <string name="rating_value">%1$s od 10</string>
     <string name="rating_syncs_to">Sinkronizira se s %1$s</string>

@@ -3745,6 +3745,7 @@
     <string name="interval_journal_shows">Shows</string>
     <string name="interval_journal_top_show">Most-watched show</string>
     <string name="interval_journal_rating_spread">Your ratings</string>
+    <string name="interval_journal_episode_average">Episode average %1$s</string>
     <string name="interval_journal_export">Export to Letterboxd</string>
     <string name="interval_journal_export_qr">Scan with your phone to download your films, then upload the file at letterboxd.com/import.</string>
     <string name="interval_journal_to_rate">To rate</string>

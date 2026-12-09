@@ -2369,6 +2369,7 @@
     <string name="interval_journal_shows">தொடர்கள்</string>
     <string name="interval_journal_top_show">அதிகம் பார்த்த தொடர்</string>
     <string name="interval_journal_rating_spread">உங்கள் மதிப்பீடுகள்</string>
+    <string name="interval_journal_episode_average">எபிசோட் சராசரி %1$s</string>
     <string name="interval_journal_export">Letterboxd-க்கு ஏற்றுமதி</string>
     <string name="interval_journal_export_qr">உங்கள் படங்களைப் பதிவிறக்க ஃபோனில் ஸ்கேன் செய்து, பின் letterboxd.com/import-இல் கோப்பைப் பதிவேற்றவும்.</string>
     <string name="interval_journal_to_rate">மதிப்பிட வேண்டியவை</string>

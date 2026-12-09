@@ -3589,6 +3589,7 @@
     <string name="interval_journal_shows">Serial</string>
     <string name="interval_journal_top_show">Serial paling banyak ditonton</string>
     <string name="interval_journal_rating_spread">Rating kamu</string>
+    <string name="interval_journal_episode_average">Rata-rata episode %1$s</string>
     <string name="interval_journal_export">Ekspor ke Letterboxd</string>
     <string name="interval_journal_export_qr">Pindai dengan ponsel untuk mengunduh film kamu, lalu unggah filenya di letterboxd.com/import.</string>
     <string name="interval_journal_to_rate">Belum dirating</string>

@@ -3604,6 +3604,7 @@
     <string name="interval_journal_shows">Σειρές</string>
     <string name="interval_journal_top_show">Πιο πολυπαρακολουθημένη σειρά</string>
     <string name="interval_journal_rating_spread">Οι βαθμολογίες σου</string>
+    <string name="interval_journal_episode_average">Μέσος όρος επεισοδίων %1$s</string>
     <string name="interval_journal_export">Εξαγωγή στο Letterboxd</string>
     <string name="interval_journal_export_qr">Σάρωσε με το κινητό για να κατεβάσεις τις ταινίες σου και ανέβασε το αρχείο στο letterboxd.com/import.</string>
     <string name="interval_journal_to_rate">Για βαθμολόγηση</string>

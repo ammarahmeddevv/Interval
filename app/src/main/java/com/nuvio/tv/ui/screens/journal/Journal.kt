@@ -3,6 +3,7 @@ package com.nuvio.tv.ui.screens.journal
 import com.nuvio.tv.data.local.LocalRating
 import com.nuvio.tv.domain.model.WatchedItem
 import java.time.Instant
+import kotlin.math.roundToInt
 import java.time.ZoneId
 
 /** One watch in the diary; [rating] is the profile's 1..10 rating for exactly this film or episode. */
@@ -33,6 +34,8 @@ data class Journal(
     val ratings: List<LocalRating> = emptyList(),
     /** Spec 4.9's "later" queue: films watched but not rated yet, newest first. */
     val toRate: List<DiaryEntry> = emptyList(),
+    /** Spec 4.10: per show id, the average of its episode ratings (1..10), shown beside the show's own rating. */
+    val episodeAverages: Map<String, Int> = emptyMap(),
     val stats: JournalStats = JournalStats()
 )
 
@@ -68,6 +71,10 @@ fun buildJournal(
     return Journal(
         diary = diary,
         ratings = ratings.sortedByDescending { it.ratedAt },
+        episodeAverages = ratings
+            .filter { it.contentId != null && (it.episode ?: 0) > 0 }
+            .groupBy { it.contentId!! }
+            .mapValues { (_, episodes) -> episodes.map { it.value }.average().roundToInt() },
         toRate = diary.filter { it.episode == null && !it.contentType.isSeriesType() && it.rating == null }.distinctBy { it.contentId },
         stats = JournalStats(
             thisYear = thisYear.counts(),

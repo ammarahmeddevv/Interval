@@ -2382,6 +2382,7 @@
     <string name="interval_journal_shows">Serien</string>
     <string name="interval_journal_top_show">Meistgesehene Serie</string>
     <string name="interval_journal_rating_spread">Deine Bewertungen</string>
+    <string name="interval_journal_episode_average">Folgen im Schnitt %1$s</string>
     <string name="interval_journal_export">Zu Letterboxd exportieren</string>
     <string name="interval_journal_export_qr">Scanne mit dem Handy, um deine Filme herunterzuladen, und lade die Datei dann auf letterboxd.com/import hoch.</string>
     <string name="interval_journal_to_rate">Zu bewerten</string>

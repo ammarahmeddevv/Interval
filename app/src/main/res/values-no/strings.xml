@@ -1233,6 +1233,7 @@
     <string name="interval_journal_shows">Serier</string>
     <string name="interval_journal_top_show">Mest sette serie</string>
     <string name="interval_journal_rating_spread">Dine vurderinger</string>
+    <string name="interval_journal_episode_average">Snitt for episoder %1$s</string>
     <string name="interval_journal_export">Eksporter til Letterboxd</string>
     <string name="interval_journal_export_qr">Skann med telefonen for å laste ned filmene dine, og last så opp filen på letterboxd.com/import.</string>
     <string name="interval_journal_to_rate">Til vurdering</string>

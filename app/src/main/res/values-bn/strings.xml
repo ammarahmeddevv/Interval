@@ -3334,6 +3334,7 @@
     <string name="interval_journal_shows">শো</string>
     <string name="interval_journal_top_show">সবচেয়ে বেশি দেখা শো</string>
     <string name="interval_journal_rating_spread">আপনার রেটিং</string>
+    <string name="interval_journal_episode_average">পর্বের গড় %1$s</string>
     <string name="interval_journal_export">Letterboxd-এ এক্সপোর্ট</string>
     <string name="interval_journal_export_qr">আপনার ফিল্মগুলো ডাউনলোড করতে ফোন দিয়ে স্ক্যান করুন, তারপর letterboxd.com/import-এ ফাইলটি আপলোড করুন।</string>
     <string name="interval_journal_to_rate">রেট করা বাকি</string>

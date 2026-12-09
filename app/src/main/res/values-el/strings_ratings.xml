@@ -3,6 +3,7 @@
     <string name="rating_rate">Βαθμολόγηση</string>
     <string name="rating_your_rating">Η βαθμολογία σας</string>
     <string name="rating_rate_episode">Βαθμολόγηση επεισοδίου</string>
+    <string name="rating_rate_season">Βαθμολόγηση σεζόν</string>
     <string name="rating_rated">Βαθμολογήθηκε %1$s/10</string>
     <string name="rating_value">%1$s στα 10</string>
     <string name="rating_syncs_to">Συγχρονίζεται με %1$s</string>

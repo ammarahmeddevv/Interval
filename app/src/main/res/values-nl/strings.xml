@@ -3682,6 +3682,7 @@
     <string name="interval_journal_shows">Series</string>
     <string name="interval_journal_top_show">Meest bekeken serie</string>
     <string name="interval_journal_rating_spread">Jouw beoordelingen</string>
+    <string name="interval_journal_episode_average">Gemiddelde per aflevering %1$s</string>
     <string name="interval_journal_export">Exporteren naar Letterboxd</string>
     <string name="interval_journal_export_qr">Scan met je telefoon om je films te downloaden en upload het bestand daarna op letterboxd.com/import.</string>
     <string name="interval_journal_to_rate">Te beoordelen</string>
