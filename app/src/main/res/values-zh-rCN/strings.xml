@@ -3294,6 +3294,7 @@
     <string name="interval_home_because_you_gave">因为你给了《%1$s》%2$s★</string>
     <string name="interval_home_offline">离线，正在显示已保存的结果</string>
     <string name="interval_home_load_timeout">目录加载时间过长。请检查网络连接和插件。</string>
+    <string name="interval_library_load_timeout">片库同步时间过长。请检查网络连接。</string>
     <string name="interval_detail_load_timeout">详情加载时间过长。请检查网络连接和插件。</string>
     <string name="interval_history_watched">你于 %1$s 看过</string>
     <string name="interval_history_episodes">已看 %1$d 集，最近一次是 %2$s</string>

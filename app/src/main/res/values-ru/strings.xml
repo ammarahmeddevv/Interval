@@ -3180,6 +3180,7 @@
     <string name="interval_home_because_you_gave">Потому что вы поставили %1$s %2$s★</string>
     <string name="interval_home_offline">Нет сети, показаны сохранённые результаты</string>
     <string name="interval_home_load_timeout">Каталоги загружаются слишком долго. Проверьте подключение и аддоны.</string>
+    <string name="interval_library_load_timeout">Библиотека синхронизируется слишком долго. Проверьте подключение.</string>
     <string name="interval_detail_load_timeout">Подробности загружаются слишком долго. Проверьте подключение и аддоны.</string>
     <string name="interval_history_watched">Вы смотрели %1$s</string>
     <string name="interval_history_episodes">Просмотрено серий: %1$d, последняя %2$s</string>

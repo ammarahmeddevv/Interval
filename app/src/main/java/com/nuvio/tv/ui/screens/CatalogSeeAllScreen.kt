@@ -351,11 +351,20 @@ fun CatalogSeeAllScreen(
                 }
             }
         } else if (isCatalogLoading) {
-            Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
+            com.nuvio.tv.ui.components.TimedLoading(
+                message = stringResource(R.string.interval_home_load_timeout),
+                onRetry = {
+                    if (!isSearchMode && serverCatalog == null) {
+                        viewModel.onEvent(com.nuvio.tv.ui.screens.home.HomeEvent.OnRetry)
+                    }
+                }
             ) {
-                LoadingIndicator()
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    LoadingIndicator()
+                }
             }
         } else {
             EmptyScreenState(

@@ -3289,6 +3289,7 @@
     <string name="interval_home_because_you_gave">কারণ আপনি %1$s-কে %2$s★ দিয়েছেন</string>
     <string name="interval_home_offline">অফলাইন, সংরক্ষিত ফলাফল দেখানো হচ্ছে</string>
     <string name="interval_home_load_timeout">ক্যাটালগ লোড হতে অনেক সময় লাগছে। সংযোগ ও অ্যাডঅন দেখুন।</string>
+    <string name="interval_library_load_timeout">আপনার লাইব্রেরি সিঙ্ক হতে অনেক সময় লাগছে। সংযোগ দেখুন।</string>
     <string name="interval_detail_load_timeout">বিস্তারিত লোড হতে অনেক সময় লাগছে। সংযোগ ও অ্যাডঅন দেখুন।</string>
     <string name="interval_history_watched">আপনি এটি %1$s তারিখে দেখেছেন</string>
     <string name="interval_history_episodes">দেখা পর্ব: %1$d, শেষবার %2$s</string>

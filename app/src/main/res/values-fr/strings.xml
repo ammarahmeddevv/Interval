@@ -3662,6 +3662,7 @@
     <string name="interval_home_because_you_gave">Parce que tu as donné %2$s★ à %1$s</string>
     <string name="interval_home_offline">Hors ligne, résultats enregistrés affichés</string>
     <string name="interval_home_load_timeout">Les catalogues mettent trop de temps à charger. Vérifie ta connexion et tes add-ons.</string>
+    <string name="interval_library_load_timeout">La synchronisation de ta bibliothèque prend trop de temps. Vérifie ta connexion.</string>
     <string name="interval_detail_load_timeout">Les détails mettent trop de temps à charger. Vérifie ta connexion et tes add-ons.</string>
     <string name="interval_history_watched">Vu le %1$s</string>
     <string name="interval_history_episodes">Épisodes vus : %1$d, dernier le %2$s</string>

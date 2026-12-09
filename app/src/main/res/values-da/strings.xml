@@ -2765,6 +2765,7 @@
     <string name="interval_home_because_you_gave">Fordi du gav %1$s %2$s★</string>
     <string name="interval_home_offline">Offline, viser gemte resultater</string>
     <string name="interval_home_load_timeout">Kataloger tog for lang tid at indlæse. Tjek forbindelsen og tilføjelserne.</string>
+    <string name="interval_library_load_timeout">Dit bibliotek tog for lang tid at synkronisere. Tjek forbindelsen.</string>
     <string name="interval_detail_load_timeout">Detaljerne tog for lang tid at indlæse. Tjek forbindelsen og tilføjelserne.</string>
     <string name="interval_history_watched">Du så den %1$s</string>
     <string name="interval_history_episodes">Sete afsnit: %1$d, senest %2$s</string>

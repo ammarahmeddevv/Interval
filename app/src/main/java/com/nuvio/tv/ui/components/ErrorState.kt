@@ -11,6 +11,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text as CoreText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -32,8 +36,12 @@ import com.nuvio.tv.R
 fun ErrorState(
     message: String,
     onRetry: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    /** Put D-pad focus on Retry, for errors that replace a focused spinner. */
+    focusRetry: Boolean = false
 ) {
+    val retryFocus = remember { FocusRequester() }
+    if (focusRetry) LaunchedEffect(Unit) { runCatching { retryFocus.requestFocus() } }
     val displayMessage = buildErrorStatePresentation(
         message = message,
         strings = rememberErrorStateStrings()
@@ -53,6 +61,7 @@ fun ErrorState(
         Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
         Button(
             onClick = onRetry,
+            modifier = Modifier.focusRequester(retryFocus),
             colors = ButtonDefaults.colors(
                 containerColor = NuvioTheme.colors.BackgroundCard,
                 contentColor = NuvioTheme.colors.TextPrimary,

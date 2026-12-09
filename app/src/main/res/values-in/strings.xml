@@ -3544,6 +3544,7 @@
     <string name="interval_home_because_you_gave">Karena kamu memberi %1$s %2$s★</string>
     <string name="interval_home_offline">Offline, menampilkan hasil tersimpan</string>
     <string name="interval_home_load_timeout">Katalog terlalu lama dimuat. Periksa koneksi dan add-on kamu.</string>
+    <string name="interval_library_load_timeout">Pustaka terlalu lama disinkronkan. Periksa koneksi kamu.</string>
     <string name="interval_detail_load_timeout">Detail terlalu lama dimuat. Periksa koneksi dan add-on kamu.</string>
     <string name="interval_history_watched">Kamu menontonnya pada %1$s</string>
     <string name="interval_history_episodes">Episode ditonton: %1$d, terakhir %2$s</string>

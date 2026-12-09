@@ -3700,6 +3700,7 @@
     <string name="interval_home_because_you_gave">Because you gave %1$s %2$s★</string>
     <string name="interval_home_offline">Offline, showing saved results</string>
     <string name="interval_home_load_timeout">Catalogs took too long to load. Check your connection and addons.</string>
+    <string name="interval_library_load_timeout">Your Library took too long to sync. Check your connection.</string>
     <string name="interval_detail_load_timeout">Details took too long to load. Check your connection and addons.</string>
     <string name="interval_history_watched">You watched this on %1$s</string>
     <string name="interval_history_episodes">%1$d episodes watched, last on %2$s</string>

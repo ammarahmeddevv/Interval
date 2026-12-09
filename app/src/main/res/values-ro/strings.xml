@@ -3647,6 +3647,7 @@
     <string name="interval_home_because_you_gave">Pentru că ai dat %2$s★ pentru %1$s</string>
     <string name="interval_home_offline">Offline, se afișează rezultatele salvate</string>
     <string name="interval_home_load_timeout">Cataloagele se încarcă prea greu. Verifică conexiunea și suplimentele.</string>
+    <string name="interval_library_load_timeout">Sincronizarea bibliotecii durează prea mult. Verifică conexiunea.</string>
     <string name="interval_detail_load_timeout">Detaliile se încarcă prea greu. Verifică conexiunea și suplimentele.</string>
     <string name="interval_history_watched">L-ai văzut pe %1$s</string>
     <string name="interval_history_episodes">Episoade văzute: %1$d, ultimul pe %2$s</string>

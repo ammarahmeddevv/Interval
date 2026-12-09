@@ -2900,6 +2900,7 @@
     <string name="interval_home_because_you_gave">Protože jsi dal %1$s %2$s★</string>
     <string name="interval_home_offline">Offline, zobrazují se uložené výsledky</string>
     <string name="interval_home_load_timeout">Katalogy se načítají příliš dlouho. Zkontroluj připojení a doplňky.</string>
+    <string name="interval_library_load_timeout">Synchronizace knihovny trvá příliš dlouho. Zkontroluj připojení.</string>
     <string name="interval_detail_load_timeout">Podrobnosti se načítají příliš dlouho. Zkontroluj připojení a doplňky.</string>
     <string name="interval_history_watched">Viděl jsi to %1$s</string>
     <string name="interval_history_episodes">Zhlédnuté díly: %1$d, naposledy %2$s</string>

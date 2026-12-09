@@ -3662,6 +3662,7 @@
     <string name="interval_home_because_you_gave">Vì bạn đã chấm %1$s %2$s★</string>
     <string name="interval_home_offline">Ngoại tuyến, đang hiển thị kết quả đã lưu</string>
     <string name="interval_home_load_timeout">Danh mục tải quá lâu. Hãy kiểm tra kết nối và tiện ích bổ sung.</string>
+    <string name="interval_library_load_timeout">Thư viện đồng bộ quá lâu. Hãy kiểm tra kết nối.</string>
     <string name="interval_detail_load_timeout">Thông tin chi tiết tải quá lâu. Hãy kiểm tra kết nối và tiện ích bổ sung.</string>
     <string name="interval_history_watched">Bạn đã xem vào %1$s</string>
     <string name="interval_history_episodes">Số tập đã xem: %1$d, gần nhất %2$s</string>

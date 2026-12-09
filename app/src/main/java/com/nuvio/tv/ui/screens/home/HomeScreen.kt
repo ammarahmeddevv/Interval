@@ -297,6 +297,7 @@ fun HomeScreen(
                 if (loadTimedOut) {
                     ErrorState(
                         message = stringResource(R.string.interval_home_load_timeout),
+                        focusRetry = true,
                         onRetry = {
                             loadAttempt++
                             viewModel.onEvent(HomeEvent.OnRetry)

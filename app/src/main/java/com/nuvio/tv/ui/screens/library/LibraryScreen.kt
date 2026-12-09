@@ -262,9 +262,13 @@ fun LibraryScreen(
         val loadingFocusRequester = remember { FocusRequester() }
         val loadingLabel = stringResource(R.string.library_syncing_library)
         LaunchedEffect(uiState.isLoading) {
-            loadingFocusRequester.requestFocus()
+            runCatching { loadingFocusRequester.requestFocus() }
         }
 
+        com.nuvio.tv.ui.components.TimedLoading(
+            message = stringResource(R.string.interval_library_load_timeout),
+            onRetry = viewModel::onRefresh
+        ) {
         Box(
             modifier = Modifier
                 .fillMaxSize(),
@@ -288,6 +292,7 @@ fun LibraryScreen(
                     color = NuvioTheme.colors.TextSecondary
                 )
             }
+        }
         }
         return
     }

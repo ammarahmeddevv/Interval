@@ -3617,6 +3617,7 @@
     <string name="interval_home_because_you_gave">Porque deste %2$s★ a %1$s</string>
     <string name="interval_home_offline">Offline, a mostrar resultados guardados</string>
     <string name="interval_home_load_timeout">Os catálogos demoraram demasiado a carregar. Verifica a ligação e os suplementos.</string>
+    <string name="interval_library_load_timeout">A tua biblioteca demorou demasiado a sincronizar. Verifica a ligação.</string>
     <string name="interval_detail_load_timeout">Os detalhes demoraram demasiado a carregar. Verifica a ligação e os suplementos.</string>
     <string name="interval_history_watched">Viste a %1$s</string>
     <string name="interval_history_episodes">Episódios vistos: %1$d, o último a %2$s</string>

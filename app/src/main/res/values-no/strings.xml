@@ -1188,6 +1188,7 @@
     <string name="interval_home_because_you_gave">Fordi du ga %1$s %2$s★</string>
     <string name="interval_home_offline">Frakoblet, viser lagrede resultater</string>
     <string name="interval_home_load_timeout">Katalogene brukte for lang tid på å laste. Sjekk tilkoblingen og tilleggene.</string>
+    <string name="interval_library_load_timeout">Biblioteket brukte for lang tid på å synkronisere. Sjekk tilkoblingen.</string>
     <string name="interval_detail_load_timeout">Detaljene brukte for lang tid på å laste. Sjekk tilkoblingen og tilleggene.</string>
     <string name="interval_history_watched">Du så den %1$s</string>
     <string name="interval_history_episodes">Sette episoder: %1$d, sist %2$s</string>

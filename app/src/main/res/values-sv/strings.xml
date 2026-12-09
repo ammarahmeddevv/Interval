@@ -1830,6 +1830,7 @@
     <string name="interval_home_because_you_gave">Eftersom du gav %1$s %2$s★</string>
     <string name="interval_home_offline">Offline, visar sparade resultat</string>
     <string name="interval_home_load_timeout">Katalogerna tog för lång tid att läsa in. Kontrollera anslutningen och tilläggen.</string>
+    <string name="interval_library_load_timeout">Biblioteket tog för lång tid att synkronisera. Kontrollera anslutningen.</string>
     <string name="interval_detail_load_timeout">Detaljerna tog för lång tid att läsa in. Kontrollera anslutningen och tilläggen.</string>
     <string name="interval_history_watched">Du såg den %1$s</string>
     <string name="interval_history_episodes">Sedda avsnitt: %1$d, senast %2$s</string>
