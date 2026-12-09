@@ -57,6 +57,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
@@ -154,10 +155,11 @@ fun IntervalWelcomeScreen(
                         Text(
                             "Interval",
                             color = Ink,
-                            fontSize = 56.sp,
+                            fontSize = 96.sp,
+                            lineHeight = 96.sp,
                             fontFamily = HankenGroteskFamily,
                             fontWeight = FontWeight.ExtraBold,
-                            letterSpacing = (-1).sp
+                            letterSpacing = (-0.04).em
                         )
                         Spacer(Modifier.height(16.dp))
                         Body(stringResource(R.string.interval_welcome_pitch))
@@ -213,7 +215,7 @@ fun IntervalWelcomeScreen(
 
 @Composable
 private fun Heading(text: String) {
-    Text(text, color = Ink, fontSize = 40.sp, fontFamily = HankenGroteskFamily, fontWeight = FontWeight.Bold, letterSpacing = (-0.5).sp)
+    Text(text, color = Ink, fontSize = 48.sp, fontFamily = HankenGroteskFamily, fontWeight = FontWeight.Bold, letterSpacing = (-0.03).em)
     Spacer(Modifier.height(14.dp))
 }
 

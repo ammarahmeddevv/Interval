@@ -50,6 +50,7 @@ A movies-and-TV app for Android TV, built for the remote. It is made for one hou
 - Type: Hanken Grotesk. Meta joined with commas, never middle dots. White pill for the main action, round translucent icon buttons, white focus ring.
 - Library as a shelf of spines in each title's colour, wearing its logo.
 - Left out: glass panels, red buttons, autoplaying trailers, poster walls under a faded hero.
+- Type reference (2026-12-09, angelluiscreator.com): large grotesk headings set tight (about -0.03em), one idea per screen, lots of empty space, chrome reduced to one small pill. Applied to the theme's display and headline styles and to the welcome.
 
 ## 3. Navigation and the remote
 
