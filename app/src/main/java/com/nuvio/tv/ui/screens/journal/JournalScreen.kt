@@ -197,7 +197,8 @@ private fun LazyListScope.diary(diary: List<DiaryEntry>, rows: RowFocus, onOpen:
 
 private fun LazyListScope.favourites(favourites: List<Favourite>, rows: RowFocus, onOpen: (String, String, String?) -> Unit) {
     if (favourites.isEmpty()) {
-        item { Empty(stringResource(R.string.interval_journal_favourites_empty)) }
+        // The stats follow straight after, so the hint needs room below it.
+        item { androidx.compose.foundation.layout.Box(Modifier.padding(bottom = NuvioTheme.spacing.xl)) { Empty(stringResource(R.string.interval_journal_favourites_empty)) } }
         return
     }
     for ((isShow, group) in favourites.groupBy { it.isShow }.toSortedMap()) {
