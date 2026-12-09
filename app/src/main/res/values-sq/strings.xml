@@ -1733,6 +1733,7 @@
     <string name="library_sort_added_asc">Shtuar ↑</string>
     <string name="library_sort_title_asc">Titulli A-Z</string>
     <string name="library_sort_title_desc">Titulli Z-A</string>
+    <string name="library_sort_rating_desc">Vlerësimi ↓</string>
     <string name="library_manage_lists">Menaxho listat</string>
     <string name="library_manage_trakt_lists">Menaxho listat Trakt</string>
     <string name="library_no_lists">Ende nuk ka lista personale.</string>

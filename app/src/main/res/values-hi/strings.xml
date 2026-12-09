@@ -797,6 +797,7 @@
     <string name="library_sort_added_asc">जोड़ा गया ↑</string>
     <string name="library_sort_title_asc">टाइटल A-Z</string>
     <string name="library_sort_title_desc">टाइटल Z-A</string>
+    <string name="library_sort_rating_desc">रेटिंग ↓</string>
     <string name="library_manage_lists">लिस्ट मैनेज करें</string>
     <string name="library_manage_trakt_lists">Trakt लिस्ट मैनेज करें</string>
     <string name="library_no_lists">अभी कोई व्यक्तिगत लिस्ट नहीं है।</string>

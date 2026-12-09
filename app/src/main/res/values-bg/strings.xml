@@ -2103,6 +2103,7 @@
     <string name="library_sort_released_asc">Издадена ↑</string>
     <string name="library_sort_title_asc">Заглавие от А до Я</string>
     <string name="library_sort_title_desc">Заглавие ZA</string>
+    <string name="library_sort_rating_desc">Оценка ↓</string>
     <string name="library_error_sort_failed">Не можа да се зареди редът на сортиране. Показване на реда на доставчиците.</string>
     <string name="library_manage_lists">Управление на списъци</string>
     <string name="library_manage_trakt_lists">Управление на списъци с Trakt</string>

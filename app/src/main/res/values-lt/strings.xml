@@ -797,6 +797,7 @@
     <string name="library_sort_added_asc">Pridėta (nuo seniausių)</string>
     <string name="library_sort_title_asc">Pavadinimas A-Z</string>
     <string name="library_sort_title_desc">Pavadinimas Z-A</string>
+    <string name="library_sort_rating_desc">Įvertinimas ↓</string>
     <string name="library_manage_lists">Valdyti sąrašus</string>
     <string name="library_manage_trakt_lists">Valdyti „Trakt“ sąrašus</string>
     <string name="library_no_lists">Asmeninių sąrašų dar nėra.</string>

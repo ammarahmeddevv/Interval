@@ -2236,6 +2236,7 @@
     <string name="library_sort_released_asc">Megjelenés szerint ↑</string>
     <string name="library_sort_title_asc">Cím A-Z</string>
     <string name="library_sort_title_desc">Cím Z-A</string>
+    <string name="library_sort_rating_desc">Értékelés szerint ↓</string>
     <string name="library_error_sort_failed">Nem sikerült betölteni a rendezési sorrendet. A szolgáltatói sorrend látható.</string>
     <string name="library_manage_lists">Listák kezelése</string>
     <string name="library_manage_trakt_lists">Trakt listák kezelése</string>

@@ -1981,6 +1981,7 @@
     <string name="library_sort_added_asc">添加 ↑</string>
     <string name="library_sort_title_asc">标题 A-Z</string>
     <string name="library_sort_title_desc">标题 Z-A</string>
+    <string name="library_sort_rating_desc">评分 ↓</string>
     <string name="library_manage_lists">管理列表</string>
     <string name="library_manage_trakt_lists">管理 Trakt 列表</string>
     <string name="library_no_lists">暂无个人列表。</string>

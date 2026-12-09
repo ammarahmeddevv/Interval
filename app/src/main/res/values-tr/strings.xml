@@ -2209,6 +2209,7 @@
     <string name="library_sort_released_asc">Yayın Tarihi ↑</string>
     <string name="library_sort_title_asc">A\'dan Z\'ye İsim</string>
     <string name="library_sort_title_desc">Z\'den A\'ya İsim</string>
+    <string name="library_sort_rating_desc">Puan ↓</string>
     <string name="library_error_sort_failed">Sıralama düzeni yüklenemedi. Sağlayıcı sırası gösteriliyor.</string>
     <string name="library_manage_lists">Listeleri Yönet</string>
     <string name="library_manage_trakt_lists">Trakt Listelerini Yönet</string>

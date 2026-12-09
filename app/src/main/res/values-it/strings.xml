@@ -1893,6 +1893,7 @@
 <string name="library_sort_added_asc">Aggiunti ↑</string>
 <string name="library_sort_title_asc">Titolo A-Z</string>
 <string name="library_sort_title_desc">Titolo Z-A</string>
+<string name="library_sort_rating_desc">Valutazione ↓</string>
 <string name="library_manage_lists">Gestisci liste</string>
 <string name="library_manage_trakt_lists">Gestisci liste Trakt</string>
 <string name="library_no_lists">Ancora nessuna lista personale.</string>

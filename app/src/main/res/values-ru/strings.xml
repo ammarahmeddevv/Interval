@@ -1279,6 +1279,7 @@
     <string name="library_sort_added_asc">Добавлено ↑</string>
     <string name="library_sort_title_asc">Название А-Я</string>
     <string name="library_sort_title_desc">Название Я-А</string>
+    <string name="library_sort_rating_desc">Рейтинг ↓</string>
     <string name="library_manage_lists">Управление списками</string>
     <string name="library_manage_trakt_lists">Управление списками Trakt</string>
     <string name="library_no_lists">Пока нет личных списков.</string>

@@ -158,6 +158,28 @@ class LibrarySortingTest {
         assertEquals(LibrarySortOption.ADDED_DESC, f.viewModel.uiState.value.selectedSortOption)
     }
 
+    @Test
+    fun `local library sorts by release year and by rating with unrated items last`() = runTest {
+        val f = LibraryViewModelTestFixture()
+        f.source.value = com.nuvio.tv.domain.model.LibrarySourceMode.LOCAL
+        fun e(name: String, year: String?, rating: Float?) = com.nuvio.tv.domain.model.LibraryEntry(
+            id = name, type = "movie", name = name, poster = null, background = null, logo = null,
+            description = null, releaseInfo = year, imdbRating = rating, genres = emptyList(), addonBaseUrl = null)
+        f.items.value = listOf(e("Zulu", "1999", 7.1f), e("Alpha", "2024", null), e("Bravo", "2010", 8.4f))
+        runCurrent()
+        assertTrue(f.viewModel.uiState.value.availableSortOptions.contains(LibrarySortOption.RATING_DESC))
+        val expected = mapOf(
+            LibrarySortOption.RELEASED_DESC to listOf("Alpha", "Bravo", "Zulu"),
+            LibrarySortOption.RELEASED_ASC to listOf("Zulu", "Bravo", "Alpha"),
+            LibrarySortOption.RATING_DESC to listOf("Bravo", "Zulu", "Alpha"),
+        )
+        expected.forEach { (option, names) ->
+            f.viewModel.onSelectSortOption(option)
+            runCurrent()
+            assertEquals(option.name, names, f.viewModel.uiState.value.visibleItems.map { it.name })
+        }
+    }
+
     private fun populatedFixture(sorter: TrackingLibrarySorter): LibraryViewModelTestFixture {
         val f = LibraryViewModelTestFixture(sorter)
         val items = decodeMdbListLibraryPage("""[

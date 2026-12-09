@@ -1608,6 +1608,7 @@
     <string name="library_sort_added_asc">Tilføjet ↑</string>
     <string name="library_sort_title_asc">Titel A-Z</string>
     <string name="library_sort_title_desc">Titel Z-A</string>
+    <string name="library_sort_rating_desc">Bedømmelse ↓</string>
     <string name="library_manage_lists">Administrer lister</string>
     <string name="library_manage_trakt_lists">Administrer Trakt-lister</string>
     <string name="library_no_lists">Ingen personlige lister endnu.</string>

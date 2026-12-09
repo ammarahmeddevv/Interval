@@ -1388,6 +1388,7 @@
     <string name="library_sort_added_asc">சேர்த்தது ↑</string>
     <string name="library_sort_title_asc">தலைப்பு A-Z</string>
     <string name="library_sort_title_desc">தலைப்பு Z-A</string>
+    <string name="library_sort_rating_desc">மதிப்பீடு ↓</string>
     <string name="library_manage_lists">பட்டியல்களை நிர்வகி</string>
     <string name="library_manage_trakt_lists">ட்ராக்ட் பட்டியல்களை நிர்வகி</string>
     <string name="library_no_lists">தனிப்பட்ட பட்டியல்கள் இன்னும் இல்லை.</string>

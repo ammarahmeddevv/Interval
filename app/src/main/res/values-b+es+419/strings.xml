@@ -2244,6 +2244,7 @@
     <string name="library_sort_released_asc">Fecha de estreno ↑</string>
     <string name="library_sort_title_asc">Título A-Z</string>
     <string name="library_sort_title_desc">Título Z-A</string>
+    <string name="library_sort_rating_desc">Calificación ↓</string>
     <string name="library_error_sort_failed">No se pudo cargar el orden de clasificación. Se muestra el orden del proveedor.</string>
     <string name="library_manage_lists">Administrar listas</string>
     <string name="library_manage_trakt_lists">Administrar listas de Trakt</string>

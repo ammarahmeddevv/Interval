@@ -1075,6 +1075,7 @@
     <string name="library_sort_added_asc">Dodano ↑</string>
     <string name="library_sort_title_asc">Naslov A-Ž</string>
     <string name="library_sort_title_desc">Naslov Ž-A</string>
+    <string name="library_sort_rating_desc">Ocjena ↓</string>
     <string name="library_manage_lists">Upravljaj Listama</string>
     <string name="library_manage_trakt_lists">Upravljaj Trakt Listama</string>
     <string name="library_no_lists">Još nema ličnih listi.</string>

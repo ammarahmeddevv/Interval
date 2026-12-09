@@ -2130,6 +2130,7 @@
     <string name="library_sort_released_asc">Lançamento ↑</string>
     <string name="library_sort_title_asc">Título A-Z</string>
     <string name="library_sort_title_desc">Título Z-A</string>
+    <string name="library_sort_rating_desc">Avaliação ↓</string>
     <string name="library_error_sort_failed">Não foi possível carregar a ordem. Exibindo a ordem do provedor.</string>
     <string name="library_manage_lists">Gerenciar Listas</string>
     <string name="library_manage_trakt_lists">Gerenciar Listas do Trakt</string>

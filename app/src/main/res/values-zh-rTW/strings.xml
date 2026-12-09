@@ -1981,6 +1981,7 @@
     <string name="library_sort_added_asc">新增 ↑</string>
     <string name="library_sort_title_asc">標題 A-Z</string>
     <string name="library_sort_title_desc">標題 Z-A</string>
+    <string name="library_sort_rating_desc">評分 ↓</string>
     <string name="library_manage_lists">管理清單</string>
     <string name="library_manage_trakt_lists">管理 Trakt 清單</string>
     <string name="library_no_lists">尚無個人清單。</string>

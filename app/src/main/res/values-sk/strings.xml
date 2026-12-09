@@ -1559,6 +1559,7 @@
     <string name="library_sort_added_asc">Pridané ↑</string>
     <string name="library_sort_title_asc">Názov A-Z</string>
     <string name="library_sort_title_desc">Názov Z-A</string>
+    <string name="library_sort_rating_desc">Najlepšie hodnotené</string>
     <string name="library_manage_lists">Spravovať zoznamy</string>
     <string name="library_manage_trakt_lists">Spravovať Trakt zoznamy</string>
     <string name="library_no_lists">Zatiaľ žiadne osobné zoznamy.</string>

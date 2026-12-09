@@ -2234,6 +2234,7 @@
     <string name="library_sort_released_asc">Lansare ↑</string>
     <string name="library_sort_title_asc">Titlu A-Z</string>
     <string name="library_sort_title_desc">Titlu Z-A</string>
+    <string name="library_sort_rating_desc">Notă ↓</string>
     <string name="library_error_sort_failed">Nu s-a putut încărca ordinea de sortare. Se afișează ordinea furnizorului.</string>
     <string name="library_manage_lists">Gestionează listele</string>
     <string name="library_manage_trakt_lists">Gestionează listele Trakt</string>

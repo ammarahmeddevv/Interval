@@ -1602,6 +1602,7 @@
     <string name="library_sort_added_asc">Додано ↑</string>
     <string name="library_sort_title_asc">Назва А-Я</string>
     <string name="library_sort_title_desc">Назва Я-А</string>
+    <string name="library_sort_rating_desc">Рейтинг ↓</string>
     <string name="library_manage_lists">Керування списками</string>
     <string name="library_manage_trakt_lists">Керування списками Trakt</string>
     <string name="library_no_lists">Поки що немає особистих списків.</string>

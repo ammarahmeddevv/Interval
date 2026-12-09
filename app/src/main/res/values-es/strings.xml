@@ -2127,6 +2127,7 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="library_sort_released_asc">Estreno ↑</string>
     <string name="library_sort_title_asc">Título A-Z</string>
     <string name="library_sort_title_desc">Título Z-A</string>
+    <string name="library_sort_rating_desc">Valoración ↓</string>
     <string name="library_error_sort_failed">No se pudo cargar el orden. Se muestra el orden del proveedor.</string>
     <string name="library_manage_lists">Administrar listas</string>
     <string name="library_manage_trakt_lists">Administrar listas de Trakt</string>

@@ -2132,6 +2132,7 @@
     <string name="library_sort_released_asc">公開日 ↑</string>
     <string name="library_sort_title_asc">タイトル A-Z</string>
     <string name="library_sort_title_desc">タイトル Z-A</string>
+    <string name="library_sort_rating_desc">評価 ↓</string>
     <string name="library_error_sort_failed">並べ替え順を読み込めませんでした。プロバイダー順で表示しています。</string>
     <string name="library_manage_lists">リストを管理</string>
     <string name="library_manage_trakt_lists">Traktリスト管理</string>

@@ -1025,6 +1025,7 @@
     <string name="library_sort_added_asc">Dodane ↑</string>
     <string name="library_sort_title_asc">Tytuł A-Z</string>
     <string name="library_sort_title_desc">Tytuł Z-A</string>
+    <string name="library_sort_rating_desc">Ocena ↓</string>
     <string name="cw_action_start_from_beginning">Zacznij od początku</string>
     <string name="library_manage_lists">Zarządzaj listami</string>
     <string name="library_manage_trakt_lists">Zarządzaj listami Trakt</string>

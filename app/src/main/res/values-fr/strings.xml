@@ -2246,6 +2246,7 @@
     <string name="library_sort_released_asc">Sortie ↑</string>
     <string name="library_sort_title_asc">Titre A-Z</string>
     <string name="library_sort_title_desc">Titre Z-A</string>
+    <string name="library_sort_rating_desc">Note ↓</string>
     <string name="library_error_sort_failed">Impossible de charger l’ordre de tri. Affichage de l’ordre du fournisseur.</string>
     <string name="library_manage_lists">Gérer les listes</string>
     <string name="library_manage_trakt_lists">Gérer les listes Trakt</string>

@@ -853,6 +853,7 @@
     <string name="library_sort_added_asc">Tillagd ↑</string>
     <string name="library_sort_title_asc">Titel A-Ö</string>
     <string name="library_sort_title_desc">Titel Ö-A</string>
+    <string name="library_sort_rating_desc">Betyg ↓</string>
     <string name="library_manage_lists">Hantera listor</string>
     <string name="library_manage_trakt_lists">Hantera Trakt-listor</string>
     <string name="library_no_lists">Inga personliga listor ännu.</string>

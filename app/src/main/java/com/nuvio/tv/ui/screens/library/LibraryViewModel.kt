@@ -76,12 +76,13 @@ enum class LibrarySortOption(
     RELEASED_DESC("released_desc", R.string.library_sort_released_desc),
     RELEASED_ASC("released_asc", R.string.library_sort_released_asc),
     TITLE_ASC("title_asc", R.string.library_sort_title_asc),
-    TITLE_DESC("title_desc", R.string.library_sort_title_desc);
+    TITLE_DESC("title_desc", R.string.library_sort_title_desc),
+    RATING_DESC("rating_desc", R.string.library_sort_rating_desc);
 
     companion object {
         val TrackingOptions = listOf(DEFAULT, ADDED_DESC, ADDED_ASC, TITLE_ASC, TITLE_DESC)
         val MdbListOptions = listOf(DEFAULT, ADDED_DESC, ADDED_ASC, RELEASED_DESC, RELEASED_ASC, TITLE_ASC, TITLE_DESC)
-        val LocalOptions = listOf(ADDED_DESC, ADDED_ASC, TITLE_ASC, TITLE_DESC)
+        val LocalOptions = listOf(ADDED_DESC, ADDED_ASC, RELEASED_DESC, RELEASED_ASC, RATING_DESC, TITLE_ASC, TITLE_DESC)
     }
 }
 
@@ -1037,6 +1038,11 @@ class LibraryViewModel @Inject constructor(
             )
             LibrarySortOption.TITLE_DESC -> watchedFiltered.sortedWith(
                 compareByDescending<LibraryEntry> { titleSortKey(it.name.ifBlank { it.id }) }
+                    .thenBy { it.id }
+            )
+            LibrarySortOption.RATING_DESC -> watchedFiltered.sortedWith(
+                compareBy<LibraryEntry, Float?>(nullsLast(reverseOrder())) { it.imdbRating }
+                    .thenBy(String.CASE_INSENSITIVE_ORDER) { it.name.ifBlank { it.id } }
                     .thenBy { it.id }
             )
         }

@@ -1404,6 +1404,7 @@
     <string name="library_sort_added_asc">Hinzugefügt ↑</string>
     <string name="library_sort_title_asc">Titel A-Z</string>
     <string name="library_sort_title_desc">Titel Z-A</string>
+    <string name="library_sort_rating_desc">Bewertung ↓</string>
     <string name="library_manage_lists">Listen verwalten</string>
     <string name="library_manage_trakt_lists">Trakt-Listen verwalten</string>
     <string name="library_no_lists">Noch keine persönlichen Listen.</string>

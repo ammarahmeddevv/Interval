@@ -914,6 +914,7 @@
     <string name="library_sort_added_asc">Lagt til ↑</string>
     <string name="library_sort_title_asc">Tittel A-Å</string>
     <string name="library_sort_title_desc">Tittel Å-A</string>
+    <string name="library_sort_rating_desc">Vurdering ↓</string>
     <string name="library_manage_lists">Administrer lister</string>
     <string name="library_manage_trakt_lists">Administrer Trakt-lister</string>
     <string name="library_no_lists">Ingen personlige lister ennå.</string>

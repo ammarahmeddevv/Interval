@@ -1976,6 +1976,7 @@
     <string name="library_sort_added_asc">প্রাচীনতম যোগ করা হয়েছে</string>
     <string name="library_sort_title_asc">শিরোনাম A-Z</string>
     <string name="library_sort_title_desc">শিরোনাম Z-A</string>
+    <string name="library_sort_rating_desc">রেটিং ↓</string>
     <string name="library_error_sort_failed">সাজানোর অর্ডার লোড করা যায়নি। প্রদানকারীর অর্ডার দেখানো হচ্ছে।</string>
     <string name="library_manage_lists">লিস্ট ম্যানেজ করুন</string>
     <string name="library_manage_trakt_lists">Trakt লিস্ট ম্যানেজ করুন</string>
