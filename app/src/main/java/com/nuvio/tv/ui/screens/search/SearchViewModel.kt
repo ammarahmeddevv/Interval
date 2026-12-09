@@ -45,6 +45,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import javax.inject.Inject
 
 @HiltViewModel
@@ -1127,78 +1128,86 @@ class SearchViewModel @Inject constructor(
                 state.selectedDiscoverGenre?.takeIf { it.isNotBlank() }?.let { put("genre", it) }
             }
 
-            catalogRepository.getCatalog(
-                addonBaseUrl = selectedCatalog.addonBaseUrl,
-                addonId = selectedCatalog.addonId,
-                addonName = selectedCatalog.addonName,
-                catalogId = selectedCatalog.catalogId,
-                catalogName = selectedCatalog.catalogName,
-                type = selectedCatalog.type,
-                skip = skip,
-                skipStep = selectedCatalog.skipStep,
-                extraArgs = extraArgs,
-                supportsSkip = selectedCatalog.supportsSkip,
-                posterScreen = com.nuvio.tv.core.poster.CustomPosterScreen.SEARCH
-            ).collect { result ->
-                if (_uiState.value.discoverLocation == DiscoverLocation.OFF) return@collect
-                when (result) {
-                    is NetworkResult.Success -> {
-                        val incoming = result.data.items
-                        val existing = if (reset) {
-                            emptyList()
-                        } else {
-                            _uiState.value.discoverResults + _uiState.value.pendingDiscoverResults
+            // Spec 5.3: a slow addon (60 s read timeout) ends in the empty state instead of an endless spinner.
+            val finished = withTimeoutOrNull(DISCOVER_LOAD_TIMEOUT_MS) {
+                catalogRepository.getCatalog(
+                    addonBaseUrl = selectedCatalog.addonBaseUrl,
+                    addonId = selectedCatalog.addonId,
+                    addonName = selectedCatalog.addonName,
+                    catalogId = selectedCatalog.catalogId,
+                    catalogName = selectedCatalog.catalogName,
+                    type = selectedCatalog.type,
+                    skip = skip,
+                    skipStep = selectedCatalog.skipStep,
+                    extraArgs = extraArgs,
+                    supportsSkip = selectedCatalog.supportsSkip,
+                    posterScreen = com.nuvio.tv.core.poster.CustomPosterScreen.SEARCH
+                ).collect { result ->
+                    if (_uiState.value.discoverLocation == DiscoverLocation.OFF) return@collect
+                    when (result) {
+                        is NetworkResult.Success -> {
+                            val incoming = result.data.items
+                            val existing = if (reset) {
+                                emptyList()
+                            } else {
+                                _uiState.value.discoverResults + _uiState.value.pendingDiscoverResults
+                            }
+                            val existingKeys = existing.asSequence()
+                                .map { "${it.apiType}:${it.id}" }
+                                .toSet()
+                            val hasNewUniqueIncoming = incoming.any { item ->
+                                "${item.apiType}:${item.id}" !in existingKeys
+                            }
+                            val merged = if (reset) incoming else (existing + incoming)
+                            val rawDeduped = merged.distinctBy { "${it.apiType}:${it.id}" }
+                            val deduped = if (hideUnreleasedContent) {
+                                val today = LocalDate.now()
+                                rawDeduped.filterNot { it.isUnreleased(today) }
+                            } else {
+                                rawDeduped
+                            }
+                            val shouldRevealBatch = !reset && revealBatchAfterNextDiscoverFetch
+                            val visibleLimit = if (reset) {
+                                DISCOVER_INITIAL_LIMIT
+                            } else if (shouldRevealBatch) {
+                                (visibleCountBeforeRequest + DISCOVER_SHOW_MORE_BATCH)
+                                    .coerceAtLeast(DISCOVER_INITIAL_LIMIT)
+                            } else {
+                                visibleCountBeforeRequest.coerceAtLeast(DISCOVER_INITIAL_LIMIT)
+                            }
+                            val visible = deduped.take(visibleLimit)
+                            val pending = deduped.drop(visibleLimit)
+                            val shouldStopPagination = !reset && !hasNewUniqueIncoming
+                            _uiState.update {
+                                it.copy(
+                                    discoverLoading = false,
+                                    discoverLoadingMore = false,
+                                    discoverResults = visible,
+                                    pendingDiscoverResults = pending,
+                                    discoverHasMore = if (shouldStopPagination) false else result.data.hasMore,
+                                    discoverNextSkip = if (shouldStopPagination) it.discoverNextSkip else result.data.nextCatalogSkip()
+                                )
+                            }
+                            revealBatchAfterNextDiscoverFetch = false
                         }
-                        val existingKeys = existing.asSequence()
-                            .map { "${it.apiType}:${it.id}" }
-                            .toSet()
-                        val hasNewUniqueIncoming = incoming.any { item ->
-                            "${item.apiType}:${item.id}" !in existingKeys
+                        is NetworkResult.Error -> {
+                            revealBatchAfterNextDiscoverFetch = false
+                            _uiState.update {
+                                it.copy(
+                                    discoverLoading = false,
+                                    discoverLoadingMore = false,
+                                    discoverHasMore = false
+                                )
+                            }
                         }
-                        val merged = if (reset) incoming else (existing + incoming)
-                        val rawDeduped = merged.distinctBy { "${it.apiType}:${it.id}" }
-                        val deduped = if (hideUnreleasedContent) {
-                            val today = LocalDate.now()
-                            rawDeduped.filterNot { it.isUnreleased(today) }
-                        } else {
-                            rawDeduped
-                        }
-                        val shouldRevealBatch = !reset && revealBatchAfterNextDiscoverFetch
-                        val visibleLimit = if (reset) {
-                            DISCOVER_INITIAL_LIMIT
-                        } else if (shouldRevealBatch) {
-                            (visibleCountBeforeRequest + DISCOVER_SHOW_MORE_BATCH)
-                                .coerceAtLeast(DISCOVER_INITIAL_LIMIT)
-                        } else {
-                            visibleCountBeforeRequest.coerceAtLeast(DISCOVER_INITIAL_LIMIT)
-                        }
-                        val visible = deduped.take(visibleLimit)
-                        val pending = deduped.drop(visibleLimit)
-                        val shouldStopPagination = !reset && !hasNewUniqueIncoming
-                        _uiState.update {
-                            it.copy(
-                                discoverLoading = false,
-                                discoverLoadingMore = false,
-                                discoverResults = visible,
-                                pendingDiscoverResults = pending,
-                                discoverHasMore = if (shouldStopPagination) false else result.data.hasMore,
-                                discoverNextSkip = if (shouldStopPagination) it.discoverNextSkip else result.data.nextCatalogSkip()
-                            )
-                        }
-                        revealBatchAfterNextDiscoverFetch = false
+                        NetworkResult.Loading -> Unit
                     }
-                    is NetworkResult.Error -> {
-                        revealBatchAfterNextDiscoverFetch = false
-                        _uiState.update {
-                            it.copy(
-                                discoverLoading = false,
-                                discoverLoadingMore = false,
-                                discoverHasMore = false
-                            )
-                        }
-                    }
-                    NetworkResult.Loading -> Unit
                 }
+                true
+            }
+            if (finished == null) {
+                revealBatchAfterNextDiscoverFetch = false
+                _uiState.update { it.copy(discoverLoading = false, discoverLoadingMore = false) }
             }
         }
     }
@@ -1246,3 +1255,5 @@ internal fun resolveDiscoverCatalog(
     catalogs.firstOrNull { it.key == preferredKey }
         ?: catalogs.firstOrNull { it.key == currentKey }
         ?: catalogs.firstOrNull()
+
+private const val DISCOVER_LOAD_TIMEOUT_MS = 12_000L
