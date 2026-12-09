@@ -3559,6 +3559,7 @@
     <string name="interval_home_because_you_gave">Επειδή έδωσες στο %1$s %2$s★</string>
     <string name="interval_home_offline">Εκτός σύνδεσης, εμφανίζονται αποθηκευμένα αποτελέσματα</string>
     <string name="interval_home_load_timeout">Οι κατάλογοι αργούν πολύ να φορτώσουν. Έλεγξε τη σύνδεση και τα πρόσθετα.</string>
+    <string name="interval_detail_load_timeout">Οι λεπτομέρειες αργούν πολύ να φορτώσουν. Έλεγξε τη σύνδεση και τα πρόσθετα.</string>
     <string name="interval_history_watched">Το είδες στις %1$s</string>
     <string name="interval_history_episodes">Επεισόδια που είδες: %1$d, τελευταίο στις %2$s</string>
     <string name="interval_stream_copy_link">Αντιγραφή συνδέσμου</string>

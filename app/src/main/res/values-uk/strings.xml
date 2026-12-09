@@ -2797,6 +2797,7 @@
     <string name="interval_home_because_you_gave">Бо ви поставили %1$s %2$s★</string>
     <string name="interval_home_offline">Немає мережі, показано збережені результати</string>
     <string name="interval_home_load_timeout">Каталоги завантажуються надто довго. Перевірте з’єднання та додатки.</string>
+    <string name="interval_detail_load_timeout">Подробиці завантажуються надто довго. Перевірте з’єднання та додатки.</string>
     <string name="interval_history_watched">Ви дивилися %1$s</string>
     <string name="interval_history_episodes">Переглянуто серій: %1$d, остання %2$s</string>
     <string name="interval_stream_copy_link">Копіювати посилання</string>

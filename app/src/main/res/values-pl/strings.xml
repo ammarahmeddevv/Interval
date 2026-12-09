@@ -3730,6 +3730,7 @@
     <string name="interval_home_because_you_gave">Bo dałeś %1$s %2$s★</string>
     <string name="interval_home_offline">Offline, wyświetlane są zapisane wyniki</string>
     <string name="interval_home_load_timeout">Katalogi ładują się zbyt długo. Sprawdź połączenie i dodatki.</string>
+    <string name="interval_detail_load_timeout">Szczegóły ładują się zbyt długo. Sprawdź połączenie i dodatki.</string>
     <string name="interval_history_watched">Obejrzane %1$s</string>
     <string name="interval_history_episodes">Obejrzane odcinki: %1$d, ostatni %2$s</string>
     <string name="interval_stream_copy_link">Kopiuj link</string>

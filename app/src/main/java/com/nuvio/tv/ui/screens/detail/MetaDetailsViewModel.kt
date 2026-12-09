@@ -851,8 +851,26 @@ class MetaDetailsViewModel @Inject constructor(
         }
     }
 
+    private var metaLoadJob: kotlinx.coroutines.Job? = null
+
     private fun loadMeta() {
+        metaLoadJob?.cancel()
+        val load = viewModelScope.launch { loadMetaNow() }
+        metaLoadJob = load
+        // Spec 5.3: no spinner outlives 12 s; slow addons (60 s read timeout each) end in an error with Retry.
         viewModelScope.launch {
+            delay(META_LOAD_TIMEOUT_MS)
+            if (load.isActive && metaLoadJob === load && _uiState.value.isLoading && _uiState.value.meta == null) {
+                load.cancel()
+                _uiState.update {
+                    it.copy(isLoading = false, error = context.getString(R.string.interval_detail_load_timeout))
+                }
+            }
+        }
+    }
+
+    private suspend fun loadMetaNow() {
+        run {
             cancelCommentsRequests()
             val mdbListSettings = mdbListSettingsDataStore.settings.first()
             mdbListSettingsAtLoad = mdbListSettings
@@ -3587,6 +3605,7 @@ internal fun shouldPromptRating(
 ): Boolean = watched && last != null && last.first == ids.first && last.second == ids.second && !last.third
 
 private const val EPISODE_RATING_PROMPT_WINDOW_MS = 10 * 60_000L
+private const val META_LOAD_TIMEOUT_MS = 12_000L
 
 /** The single episode added since [previous] for the same show, or null on a first answer or a batch mark. */
 internal fun newlyWatchedEpisode(previous: Set<Pair<Int, Int>>?, current: Set<Pair<Int, Int>>): Pair<Int, Int>? =

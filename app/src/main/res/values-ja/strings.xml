@@ -3497,6 +3497,7 @@
     <string name="interval_home_because_you_gave">%1$s に %2$s★ をつけたあなたへ</string>
     <string name="interval_home_offline">オフライン: 保存済みの結果を表示しています</string>
     <string name="interval_home_load_timeout">カタログの読み込みに時間がかかりすぎています。接続とアドオンを確認してください。</string>
+    <string name="interval_detail_load_timeout">詳細の読み込みに時間がかかりすぎています。接続とアドオンを確認してください。</string>
     <string name="interval_history_watched">%1$s に視聴</string>
     <string name="interval_history_episodes">視聴したエピソード: %1$d（最後は %2$s）</string>
     <string name="interval_stream_copy_link">リンクをコピー</string>

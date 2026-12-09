@@ -3650,6 +3650,7 @@
     <string name="interval_home_because_you_gave">Perché hai dato %2$s★ a %1$s</string>
     <string name="interval_home_offline">Offline, vengono mostrati i risultati salvati</string>
     <string name="interval_home_load_timeout">I cataloghi impiegano troppo a caricarsi. Controlla la connessione e gli add-on.</string>
+    <string name="interval_detail_load_timeout">I dettagli impiegano troppo a caricarsi. Controlla la connessione e gli add-on.</string>
     <string name="interval_history_watched">L\'hai visto il %1$s</string>
     <string name="interval_history_episodes">Episodi visti: %1$d, l\'ultimo il %2$s</string>
     <string name="interval_stream_copy_link">Copia link</string>

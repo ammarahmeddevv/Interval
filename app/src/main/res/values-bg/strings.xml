@@ -3468,6 +3468,7 @@
     <string name="interval_home_because_you_gave">Защото даде на %1$s %2$s★</string>
     <string name="interval_home_offline">Няма връзка, показват се запазени резултати</string>
     <string name="interval_home_load_timeout">Каталозите се зареждат твърде дълго. Проверете връзката и добавките.</string>
+    <string name="interval_detail_load_timeout">Подробностите се зареждат твърде дълго. Проверете връзката и добавките.</string>
     <string name="interval_history_watched">Гледа го на %1$s</string>
     <string name="interval_history_episodes">Гледани епизоди: %1$d, последно на %2$s</string>
     <string name="interval_stream_copy_link">Копирай връзката</string>

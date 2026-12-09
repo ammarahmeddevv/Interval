@@ -3711,6 +3711,7 @@
     <string name="interval_home_because_you_gave">لأنك منحت %1$s %2$s★</string>
     <string name="interval_home_offline">غير متصل، تُعرض النتائج المحفوظة</string>
     <string name="interval_home_load_timeout">استغرق تحميل الفهارس وقتًا طويلًا. تحقّق من الاتصال والإضافات.</string>
+    <string name="interval_detail_load_timeout">استغرق تحميل التفاصيل وقتًا طويلًا. تحقّق من الاتصال والإضافات.</string>
     <string name="interval_history_watched">شاهدته في %1$s</string>
     <string name="interval_history_episodes">حلقات تمت مشاهدتها: %1$d، آخرها في %2$s</string>
     <string name="interval_stream_copy_link">نسخ الرابط</string>

@@ -3637,6 +3637,7 @@
     <string name="interval_home_because_you_gave">Omdat je %1$s %2$s★ gaf</string>
     <string name="interval_home_offline">Offline, opgeslagen resultaten worden getoond</string>
     <string name="interval_home_load_timeout">Catalogi laden te lang. Controleer je verbinding en add-ons.</string>
+    <string name="interval_detail_load_timeout">Details laden te lang. Controleer je verbinding en add-ons.</string>
     <string name="interval_history_watched">Je zag dit op %1$s</string>
     <string name="interval_history_episodes">Afleveringen gezien: %1$d, laatst op %2$s</string>
     <string name="interval_stream_copy_link">Link kopiëren</string>

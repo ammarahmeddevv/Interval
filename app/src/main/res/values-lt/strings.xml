@@ -3413,6 +3413,7 @@
     <string name="interval_home_because_you_gave">Nes įvertinai %1$s %2$s★</string>
     <string name="interval_home_offline">Neprisijungta, rodomi išsaugoti rezultatai</string>
     <string name="interval_home_load_timeout">Katalogai įkeliami per ilgai. Patikrink ryšį ir priedus.</string>
+    <string name="interval_detail_load_timeout">Informacija įkeliama per ilgai. Patikrink ryšį ir priedus.</string>
     <string name="interval_history_watched">Žiūrėjai %1$s</string>
     <string name="interval_history_episodes">Pažiūrėta serijų: %1$d, paskutinė %2$s</string>
     <string name="interval_stream_copy_link">Kopijuoti nuorodą</string>
