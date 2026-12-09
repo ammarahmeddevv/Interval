@@ -56,3 +56,9 @@ Rule in the app: every external status is shown as what it really is (Imported o
 - Debug builds of upstream use app id `com.nuviodebug.com`, which collides with the Kineo install. The baseline was installed as `com.nuviodebug.baseline` via a temporary, reverted one-line change.
 - Target device: TCL Smart TV Pro, Android 14, 32-bit ARM only (armeabi-v7a), 2.7 GB RAM (~1 GB available), 4K panel with a 1920x1080 UI. Performance budget must be set for this class of device.
 - On the TV: first run = Nuvio account QR screen, then an "Essential / Advanced" choice, then Home (Cinemeta catalogs only: "Popular - Movie", "Popular - Series", "New - Movie"). Detail with no stream addon installed shows a dead "Playback unavailable" button with no explanation or path to fix. Back from Detail restores focus to the same poster. Screenshots in `.shots/baseline/` (untracked).
+
+## Performance against spec 5.4 (2026-12-09, debug build, TCL TV)
+- Cold start to the first frame (profile picker): 0.8–1.1 s (`am start -W` TotalTime, 3 runs). Warm start: 0.09–0.16 s.
+- Profile picked to Home ready (`HomeGate RELEASE` in logcat): 0.58 s, first Home frame about 0.15 s later. Cold start to Home, not counting the user's choice, is about 2 s against a 3 s budget.
+- 24 D-pad moves along two Home rows: no frame reported by JankStats (its threshold is about twice the frame time, so ~33 ms). The only slow frames were 104 ms and 77 ms during the switch from the profile picker to Home.
+- A release build with the baseline profile should be faster than these debug numbers.
