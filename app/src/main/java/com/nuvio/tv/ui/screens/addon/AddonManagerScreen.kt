@@ -381,6 +381,7 @@ fun AddonManagerScreen(
                     }
                 }
                 is AddonDeleteFocusRestore.AfterDelete -> {
+                    // Interval: the neighbour's delete button, so a stray OK opens a dialog instead of switching an addon off.
                     if (addons.any { it.baseUrl == restore.deletedUrl }) {
                         removeFocusRequesterFor(restore.deletedUrl)
                     } else {
@@ -389,7 +390,7 @@ fun AddonManagerScreen(
                             deletedUrl = restore.deletedUrl,
                             preferredTargetUrl = restore.targetAddonUrl,
                             deletedIndex = restore.deletedIndex
-                        )?.let(::toggleFocusRequesterFor)
+                        )?.let(::removeFocusRequesterFor)
                             ?: currentState.builtInUsenet?.let { toggleFocusRequesterFor(BUILT_IN_USENET_KEY) }
                             ?: refreshAddonsFocusRequester
                     }
@@ -481,7 +482,7 @@ fun AddonManagerScreen(
                 deletedUrl = restore.deletedUrl,
                 preferredTargetUrl = restore.targetAddonUrl,
                 deletedIndex = restore.deletedIndex
-            )?.let(::toggleFocusRequesterFor)
+            )?.let(::removeFocusRequesterFor)
                 ?: uiState.builtInUsenet?.let { toggleFocusRequesterFor(BUILT_IN_USENET_KEY) }
                 ?: refreshAddonsFocusRequester
         null -> null
@@ -874,7 +875,9 @@ fun AddonManagerScreen(
             NuvioDialog(
                 onDismiss = dismissDeleteDialog,
                 title = stringResource(R.string.addon_delete_confirm_title),
-                subtitle = stringResource(R.string.addon_delete_confirm_message),
+                // Interval: name the addon; "Are you sure you want to delete it?" never said which one.
+                subtitle = uiState.installedAddons.firstOrNull { it.baseUrl == addonUrl }?.displayName
+                    ?: stringResource(R.string.addon_delete_confirm_message),
                 suppressFirstKeyUp = false
             ) {
                 Row(
