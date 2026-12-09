@@ -1329,12 +1329,15 @@ private fun SearchInputField(
             Spacer(modifier = Modifier.width(NuvioTheme.spacing.md))
         }
 
+        // Where Down from the top bar lands when nothing lies straight below the pill.
+        val barReturnFocus = com.nuvio.tv.LocalContentFocusRequester.current
         OutlinedTextField(
             value = query,
             onValueChange = onQueryChanged,
             modifier = Modifier
                 .weight(1f)
                 .focusRequester(searchFocusRequester)
+                .then(if (barReturnFocus != FocusRequester.Default) Modifier.focusRequester(barReturnFocus) else Modifier)
                 .focusProperties {
                     canFocus = isScreenActive
                 }
