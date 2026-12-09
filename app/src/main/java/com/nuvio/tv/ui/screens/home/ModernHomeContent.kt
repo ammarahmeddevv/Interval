@@ -1153,6 +1153,12 @@ fun ModernHomeContent(
                 latestOnHeroItemSettled(meta)
             }
 
+            // A catalog title the profile has already started: its hero resumes and counts the time left.
+            val heroProgress = (activeCarouselItemState.value?.payload as? ModernPayload.Catalog)?.itemId?.let { id ->
+                uiState.continueWatchingItems.firstNotNullOfOrNull { cw ->
+                    (cw as? ContinueWatchingItem.InProgress)?.progress?.takeIf { cw.contentId() == id }
+                }
+            }
             HeroTitleBlock(
                 previewProvider = {
                     val state = heroSceneStateLambda()
@@ -1169,6 +1175,7 @@ fun ModernHomeContent(
                 mdbListRatingOrder = uiState.mdbListRatingOrder,
                 descriptionAutoScrollEnabled = uiState.heroDescriptionAutoScrollEnabled,
                 onWatchlist = heroInLibrary,
+                remainingMs = heroProgress?.let { (it.duration - it.position).takeIf { left -> left > 0 } },
                 modifier = heroMetadataModifier
             )
 
@@ -1176,9 +1183,7 @@ fun ModernHomeContent(
                 item = activeCarouselItemState.value,
                 inLibrary = heroInLibrary,
                 libraryPending = heroStatusKey != null && heroStatusKey in uiState.posterLibraryPending,
-                hasProgress = (activeCarouselItemState.value?.payload as? ModernPayload.Catalog)?.itemId?.let { id ->
-                    uiState.continueWatchingItems.any { it is ContinueWatchingItem.InProgress && it.contentId() == id }
-                } == true,
+                hasProgress = heroProgress != null,
                 onPlay = { item ->
                     when (val payload = item.payload) {
                         is ModernPayload.ContinueWatching -> {

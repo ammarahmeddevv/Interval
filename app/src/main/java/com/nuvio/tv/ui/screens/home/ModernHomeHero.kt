@@ -347,6 +347,8 @@ internal fun HeroTitleBlock(
     trailerPlaying: () -> Boolean = { false },
     descriptionAutoScrollEnabled: Boolean = false,
     onWatchlist: Boolean = false,
+    /** Time left on a title the profile has started; the end time then counts from it, not the full runtime. */
+    remainingMs: Long? = null,
     modifier: Modifier = Modifier
 ) {
     // The providers read hero state that is rewritten on every focus move, often with an equal
@@ -386,7 +388,8 @@ internal fun HeroTitleBlock(
             mdbListRatingOrder = mdbListRatingOrder,
             trailerPlaying = trailerPlaying,
             descriptionAutoScrollEnabled = descriptionAutoScrollEnabled,
-            onWatchlist = onWatchlist
+            onWatchlist = onWatchlist,
+                remainingMs = remainingMs
         )
     }
 }
@@ -400,7 +403,8 @@ private fun HeroTitleContent(
     mdbListRatingOrder: List<String> = com.nuvio.tv.domain.model.MDBListSettings.DEFAULT_RATING_ORDER,
     trailerPlaying: () -> Boolean = { false },
     descriptionAutoScrollEnabled: Boolean = false,
-    onWatchlist: Boolean = false
+    onWatchlist: Boolean = false,
+    remainingMs: Long? = null
 ) {
     val preview = previewProvider() ?: return
     val highlighterEnabled = LocalRecompositionHighlighterEnabled.current
@@ -524,7 +528,10 @@ private fun HeroTitleContent(
                 listOfNotNull(preview.runtimeText, preview.yearText?.trimEnd('-', '–', ' ').takeUnless { yearInCredit }))
                 .filter { it.isNotBlank() }.joinToString(separator = ", ")
         }
-        val endsAtText = preview.runtimeMinutes?.takeIf { !preview.isSeries }?.let { minutes ->
+        val endsAtText = if (remainingMs != null && !preview.isSeries) stringResource(
+            R.string.player_ends_at,
+            android.text.format.DateFormat.getTimeFormat(context).format(java.util.Date(System.currentTimeMillis() + remainingMs))
+        ) else preview.runtimeMinutes?.takeIf { !preview.isSeries }?.let { minutes ->
             stringResource(
                 R.string.interval_start_now_ends_at,
                 android.text.format.DateFormat.getTimeFormat(context)
