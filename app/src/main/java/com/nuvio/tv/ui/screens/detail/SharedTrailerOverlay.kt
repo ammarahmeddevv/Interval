@@ -226,11 +226,16 @@ fun SharedTrailerOverlay(
             }
 
             if (isLoading) {
-                Box(
-                    modifier = Modifier.fillMaxSize(),
-                    contentAlignment = Alignment.Center
+                com.nuvio.tv.ui.components.TimedLoading(
+                    message = stringResource(R.string.detail_trailer_error),
+                    onRetry = onRetry
                 ) {
-                    LoadingIndicator()
+                    Box(
+                        modifier = Modifier.fillMaxSize(),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        LoadingIndicator()
+                    }
                 }
             }
 

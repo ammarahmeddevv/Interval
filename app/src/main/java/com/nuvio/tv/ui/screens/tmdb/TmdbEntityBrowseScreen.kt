@@ -117,8 +117,13 @@ fun TmdbEntityBrowseScreen(
         ) { mode ->
             when (mode) {
                 0 -> {
-                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        LoadingIndicator()
+                    com.nuvio.tv.ui.components.TimedLoading(
+                        message = stringResource(R.string.tmdb_entity_error_load),
+                        onRetry = { viewModel.retry() }
+                    ) {
+                        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                            LoadingIndicator()
+                        }
                     }
                 }
 

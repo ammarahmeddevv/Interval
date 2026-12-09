@@ -959,6 +959,9 @@ class FolderDetailViewModel @Inject constructor(
         if (tabIndex >= 0) loadMoreItems(tabIndex)
     }
 
+    /** Reloads every source of the folder (used when a tab's spinner times out). */
+    fun retry() = loadFolder()
+
     fun selectTab(index: Int) {
         _uiState.update { it.copy(selectedTabIndex = index) }
     }
