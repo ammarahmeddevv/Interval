@@ -197,7 +197,6 @@ import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.ui.navigation.rememberNavSessionViewModelStoreOwner
 import com.nuvio.tv.ui.screens.party.PartyEffects
 import com.nuvio.tv.ui.membership.LocalMemberAccess
-import com.nuvio.tv.ui.screens.account.AuthQrSignInScreen
 import com.nuvio.tv.ui.screens.addon.EssentialAddonSetupScreen
 import com.nuvio.tv.ui.screens.profile.ProfileSelectionScreen
 import com.nuvio.tv.ui.theme.NuvioComponents
@@ -434,6 +433,8 @@ open class MainActivity : ComponentActivity() {
             var focusedSplashTheme by remember { mutableStateOf<AppTheme?>(null) }
             var onboardingCompletedThisSession by remember { mutableStateOf(false) }
             var onboardingProfileSyncInProgress by remember { mutableStateOf(false) }
+            // The page a welcome step's button asked for, opened once the app's pages are up.
+            var welcomeExitRoute by remember { mutableStateOf<String?>(null) }
             val hasSeenAuthQrFlow = remember(appOnboardingDataStore) {
                 appOnboardingDataStore.hasSeenAuthQrOnFirstLaunch.map<Boolean, Boolean?> { it }
             }
@@ -456,11 +457,9 @@ open class MainActivity : ComponentActivity() {
 
             PartyEffects(partyRepository)
 
-            LaunchedEffect(hasSeenAuthQrOnFirstLaunch, authState) {
-                if (hasSeenAuthQrOnFirstLaunch == false && authState is AuthState.FullAccount) {
-                    appOnboardingDataStore.setHasSeenAuthQrOnFirstLaunch(true)
-                    onboardingCompletedThisSession = true
-                }
+            // Settings > About can show the welcome again in a session that already finished it.
+            LaunchedEffect(hasSeenAuthQrOnFirstLaunch) {
+                if (hasSeenAuthQrOnFirstLaunch == false) onboardingCompletedThisSession = false
             }
 
             val activeProfileId by profileManager.activeProfileId.collectAsState()
@@ -772,13 +771,19 @@ open class MainActivity : ComponentActivity() {
                         // Still loading auth state; nothing to show yet.
                     } else if (
                         hasSeenAuthQrOnFirstLaunch == false &&
-                        authState !is AuthState.FullAccount &&
                         !onboardingCompletedThisSession
                     ) {
                         startupDestination = StartupDestination.Setup
-                        AuthQrSignInScreen(
-                            onBackPress = { finish() },
-                            onContinue = {
+                        // Spec 4.1: Interval's own first run, with no Nuvio account QR (the account stays in Settings).
+                        com.nuvio.tv.ui.screens.IntervalWelcomeScreen(
+                            onExit = { finish() },
+                            onFinished = { exit ->
+                                welcomeExitRoute = when (exit) {
+                                    com.nuvio.tv.ui.screens.WelcomeExit.HOME -> null
+                                    com.nuvio.tv.ui.screens.WelcomeExit.ADDONS -> Screen.AddonManager.route
+                                    com.nuvio.tv.ui.screens.WelcomeExit.JOURNAL -> Screen.Journal.route
+                                    com.nuvio.tv.ui.screens.WelcomeExit.TRAKT -> Screen.Tracking.route
+                                }
                                 lifecycleScope.launch {
                                     val shouldRunRemoteOnboardingSync =
                                         authManager.authState.value is AuthState.FullAccount
@@ -929,6 +934,13 @@ open class MainActivity : ComponentActivity() {
                     LaunchedEffect(actualRoute) {
                         optimisticRoute = null
                         ambientIdleController.onInteraction()
+                    }
+
+                    LaunchedEffect(welcomeExitRoute) {
+                        val route = welcomeExitRoute ?: return@LaunchedEffect
+                        repeat(2) { withFrameNanos { } }
+                        runCatching { navController.navigate(route) { launchSingleTop = true } }
+                        welcomeExitRoute = null
                     }
 
                     // The player and home are routes inside this activity, so leaving the

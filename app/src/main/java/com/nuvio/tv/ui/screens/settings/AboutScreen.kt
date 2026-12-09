@@ -175,6 +175,14 @@ fun AboutSettingsContent(
                                 )
                             }
 
+                            val welcomeAgain: com.nuvio.tv.ui.screens.WelcomeAgainViewModel = androidx.hilt.navigation.compose.hiltViewModel()
+                            SettingsActionRow(
+                                title = stringResource(R.string.interval_welcome_again),
+                                subtitle = stringResource(R.string.interval_welcome_again_subtitle),
+                                trailingIcon = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                                onClick = welcomeAgain::showAgain
+                            )
+
                             SettingsActionRow(
                                 title = stringResource(R.string.about_licenses_attributions),
                                 subtitle = stringResource(R.string.about_licenses_attributions_subtitle),

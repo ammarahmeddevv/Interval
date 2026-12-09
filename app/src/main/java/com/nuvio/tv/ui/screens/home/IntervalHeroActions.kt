@@ -129,7 +129,7 @@ internal fun IntervalHeroActions(
 }
 
 @Composable
-private fun HeroButton(
+internal fun HeroButton(
     label: String?,
     primary: Boolean,
     onClick: () -> Unit,
