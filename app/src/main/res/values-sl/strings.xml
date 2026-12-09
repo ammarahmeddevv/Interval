@@ -2236,6 +2236,8 @@
     <string name="interval_journal_favourite_shows">Priljubljene serije</string>
     <string name="interval_journal_favourites_empty">Pritisnite ♥ na filmu ali seriji, da ga pripnete sem. Po štiri.</string>
     <string name="interval_home_from_watchlist">S tvojega seznama za ogled</string>
+    <string name="interval_home_short_tonight">Nekaj kratkega za nocoj (pod 100 min)</string>
+    <string name="interval_home_new_this_week">Novo ta teden</string>
     <string name="interval_home_because_you_gave">Ker si dal %1$s %2$s★</string>
     <string name="interval_home_offline">Brez povezave, prikazani so shranjeni rezultati</string>
     <string name="interval_home_load_timeout">Katalogi se nalagajo predolgo. Preveri povezavo in dodatke.</string>

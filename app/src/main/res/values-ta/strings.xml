@@ -2321,6 +2321,8 @@
     <string name="interval_journal_favourite_shows">பிடித்த தொடர்கள்</string>
     <string name="interval_journal_favourites_empty">ஒரு படம் அல்லது தொடரில் ♥ அழுத்தி இங்கே பொருத்துங்கள். ஒவ்வொன்றிலும் நான்கு.</string>
     <string name="interval_home_from_watchlist">உங்கள் பார்வைப் பட்டியலிலிருந்து</string>
+    <string name="interval_home_short_tonight">இன்றிரவுக்குச் சிறியவை (100 நிமிடங்களுக்குள்)</string>
+    <string name="interval_home_new_this_week">இந்த வாரம் புதியவை</string>
     <string name="interval_home_because_you_gave">நீங்கள் %1$s-க்கு %2$s★ கொடுத்ததால்</string>
     <string name="interval_home_offline">ஆஃப்லைன், சேமித்த முடிவுகள் காட்டப்படுகின்றன</string>
     <string name="interval_home_load_timeout">பட்டியல்கள் ஏற்ற அதிக நேரம் ஆகிறது. இணைப்பையும் துணைநிரல்களையும் சரிபார்க்கவும்.</string>

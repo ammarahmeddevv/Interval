@@ -3491,6 +3491,8 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="interval_journal_favourite_shows">Series favoritas</string>
     <string name="interval_journal_favourites_empty">Pulsa ♥ en una película o serie para fijarla aquí. Cuatro de cada.</string>
     <string name="interval_home_from_watchlist">De tu lista para ver</string>
+    <string name="interval_home_short_tonight">Algo corto para esta noche (menos de 100 min)</string>
+    <string name="interval_home_new_this_week">Novedades de esta semana</string>
     <string name="interval_home_because_you_gave">Porque le diste a %1$s %2$s★</string>
     <string name="interval_home_offline">Sin conexión, se muestran resultados guardados</string>
     <string name="interval_home_load_timeout">Los catálogos han tardado demasiado en cargar. Revisa tu conexión y tus complementos.</string>

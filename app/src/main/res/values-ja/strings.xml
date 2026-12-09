@@ -3494,6 +3494,8 @@
     <string name="interval_journal_favourite_shows">お気に入りの番組</string>
     <string name="interval_journal_favourites_empty">映画や番組で ♥ を押すとここに固定されます。それぞれ4本まで。</string>
     <string name="interval_home_from_watchlist">ウォッチリストから</string>
+    <string name="interval_home_short_tonight">今夜は短めに(100分未満)</string>
+    <string name="interval_home_new_this_week">今週の新作</string>
     <string name="interval_home_because_you_gave">%1$s に %2$s★ をつけたあなたへ</string>
     <string name="interval_home_offline">オフライン: 保存済みの結果を表示しています</string>
     <string name="interval_home_load_timeout">カタログの読み込みに時間がかかりすぎています。接続とアドオンを確認してください。</string>

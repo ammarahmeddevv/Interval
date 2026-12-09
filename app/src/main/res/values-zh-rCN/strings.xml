@@ -3291,6 +3291,8 @@
     <string name="interval_journal_favourite_shows">最爱剧集</string>
     <string name="interval_journal_favourites_empty">在电影或剧集上按 ♥ 即可固定在这里。每类四部。</string>
     <string name="interval_home_from_watchlist">来自你的待看清单</string>
+    <string name="interval_home_short_tonight">今晚看部短片(100 分钟以内)</string>
+    <string name="interval_home_new_this_week">本周新片</string>
     <string name="interval_home_because_you_gave">因为你给了《%1$s》%2$s★</string>
     <string name="interval_home_offline">离线，正在显示已保存的结果</string>
     <string name="interval_home_load_timeout">目录加载时间过长。请检查网络连接和插件。</string>

@@ -3673,6 +3673,8 @@
     <string name="interval_journal_favourite_shows">Obľúbené seriály</string>
     <string name="interval_journal_favourites_empty">Stlačte ♥ pri filme alebo seriáli a pripnite ho sem. Od každého štyri.</string>
     <string name="interval_home_from_watchlist">Z tvojho zoznamu na pozretie</string>
+    <string name="interval_home_short_tonight">Niečo kratšie na dnes (do 100 min)</string>
+    <string name="interval_home_new_this_week">Novinky tohto týždňa</string>
     <string name="interval_home_because_you_gave">Pretože si dal %1$s %2$s★</string>
     <string name="interval_home_offline">Offline, zobrazujú sa uložené výsledky</string>
     <string name="interval_home_load_timeout">Katalógy sa načítavajú príliš dlho. Skontroluj pripojenie a doplnky.</string>

@@ -73,6 +73,7 @@ internal fun HomeViewModel.observeEditorialRowsPipeline() {
             val watchedIds = watched.mapTo(HashSet()) { it.contentId }
             Triple(watchlistPicks(library, watchedIds), ratingToFollow(ratings.values), watchedIds)
         }.distinctUntilChanged().collectLatest { (watchlist, rating, watchedIds) ->
+            editorialWatchedIds = watchedIds
             val rows = buildList {
                 if (watchlist.isNotEmpty()) {
                     add(editorialRow("watchlist", appContext.getString(R.string.interval_home_from_watchlist), watchlist))
@@ -98,4 +99,47 @@ private suspend fun HomeViewModel.becauseYouGave(rating: LocalRating, watchedIds
     if (items.isEmpty()) return null
     val title = appContext.getString(R.string.interval_home_because_you_gave, rating.title, starsText(rating.value))
     return editorialRow("because:$contentId", title, items)
+}
+
+/** "109 min", "1h 49m", "2h" -> minutes; null when the addon gave nothing readable. */
+internal fun runtimeMinutes(runtime: String?): Int? {
+    if (runtime.isNullOrBlank()) return null
+    val hours = Regex("""(\d+)\s*h""").find(runtime)?.groupValues?.get(1)?.toInt() ?: 0
+    val minutes = Regex("""(\d+)\s*m""").find(runtime)?.groupValues?.get(1)?.toInt() ?: 0
+    return (hours * 60 + minutes).takeIf { it > 0 }
+}
+
+private fun releasedOn(item: MetaPreview): java.time.LocalDate? =
+    item.released?.take(10)?.let { runCatching { java.time.LocalDate.parse(it) }.getOrNull() }
+
+/** Catalog titles released in the seven days up to [today], newest first, each title once. */
+internal fun newThisWeek(rows: List<CatalogRow>, today: java.time.LocalDate, watchedIds: Set<String>): List<MetaPreview> =
+    rows.flatMap { it.items }
+        .filter { it.id !in watchedIds && releasedOn(it)?.let { d -> !d.isAfter(today) && !d.isBefore(today.minusDays(7)) } == true }
+        .distinctBy { com.nuvio.tv.ui.screens.search.canonicalKey(it) }
+        .sortedByDescending { releasedOn(it) }
+        .take(EDITORIAL_MAX_ITEMS)
+
+/** Unwatched catalog films under 100 minutes, in the order the catalogs rank them, each title once. */
+internal fun shortTonight(rows: List<CatalogRow>, watchedIds: Set<String>): List<MetaPreview> =
+    rows.flatMap { it.items }
+        .filter { it.type == ContentType.MOVIE && it.id !in watchedIds && (runtimeMinutes(it.runtime) ?: Int.MAX_VALUE) < SHORT_TONIGHT_MINUTES }
+        .distinctBy { com.nuvio.tv.ui.screens.search.canonicalKey(it) }
+        .take(EDITORIAL_MAX_ITEMS)
+
+internal const val SHORT_TONIGHT_MINUTES = 100
+
+/** Fewer than this and a catalog-built row looks like an accident, so it is left out. */
+private const val CATALOG_EDITORIAL_MIN_ITEMS = 4
+
+/** Spec 4.3's "New this week" and "Short tonight", built from the catalog rows Home already shows. */
+internal fun HomeViewModel.catalogEditorialRows(rows: List<CatalogRow>): List<CatalogRow> {
+    val sources = rows.filter { it.addonId != EDITORIAL_ADDON_ID }
+    val watched = editorialWatchedIds
+    return listOfNotNull(
+        newThisWeek(sources, java.time.LocalDate.now(), watched).takeIf { it.size >= CATALOG_EDITORIAL_MIN_ITEMS }
+            ?.let { editorialRow("new_this_week", appContext.getString(R.string.interval_home_new_this_week), it) },
+        shortTonight(sources, watched).takeIf { it.size >= CATALOG_EDITORIAL_MIN_ITEMS }
+            ?.let { editorialRow("short_tonight", appContext.getString(R.string.interval_home_short_tonight), it) }
+    )
 }

@@ -743,6 +743,8 @@ internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
             }
         }
         editorialRows.value.forEach { add(HomeRow.Catalog(it)) }
+        catalogEditorialRows(displayRows.filter { it.legacyKey() !in disabledHomeCatalogKeys })
+            .forEach { add(HomeRow.Catalog(it)) }
         for (key in orderedKeys) {
             if (key in disabledHomeCatalogKeys) continue
             val collectionEntry = collectionsSnapshot[key]

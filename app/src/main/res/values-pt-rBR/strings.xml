@@ -3501,6 +3501,8 @@
     <string name="interval_journal_favourite_shows">Séries favoritas</string>
     <string name="interval_journal_favourites_empty">Aperte ♥ em um filme ou série para fixá-lo aqui. Quatro de cada.</string>
     <string name="interval_home_from_watchlist">Da sua lista para assistir</string>
+    <string name="interval_home_short_tonight">Algo curto para hoje (menos de 100 min)</string>
+    <string name="interval_home_new_this_week">Novidades da semana</string>
     <string name="interval_home_because_you_gave">Porque você deu %2$s★ para %1$s</string>
     <string name="interval_home_offline">Offline, mostrando resultados salvos</string>
     <string name="interval_home_load_timeout">Os catálogos demoraram demais para carregar. Verifique a conexão e os complementos.</string>

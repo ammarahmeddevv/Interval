@@ -3465,6 +3465,8 @@
     <string name="interval_journal_favourite_shows">Любими сериали</string>
     <string name="interval_journal_favourites_empty">Натиснете ♥ на филм или сериал, за да го закачите тук. По четири от всеки.</string>
     <string name="interval_home_from_watchlist">От списъка ти за гледане</string>
+    <string name="interval_home_short_tonight">Нещо кратко тази вечер (под 100 мин)</string>
+    <string name="interval_home_new_this_week">Ново тази седмица</string>
     <string name="interval_home_because_you_gave">Защото даде на %1$s %2$s★</string>
     <string name="interval_home_offline">Няма връзка, показват се запазени резултати</string>
     <string name="interval_home_load_timeout">Каталозите се зареждат твърде дълго. Проверете връзката и добавките.</string>

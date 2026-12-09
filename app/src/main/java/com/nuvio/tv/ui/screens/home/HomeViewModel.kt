@@ -246,6 +246,8 @@ class HomeViewModel @Inject constructor(
     internal var currentHeroCatalogKeys: List<String> = emptyList()
     internal var catalogUpdateJob: Job? = null
     internal val editorialRows = kotlinx.coroutines.flow.MutableStateFlow<List<CatalogRow>>(emptyList())
+    /** The profile's watched ids, kept by the editorial pipeline for the catalog-built rows. */
+    @Volatile internal var editorialWatchedIds: Set<String> = emptySet()
     internal var hasRenderedFirstCatalog = false
     internal val catalogLoadSemaphore = Semaphore(MAX_CATALOG_LOAD_CONCURRENCY)
     internal var pendingCatalogLoads = 0

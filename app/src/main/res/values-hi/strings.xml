@@ -1060,6 +1060,8 @@
     <string name="interval_journal_favourite_shows">पसंदीदा शो</string>
     <string name="interval_journal_favourites_empty">किसी फ़िल्म या शो पर ♥ दबाकर उसे यहाँ पिन करें। हर एक के चार।</string>
     <string name="interval_home_from_watchlist">आपकी वॉचलिस्ट से</string>
+    <string name="interval_home_short_tonight">आज रात के लिए छोटी (100 मिनट से कम)</string>
+    <string name="interval_home_new_this_week">इस हफ़्ते नया</string>
     <string name="interval_home_because_you_gave">क्योंकि आपने %1$s को %2$s★ दिए</string>
     <string name="interval_home_offline">ऑफ़लाइन, सहेजे गए परिणाम दिखाए जा रहे हैं</string>
     <string name="interval_home_load_timeout">कैटलॉग लोड होने में बहुत समय लगा। अपना कनेक्शन और ऐडऑन जाँचें।</string>

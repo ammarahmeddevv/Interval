@@ -3634,6 +3634,8 @@
     <string name="interval_journal_favourite_shows">Favoriete series</string>
     <string name="interval_journal_favourites_empty">Druk op ♥ bij een film of serie om die hier vast te zetten. Vier van elk.</string>
     <string name="interval_home_from_watchlist">Uit je kijklijst</string>
+    <string name="interval_home_short_tonight">Kort voor vanavond (onder 100 min)</string>
+    <string name="interval_home_new_this_week">Nieuw deze week</string>
     <string name="interval_home_because_you_gave">Omdat je %1$s %2$s★ gaf</string>
     <string name="interval_home_offline">Offline, opgeslagen resultaten worden getoond</string>
     <string name="interval_home_load_timeout">Catalogi laden te lang. Controleer je verbinding en add-ons.</string>

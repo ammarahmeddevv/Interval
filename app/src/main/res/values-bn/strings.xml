@@ -3286,6 +3286,8 @@
     <string name="interval_journal_favourite_shows">প্রিয় শো</string>
     <string name="interval_journal_favourites_empty">কোনো ফিল্ম বা শোতে ♥ চাপুন, এখানে রাখতে। প্রতিটির চারটি।</string>
     <string name="interval_home_from_watchlist">আপনার ওয়াচলিস্ট থেকে</string>
+    <string name="interval_home_short_tonight">আজ রাতের জন্য ছোট (১০০ মিনিটের কম)</string>
+    <string name="interval_home_new_this_week">এই সপ্তাহে নতুন</string>
     <string name="interval_home_because_you_gave">কারণ আপনি %1$s-কে %2$s★ দিয়েছেন</string>
     <string name="interval_home_offline">অফলাইন, সংরক্ষিত ফলাফল দেখানো হচ্ছে</string>
     <string name="interval_home_load_timeout">ক্যাটালগ লোড হতে অনেক সময় লাগছে। সংযোগ ও অ্যাডঅন দেখুন।</string>

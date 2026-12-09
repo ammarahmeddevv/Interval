@@ -3653,6 +3653,8 @@
     <string name="interval_journal_favourite_shows">סדרות מועדפות</string>
     <string name="interval_journal_favourites_empty">לחצו ♥ על סרט או סדרה כדי להצמיד אותם כאן. ארבעה מכל סוג.</string>
     <string name="interval_home_from_watchlist">מרשימת הצפייה שלך</string>
+    <string name="interval_home_short_tonight">משהו קצר הערב (פחות מ-100 דקות)</string>
+    <string name="interval_home_new_this_week">חדש השבוע</string>
     <string name="interval_home_because_you_gave">כי נתת ל-%1$s %2$s★</string>
     <string name="interval_home_offline">לא מחובר, מוצגות תוצאות שמורות</string>
     <string name="interval_home_load_timeout">טעינת הקטלוגים ארכה זמן רב מדי. בדוק את החיבור ואת התוספים.</string>
