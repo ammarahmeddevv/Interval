@@ -553,7 +553,8 @@ private fun HeroTitleContent(
                 modifier = Modifier.graphicsLayer { alpha = metaAlpha }
             )
         }
-        val metaLine = listOfNotNull(primaryMetaText.takeIf { it.isNotBlank() }, endsAtText).joinToString(". ")
+        // The end time gets its own line: joined to the meta it wrapped mid-sentence on most films.
+        val metaLine = primaryMetaText
         if (metaLine.isNotBlank() || reserveImdbInPrimaryWithHighlight || onWatchlist) {
             Row(
                 modifier = Modifier
@@ -578,7 +579,7 @@ private fun HeroTitleContent(
                     text = metaLine,
                     style = labelMedium,
                     color = NuvioTheme.colors.TextSecondary,
-                    maxLines = 2,
+                    maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false)
                 )
@@ -593,6 +594,17 @@ private fun HeroTitleContent(
                     )
                 }
             }
+        }
+
+        endsAtText?.let {
+            Text(
+                text = it,
+                style = labelMedium,
+                color = NuvioTheme.colors.TextSecondary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.graphicsLayer { alpha = metaAlpha }
+            )
         }
 
         if (secondaryHighlightText != null || ageRatingBadge != null || reserveImdbInSecondary || statusBadge != null || secondaryDetails.isNotEmpty() || hasMdbListRatings) {
