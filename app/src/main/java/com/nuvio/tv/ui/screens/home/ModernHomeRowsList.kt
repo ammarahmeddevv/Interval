@@ -86,6 +86,8 @@ internal fun ModernHomeRowsList(
     isFastScrolling: State<Boolean>,
     onFastScrollingChanged: (Boolean) -> Unit,
     contentFocusRequester: FocusRequester,
+    /** Up on the first row while a card is expanded: Home sends focus to the hero's Play. */
+    onUpFromExpandedFirstRow: () -> Unit,
     rowsViewportHeight: Dp,
     catalogBottomPadding: Dp,
     verticalRowBringIntoViewSpec: BringIntoViewSpec,
@@ -296,7 +298,11 @@ internal fun ModernHomeRowsList(
                         effectiveExpandEnabled &&
                         expandedCatalogFocusKey.value != null &&
                         activeRowKey.value == firstRowKey
-                    ) return@onPreviewKeyEvent true
+                    ) {
+                        // Interval: the default search here crashed (upstream #2328), so jump to a known target instead of swallowing Up.
+                        onUpFromExpandedFirstRow()
+                        return@onPreviewKeyEvent true
+                    }
                     if (event.type == KeyEventType.KeyDown &&
                         event.key == Key.DirectionDown &&
                         effectiveExpandEnabled &&

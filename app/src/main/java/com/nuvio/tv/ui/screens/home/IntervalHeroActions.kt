@@ -72,10 +72,11 @@ internal fun IntervalHeroActions(
     onTrailer: (ModernCarouselItem) -> Unit,
     onToggleLibrary: (ModernCarouselItem) -> Unit,
     rowsFocusRequester: FocusRequester,
+    /** Play's focus handle, so Up from the rows can land on it directly. */
+    playRequester: FocusRequester,
     modifier: Modifier = Modifier
 ) {
     val focusManager = LocalFocusManager.current
-    val playRequester = remember { FocusRequester() }
     val payload = item?.payload
     val placeholder = payload is ModernPayload.Catalog && payload.focusKey.startsWith("placeholder_")
     Row(

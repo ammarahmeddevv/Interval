@@ -1078,6 +1078,7 @@ fun ModernHomeContent(
                 }
             }
             val contentFocusRequester = LocalContentFocusRequester.current
+            val heroPlayRequester = remember { FocusRequester() }
             val heroMediaWidthPx = remember(screenWidth, localDensity, fullScreenBackdrop) {
                 with(localDensity) {
                     if (fullScreenBackdrop) screenWidth.roundToPx()
@@ -1207,6 +1208,7 @@ fun ModernHomeContent(
                     item.metaPreview?.let { onHeroToggleLibrary(it, payload?.addonBaseUrl.orEmpty()) }
                 },
                 rowsFocusRequester = contentFocusRequester,
+                playRequester = heroPlayRequester,
                 modifier = Modifier
                     .align(Alignment.BottomStart)
                     .padding(start = rowHorizontalPadding, bottom = rowsViewportHeight + NuvioTheme.spacing.lg)
@@ -1268,6 +1270,7 @@ fun ModernHomeContent(
                 isFastScrolling = isFastScrolling,
                 onFastScrollingChanged = onFastScrollingChangedLambda,
                 contentFocusRequester = contentFocusRequester,
+                onUpFromExpandedFirstRow = { runCatching { heroPlayRequester.requestFocus() } },
                 rowsViewportHeight = rowsViewportHeight,
                 catalogBottomPadding = NuvioTheme.spacing.none,
                 verticalRowBringIntoViewSpec = verticalRowBringIntoViewSpec,
