@@ -6,13 +6,13 @@ A movies-and-TV app for Android TV, built around the remote: browse, pick a sour
 
 ## Status
 
-Early test releases. Download the APK from [Releases](https://github.com/ammarahmeddevv/NuvioTV/releases): `armeabi-v7a` suits most TVs, `universal` works on any. The release build installs as `app.interval.tv`.
+Early test releases. Download the APK from [Releases](https://github.com/ammarahmeddevv/Interval/releases): `armeabi-v7a` suits most TVs, `universal` works on any. The release build installs as `app.interval.tv`.
 
 ## Build from source
 
 ```bash
-git clone https://github.com/ammarahmeddevv/NuvioTV.git
-cd NuvioTV
+git clone https://github.com/ammarahmeddevv/Interval.git
+cd Interval
 cp local.example.properties local.properties   # fill in sdk.dir and your own keys
 ./gradlew :app:assembleFullDebug
 ```

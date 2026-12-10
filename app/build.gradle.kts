@@ -181,7 +181,7 @@ android {
 
         // In-app updater (GitHub Releases)
         buildConfigField("String", "GITHUB_OWNER", "\"ammarahmeddevv\"")
-        buildConfigField("String", "GITHUB_REPO", "\"NuvioTV\"")
+        buildConfigField("String", "GITHUB_REPO", "\"Interval\"")
     }
 
     flavorDimensions += "distribution"
