@@ -184,7 +184,7 @@ Watch party, calendar (as a tab), media servers, usenet and the plugins UI stay 
 
 **Decided 2026-12-09: the Nuvio account stays.** Its sign-in (QR) and sync are kept, because addons, Continue Watching, history and the library for every profile come through it. Without it each TV would need its addons added by hand.
 
-## 8. Open items for the build plan
-- Whether the four-step onboarding needs a "household" (multi-profile) step up front or after first play.
-- A curated addon store list: which community addons to list by default (no stream addons are bundled).
-- Whether to keep mpv as an exposed choice or as an automatic fallback only.
+## 8. Decisions on the former open items (2026-12-10)
+- Profiles: no "household" step in the welcome. Profiles stay in Settings > Profiles.
+- Addons: no curated store list. Users add their own addons (by address, or from a phone through "Manage from phone").
+- mpv: an automatic backup only. ExoPlayer is the engine; when a stream fails to start, the player switches to mpv by itself. mpv is not offered as a choice in Settings.

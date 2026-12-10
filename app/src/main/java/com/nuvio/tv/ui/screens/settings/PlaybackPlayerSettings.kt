@@ -24,13 +24,7 @@ internal fun PlaybackPlayerSection(
         value = playerPreferenceLabel(settings.playerPreference),
         onClick = { onOpenDialog(PlaybackDialog.PLAYER_PREFERENCE) }
     )
-    SettingsActionRow(
-        title = stringResource(R.string.playback_internal_player_engine),
-        subtitle = null,
-        value = internalEngineLabel(settings.internalPlayerEngine),
-        enabled = !usesExternalPlayer,
-        onClick = { onOpenDialog(PlaybackDialog.INTERNAL_ENGINE) }
-    )
+    // Interval: no engine choice; mpv is only the automatic backup below (spec 8).
     // Excludes falling back to the next source: both react to the same failure. Only the switch
     // that is off is locked, so both stay reachable if both ended up on.
     val blockedBySourceFallback = settings.streamAutoPlayFallbackActive && !settings.autoSwitchInternalPlayerOnError
@@ -209,13 +203,6 @@ private fun playerPreferenceLabel(preference: PlayerPreference): String = when (
     PlayerPreference.INTERNAL -> stringResource(R.string.playback_player_internal)
     PlayerPreference.EXTERNAL -> stringResource(R.string.playback_player_external)
     PlayerPreference.ASK_EVERY_TIME -> stringResource(R.string.playback_player_ask)
-}
-
-@Composable
-private fun internalEngineLabel(engine: InternalPlayerEngine): String = when (engine) {
-    InternalPlayerEngine.EXOPLAYER -> stringResource(R.string.playback_engine_exoplayer)
-    InternalPlayerEngine.MVP_PLAYER -> stringResource(R.string.playback_engine_mvplayer)
-    InternalPlayerEngine.AUTO -> stringResource(R.string.playback_player_auto)
 }
 
 @Composable
