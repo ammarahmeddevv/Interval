@@ -139,8 +139,8 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         minSdk = 24
         targetSdk = 36
-        versionCode = 1084
-        versionName = "1.2.0-beta.5"
+        versionCode = 1085
+        versionName = "1.0.0-beta.1"
 
         buildConfigField("String", "PARENTAL_GUIDE_API_URL", "\"${localProperties.getProperty("PARENTAL_GUIDE_API_URL", "")}\"")
         buildConfigField("String", "INTRODB_API_URL", "\"${localProperties.getProperty("INTRODB_API_URL", "")}\"")
@@ -425,7 +425,7 @@ baselineProfile {
 }
 
 sentry {
-    includeProguardMapping.set(true)
+    includeProguardMapping.set(sentryMappingUploadEnabled) // Interval: no Sentry account, so no mapping step (it failed the release build)
     autoUploadProguardMapping.set(sentryMappingUploadEnabled)
     uploadNativeSymbols.set(false)
     autoUploadNativeSymbols.set(false)
