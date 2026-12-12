@@ -233,8 +233,20 @@ private fun ConnectedContent(
                 onClick = onDisconnect
             )
         }
-        SettingsDialogActionRow(horizontalAlignment = Alignment.Start) {
-            SettingsDialogActionButton(text = stringResource(R.string.tracking_sink_send_history), onClick = onSendHistory)
+        if (row.pastToSend > 0) {
+            Text(
+                text = stringResource(R.string.tracking_sink_past_waiting, row.pastToSend, row.name),
+                style = MaterialTheme.typography.bodyMedium,
+                color = NuvioTheme.colors.TextPrimary
+            )
+            Text(
+                text = stringResource(R.string.tracking_sink_past_note),
+                style = MaterialTheme.typography.bodySmall,
+                color = NuvioTheme.colors.TextSecondary
+            )
+            SettingsDialogActionRow(horizontalAlignment = Alignment.Start) {
+                SettingsDialogActionButton(text = stringResource(R.string.tracking_sink_send_past, row.pastToSend), onClick = onSendHistory, primary = true)
+            }
         }
         if (message != null) {
             Text(message, style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary)

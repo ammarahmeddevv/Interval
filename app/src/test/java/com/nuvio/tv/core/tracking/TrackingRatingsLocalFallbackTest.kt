@@ -52,7 +52,7 @@ class TrackingRatingsLocalFallbackTest {
     }
 
     @Test
-    fun `a season rates apart from its show and episodes, on the TV only, and skips the diary`() = runTest {
+    fun `a season rates apart from its show and episodes, on the TV and on Serializd`() = runTest {
         val show = film.copy(kind = TrackingMediaKind.SHOW)
         val season = show.wholeSeason(2)
         assertTrue(season.isWholeSeason)
@@ -77,6 +77,7 @@ class TrackingRatingsLocalFallbackTest {
         assertTrue(subject.rate(season, 8))
         coVerify { local.rate(season, 8, any()) }
         coVerify(exactly = 0) { provider.rate(any(), any(), any()) }
-        coVerify(exactly = 0) { diary.rate(any(), any()) }
+        // Stars out of five; DiaryService sends it only when Serializd is connected.
+        coVerify { diary.rate(match { it.season == 2 && it.episode == 0 }, 4.0) }
     }
 }

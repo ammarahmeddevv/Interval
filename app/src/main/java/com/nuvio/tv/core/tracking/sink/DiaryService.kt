@@ -2,6 +2,9 @@ package com.nuvio.tv.core.tracking.sink
 
 import android.content.Context
 import com.nuvio.tv.core.tracking.TrackingProviderId
+import com.nuvio.tv.core.tracking.TrackingRatings
+import com.nuvio.tv.data.local.LocalRatingsStore
+import com.nuvio.tv.core.tracking.WHOLE_SEASON_EPISODE
 import com.nuvio.tv.core.tracking.buildTrackingMediaReference
 import com.nuvio.tv.data.letterboxd.LetterboxdAuthStore
 import com.nuvio.tv.data.letterboxd.LetterboxdSync
@@ -26,14 +29,17 @@ class DiaryService @Inject constructor(
     private val letterboxdAuth: LetterboxdAuthStore,
     private val serializdAuth: SerializdAuthStore,
     private val settings: TrackingSinkSettings,
-    private val watchProgressProvider: dagger.Lazy<WatchProgressRepository>
+    private val watchProgressProvider: dagger.Lazy<WatchProgressRepository>,
+    // Lazy: the ratings send through this service.
+    private val ratings: dagger.Lazy<TrackingRatings>,
+    private val localRatings: LocalRatingsStore
 ) {
     // Lazy: the repository reaches back into the tracking providers that use this service.
     private val watchProgress get() = watchProgressProvider.get()
 
     private val prefs = context.getSharedPreferences("interval_diary_sync", Context.MODE_PRIVATE)
 
-    /** Sends a rating to the connected site: films to Letterboxd, episodes and seasons to Serializd. [stars] is 0.5..5.0. */
+    /** Sends a rating to the connected site: films to Letterboxd, whole seasons to Serializd. [stars] is 0.5..5.0. */
     suspend fun rate(media: SinkMedia, stars: Double) {
         when (providerFor(media)) {
             TrackingProviderId.LETTERBOXD -> {
@@ -52,41 +58,72 @@ class DiaryService @Inject constructor(
         }
     }
 
-    private fun providerFor(media: SinkMedia): TrackingProviderId? = when {
-        media.isMovie && letterboxdAuth.state.value.isAuthenticated -> TrackingProviderId.LETTERBOXD
-        !media.isMovie && media.season != null && serializdAuth.state.value.isAuthenticated -> TrackingProviderId.SERIALIZD
-        else -> null
-    }
+    private fun providerFor(media: SinkMedia): TrackingProviderId? = DiaryMapping.rateTarget(
+        media,
+        letterboxd = letterboxdAuth.state.value.isAuthenticated,
+        serializd = serializdAuth.state.value.isAuthenticated
+    )
 
-    /** Watched items not yet pushed to the connected sites. */
-    suspend fun pendingBackfill(): List<WatchedItem> {
+    private class BackfillJob(
+        val provider: TrackingProviderId,
+        val operation: SinkOperation,
+        val media: SinkMedia,
+        val key: String,
+        val watchedAt: Long? = null,
+        val stars: Double? = null
+    )
+
+    /** Earlier watches (films with their rating) and season ratings not yet sent to the connected sites. */
+    private suspend fun pendingJobs(): List<BackfillJob> {
         val done = prefs.getStringSet(BACKFILLED, emptySet()).orEmpty()
-        return watchProgress.watchedItems.first().filter { DiaryMapping.backfillKey(it) !in done && targetFor(it) != null }
+        val watched = watchProgress.watchedItems.first().mapNotNull { item ->
+            val provider = targetFor(item) ?: return@mapNotNull null
+            val key = DiaryMapping.backfillKey(item)
+            if (key in done) return@mapNotNull null
+            val reference = DiaryMapping.reference(item)
+            // A film's rating rides in its diary entry; Serializd rates seasons, sent below.
+            val stars = if (provider == TrackingProviderId.LETTERBOXD) ratings.get().current(reference).rating?.div(2.0) else null
+            BackfillJob(provider, SinkOperation.MARK_WATCHED, reference.toSinkMedia(), key, item.watchedAt, stars)
+        }
+        if (!serializdAuth.state.value.isAuthenticated) return watched
+        val seasons = localRatings.ratings.value.values.mapNotNull { rating ->
+            val contentId = rating.contentId ?: return@mapNotNull null
+            val season = rating.season?.takeIf { it > 0 && rating.episode == WHOLE_SEASON_EPISODE } ?: return@mapNotNull null
+            val key = "$contentId|$season|$WHOLE_SEASON_EPISODE"
+            if (key in done) return@mapNotNull null
+            val media = buildTrackingMediaReference(
+                contentType = rating.contentType ?: "series",
+                parentMetaId = contentId,
+                title = rating.title,
+                seasonNumber = season,
+                episodeNumber = WHOLE_SEASON_EPISODE
+            ).toSinkMedia()
+            BackfillJob(TrackingProviderId.SERIALIZD, SinkOperation.RATE, media, key, stars = rating.value / 2.0)
+        }
+        return watched + seasons
     }
 
-    /** Sends everything already watched, with its original date, once. Returns how many were queued. */
+    /** How many earlier watches and ratings [provider] has not been sent yet. */
+    suspend fun pendingBackfillCount(provider: TrackingProviderId): Int = pendingJobs().count { it.provider == provider }
+
+    /** Sends everything already watched (with its original date and rating) and every season rating, once. Returns how many were queued. */
     suspend fun backfill(): Int {
-        val items = pendingBackfill()
+        val jobs = pendingJobs()
         val done = prefs.getStringSet(BACKFILLED, emptySet()).orEmpty().toMutableSet()
-        var queued = 0
-        for (item in items) {
-            val media = DiaryMapping.media(item)
-            when (targetFor(item)) {
-                TrackingProviderId.LETTERBOXD ->
-                    letterboxd.queue.enqueue(SinkOperation.MARK_WATCHED, media, watchedAtEpochMs = item.watchedAt, profileId = letterboxdAuth.activeProfileId)
-                TrackingProviderId.SERIALIZD ->
-                    serializd.queue.enqueue(SinkOperation.MARK_WATCHED, media, watchedAtEpochMs = item.watchedAt, profileId = serializdAuth.activeProfileId)
-                else -> continue
+        for (job in jobs) {
+            val (sync, profile) = when (job.provider) {
+                TrackingProviderId.LETTERBOXD -> letterboxd to letterboxdAuth.activeProfileId
+                else -> serializd to serializdAuth.activeProfileId
             }
-            done += DiaryMapping.backfillKey(item)
-            queued++
+            sync.queue.enqueue(job.operation, job.media, watchedAtEpochMs = job.watchedAt, rating = job.stars, profileId = profile)
+            done += job.key
         }
         prefs.edit().putStringSet(BACKFILLED, done).apply()
-        if (queued > 0) {
+        if (jobs.isNotEmpty()) {
             letterboxd.runner.kick()
             serializd.runner.kick()
         }
-        return queued
+        return jobs.size
     }
 
     /** Records [items] as already on the sites (e.g. imported from Letterboxd), so [backfill] skips them. */
@@ -112,14 +149,26 @@ internal object DiaryMapping {
     fun isFilm(item: WatchedItem) = item.season == null && item.episode == null &&
         !item.contentType.equals("series", true) && !item.contentType.equals("tv", true)
 
-    fun media(item: WatchedItem): SinkMedia = buildTrackingMediaReference(
+    fun reference(item: WatchedItem) = buildTrackingMediaReference(
         contentType = item.contentType,
         parentMetaId = item.contentId,
         title = item.title,
         releaseInfo = item.releaseInfo,
         seasonNumber = item.season,
         episodeNumber = item.episode
-    ).toSinkMedia()
+    )
+
+    fun media(item: WatchedItem): SinkMedia = reference(item).toSinkMedia()
+
+    /**
+     * Where a rating goes: films to Letterboxd, a whole season to Serializd (which rates seasons).
+     * shortcut: a single episode's rating stays in Interval; Serializd's season call would overwrite the season's.
+     */
+    fun rateTarget(media: SinkMedia, letterboxd: Boolean, serializd: Boolean): TrackingProviderId? = when {
+        media.isMovie -> TrackingProviderId.LETTERBOXD.takeIf { letterboxd }
+        (media.season ?: 0) > 0 && media.episode == WHOLE_SEASON_EPISODE -> TrackingProviderId.SERIALIZD.takeIf { serializd }
+        else -> null
+    }
 
     fun backfillKey(item: WatchedItem) =
         "${item.contentId}|${item.season ?: ""}|${item.episode ?: ""}"

@@ -157,6 +157,7 @@ import com.nuvio.tv.core.party.PartyRepository
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.core.sync.ProfileSyncService
 import com.nuvio.tv.core.sync.StartupSyncService
+import com.nuvio.tv.core.tracking.RatingPromptRequests
 import com.nuvio.tv.core.tracking.TrackingProgressRefreshCoordinator
 import com.nuvio.tv.core.tracking.TrackingRefreshIntent
 import com.nuvio.tv.data.local.AppOnboardingDataStore
@@ -194,6 +195,7 @@ import com.nuvio.tv.ui.components.RewatchPromptOverlay
 import com.nuvio.tv.ui.navigation.LocalNavViewModelStoreOwner
 import com.nuvio.tv.ui.navigation.NuvioNavHost
 import com.nuvio.tv.ui.navigation.Screen
+import com.nuvio.tv.ui.screens.detail.PostPlayRatingPrompt
 import com.nuvio.tv.ui.navigation.rememberNavSessionViewModelStoreOwner
 import com.nuvio.tv.ui.screens.party.PartyEffects
 import com.nuvio.tv.ui.membership.LocalMemberAccess
@@ -933,7 +935,13 @@ open class MainActivity : ComponentActivity() {
                     LaunchedEffect(actualRoute) {
                         optimisticRoute = null
                         ambientIdleController.onInteraction()
+                        // Back on a title's page, that page asks for the rating itself (and the season's after a finale).
+                        if (actualRoute == Screen.Detail.route) RatingPromptRequests.drop()
                     }
+                    val postPlayRating by RatingPromptRequests.pending.collectAsState()
+                    postPlayRating?.takeIf {
+                        actualRoute != null && actualRoute != Screen.Player.route && actualRoute != Screen.Detail.route
+                    }?.let { media -> PostPlayRatingPrompt(media) }
 
                     LaunchedEffect(welcomeExitRoute) {
                         val route = welcomeExitRoute ?: return@LaunchedEffect

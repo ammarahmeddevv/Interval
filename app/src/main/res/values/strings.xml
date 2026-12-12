@@ -3677,6 +3677,9 @@
     <string name="tracking_sink_history_unreadable">Couldn\'t read your watch history.</string>
     <string name="tracking_sink_nothing_new">Nothing new to send.</string>
     <string name="tracking_sink_queued">Queued %1$d. They sync in the background.</string>
+    <string name="tracking_sink_past_waiting">%1$d earlier watches and ratings aren\'t on %2$s yet. New ones sync on their own.</string>
+    <string name="tracking_sink_past_note">Skip this if you already imported them with the CSV export, or they\'ll show up twice.</string>
+    <string name="tracking_sink_send_past">Send %1$d earlier</string>
     <string name="interval_journal_import">Import from Letterboxd</string>
     <string name="interval_journal_import_qr">Scan with your phone, then choose the ZIP from Letterboxd › Settings › Data › Export your data.</string>
     <string name="interval_journal_import_matching">Matching %1$d of %2$d…</string>

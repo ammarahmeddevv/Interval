@@ -38,7 +38,9 @@ data class SinkRowUi(
     val attentionCount: Int,
     /** The outcome of the last write, in words, so a stuck queue explains itself. */
     val lastResult: String? = null,
-    val autoLog: Boolean
+    val autoLog: Boolean,
+    /** Earlier watches and ratings not sent yet; offered right after signing in. */
+    val pastToSend: Int = 0
 )
 
 data class SinkConnectUi(
@@ -79,7 +81,9 @@ class TrackingSinksViewModel @Inject constructor(
             paused = queue.paused,
             attentionCount = queue.attentionCount,
             lastResult = queue.lastResult,
-            autoLog = autoLog
+            autoLog = autoLog,
+            // Recounted whenever the queue moves, so it drops to 0 once they are queued.
+            pastToSend = if (state.isConnected) runCatching { diary.pendingBackfillCount(account.providerId) }.getOrDefault(0) else 0
         )
     }
 

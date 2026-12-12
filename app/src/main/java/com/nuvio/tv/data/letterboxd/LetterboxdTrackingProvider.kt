@@ -67,9 +67,16 @@ class LetterboxdTrackingScrobbler @Inject constructor(
             SinkOperation.MARK_WATCHED,
             event.media.toSinkMedia(),
             watchedAtEpochMs = System.currentTimeMillis(),
-            profileId = auth.activeProfileId
+            profileId = auth.activeProfileId,
+            // Held so the rating asked for after the film lands in the same diary entry; a rating sends it at once.
+            // shortcut: a skipped rating waits out the hold, call queue.release() from the prompt if that matters.
+            holdMs = RATING_HOLD_MS
         )
         sync.runner.kick()
+    }
+
+    private companion object {
+        const val RATING_HOLD_MS = 10 * 60_000L
     }
 }
 

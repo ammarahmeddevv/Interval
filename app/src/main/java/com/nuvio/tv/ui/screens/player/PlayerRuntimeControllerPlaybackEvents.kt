@@ -1042,6 +1042,18 @@ internal fun PlayerRuntimeController.saveWatchProgressInternal(
                         profileId = profileId,
                         broadcastTrackingHistory = false
                     )
+                    // Offered once the player closes, on whichever screen it returns to.
+                    com.nuvio.tv.core.tracking.RatingPromptRequests.offer(
+                        com.nuvio.tv.core.tracking.buildTrackingMediaReference(
+                            contentType = normalizedProgress.contentType,
+                            parentMetaId = normalizedProgress.contentId,
+                            videoId = normalizedProgress.videoId,
+                            title = normalizedProgress.name,
+                            seasonNumber = normalizedProgress.season,
+                            episodeNumber = normalizedProgress.episode,
+                            episodeTitle = normalizedProgress.episodeTitle
+                        )
+                    )
                 }
                 runCatching { tvRecommendationManager.onProgressRemoved(normalizedProgress.contentId) }
             } else if (!hasMarkedCurrentEpisodeCompleted) {
