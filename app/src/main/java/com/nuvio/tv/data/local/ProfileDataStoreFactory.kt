@@ -17,6 +17,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
@@ -59,6 +60,7 @@ class ProfileDataStoreFactory @Inject constructor(
     @ApplicationContext private val context: Context
 ) {
     private val cache = ConcurrentHashMap<String, ScopedDataStore>()
+    private val closing = ConcurrentHashMap<String, Job>()
     private val deletedProfileIds = ConcurrentHashMap.newKeySet<Int>()
     private val lock = Any()
     private val retainedStandaloneDataStoreNames = setOf(
@@ -80,6 +82,8 @@ class ProfileDataStoreFactory @Inject constructor(
         val fileName = if (profileId == 1) featureName else "${featureName}_p$profileId"
         synchronized(lock) {
             cache[fileName]?.let { return it.store }
+            // A store being closed still holds its file: a second one on it throws.
+            closing[fileName]?.let { job -> runBlocking { job.join() } }
             return createAndCache(fileName).store
         }
     }
@@ -91,14 +95,19 @@ class ProfileDataStoreFactory @Inject constructor(
         val keysToRemove = synchronized(lock) {
             cache.keys.filter { it.endsWith(suffix) }
         }
+        // Clear while still cached: a reader woken by the clear must get this same store back.
         for (key in keysToRemove) {
-            val scoped = synchronized(lock) { cache.remove(key) } ?: continue
+            val scoped = synchronized(lock) { cache[key] } ?: continue
             runCatching { scoped.store.edit { it.clear() } }
-            // Cancel the scope so DataStore releases the file from its active-files
-            // registry. Wait for completion before any subsequent get() can create
-            // a fresh DataStore for the same path.
+        }
+        for (key in keysToRemove) {
+            val scoped = synchronized(lock) {
+                cache.remove(key)?.also { closing[key] = it.job }
+            } ?: continue
+            // Cancelling the scope releases the file from DataStore's active-files registry.
             scoped.job.cancel()
             scoped.job.join()
+            closing.remove(key, scoped.job)
         }
     }
 

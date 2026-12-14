@@ -76,13 +76,16 @@ class WatchProgressPreferences @Inject constructor(
     @Volatile private var archiveMapCache: ProgressMapCache? = null
 
     private val hotProgressSnapshots =
-        ConcurrentHashMap<Int, kotlinx.coroutines.flow.StateFlow<ProgressSnapshot?>>()
+        ConcurrentHashMap<Int, Pair<DataStore<Preferences>, kotlinx.coroutines.flow.StateFlow<ProgressSnapshot?>>>()
 
     private fun progressSnapshots(profileId: Int): Flow<ProgressSnapshot> {
-        return hotProgressSnapshots.computeIfAbsent(profileId) {
-            progressSnapshotsCold(profileId)
+        val store = recentStore(profileId)
+        // Keyed on the store too: a deleted profile's stores are closed, and its id comes back for the next new profile.
+        return hotProgressSnapshots.compute(profileId) { _, held ->
+            if (held?.first === store) held
+            else store to progressSnapshotsCold(profileId)
                 .stateIn(scope, kotlinx.coroutines.flow.SharingStarted.Eagerly, null)
-        }.mapNotNull { it }
+        }!!.second.mapNotNull { it }
     }
 
     /** Persisted timestamp of the last successful push to remote. */
