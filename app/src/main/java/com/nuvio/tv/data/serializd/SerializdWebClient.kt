@@ -70,17 +70,30 @@ class SerializdWebClient(
     }
 
     /**
-     * Rates a season. Serializd stores ratings as reviews on 0..10 (the site shows half-stars),
-     * so [stars] (0.5..5.0) maps to `stars * 2`. A rating-only review has no text and is not a log.
+     * Adds a review of a season, or of one [episode] in it. Serializd keeps ratings on 0..10 (the site
+     * shows half-stars), so [stars] (0.5..5.0) maps to `stars * 2`, and 0 means unrated. With [isLog] it is
+     * a dated diary entry ([backdate], ISO-8601); without, it only sets the rating.
+     * Body shape matches serializd.com's own calls, as used by the shinobu and startrack clients.
      */
-    suspend fun rateSeason(token: String, showId: Long, seasonId: Long, stars: Double) {
+    suspend fun review(
+        token: String,
+        showId: Long,
+        seasonId: Long,
+        episode: Int?,
+        stars: Double?,
+        isLog: Boolean,
+        backdate: String? = null
+    ) {
         val body = buildJsonObject {
             put("show_id", showId)
             put("season_id", seasonId)
+            if (episode != null) put("episode_number", episode)
             put("review_text", "")
-            put("rating", Math.round(stars * 2).toInt().coerceIn(0, 10))
+            // Required even when unrated: Serializd answers 500 without it.
+            put("rating", stars?.let { Math.round(it * 2).toInt().coerceIn(0, 10) } ?: 0)
             put("contains_spoiler", false)
-            put("is_log", false)
+            put("is_log", isLog)
+            if (backdate != null) put("backdate", backdate)
             put("is_rewatch", false)
             put("allows_comments", true)
             put("like", false)

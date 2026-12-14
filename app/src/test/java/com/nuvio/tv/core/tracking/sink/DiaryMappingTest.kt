@@ -26,14 +26,13 @@ class DiaryMappingTest {
         assertEquals(1, e.season); assertEquals(2, e.episode)
     }
 
-    @Test fun ratingsGoFilmsToLetterboxdAndSeasonsToSerializd() {
+    @Test fun ratingsGoFilmsToLetterboxdAndEpisodesAndSeasonsToSerializd() {
         val filmMedia = DiaryMapping.media(film)
         val season = DiaryMapping.media(ep.copy(episode = 0))
         val episode = DiaryMapping.media(ep)
         assertEquals(TrackingProviderId.LETTERBOXD, DiaryMapping.rateTarget(filmMedia, letterboxd = true, serializd = true))
         assertEquals(TrackingProviderId.SERIALIZD, DiaryMapping.rateTarget(season, letterboxd = true, serializd = true))
-        // An episode's rating must not reach Serializd's season call, which would overwrite the season's.
-        assertNull(DiaryMapping.rateTarget(episode, letterboxd = true, serializd = true))
+        assertEquals(TrackingProviderId.SERIALIZD, DiaryMapping.rateTarget(episode, letterboxd = true, serializd = true))
         assertNull(DiaryMapping.rateTarget(filmMedia, letterboxd = false, serializd = true))
         assertNull(DiaryMapping.rateTarget(season, letterboxd = true, serializd = false))
     }

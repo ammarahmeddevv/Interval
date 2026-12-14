@@ -81,8 +81,9 @@ class SerializdSinkTest {
     private fun ok() = server.enqueue(MockResponse().setBody("""{"message":"ok"}"""))
 
     @Test
-    fun `marking an episode looks up the season then logs it with the saved token`() = runTest {
+    fun `marking an episode looks up the season, logs it, then adds a dated diary entry`() = runTest {
         enqueueSeason()
+        ok()
         ok()
 
         val result = sink().handle(job())
@@ -100,10 +101,31 @@ class SerializdSinkTest {
         assertEquals("2", body["episode_numbers"]!!.jsonArray.single().jsonPrimitive.content)
         assertEquals("3624", body["season_id"]!!.jsonPrimitive.content)
         assertEquals("1399", body["show_id"]!!.jsonPrimitive.content)
+        val diary = server.takeRequest()
+        assertEquals("/api/show/reviews/add", diary.path)
+        val entry = Json.parseToJsonElement(diary.body.readUtf8()).jsonObject
+        assertEquals("true", entry["is_log"]!!.jsonPrimitive.content)
+        assertEquals("2", entry["episode_number"]!!.jsonPrimitive.content)
+        assertEquals("0", entry["rating"]!!.jsonPrimitive.content)
+        assertEquals("1970-01-01T00:00:00Z", entry["backdate"]!!.jsonPrimitive.content)
     }
 
     @Test
-    fun `rating sends a rating-only review on a 0 to 10 scale`() = runTest {
+    fun `a rating held with the mark goes into the diary entry`() = runTest {
+        enqueueSeason()
+        ok()
+        ok()
+
+        sink().handle(job().copy(rating = 4.0))
+
+        server.takeRequest()
+        server.takeRequest()
+        val entry = Json.parseToJsonElement(server.takeRequest().body.readUtf8()).jsonObject
+        assertEquals("8", entry["rating"]!!.jsonPrimitive.content)
+    }
+
+    @Test
+    fun `rating an episode sends a rating-only review of that episode on a 0 to 10 scale`() = runTest {
         enqueueSeason()
         ok()
 
@@ -116,8 +138,22 @@ class SerializdSinkTest {
         val body = Json.parseToJsonElement(write.body.readUtf8()).jsonObject
         assertEquals("9", body["rating"]!!.jsonPrimitive.content)
         assertEquals("3624", body["season_id"]!!.jsonPrimitive.content)
+        assertEquals("2", body["episode_number"]!!.jsonPrimitive.content)
         assertEquals("false", body["is_log"]!!.jsonPrimitive.content)
         assertEquals("", body["review_text"]!!.jsonPrimitive.content)
+    }
+
+    @Test
+    fun `rating a whole season leaves the episode out`() = runTest {
+        enqueueSeason()
+        ok()
+
+        sink().handle(job(media = episode(number = 0), operation = SinkOperation.RATE).copy(rating = 3.0))
+
+        server.takeRequest()
+        val body = Json.parseToJsonElement(server.takeRequest().body.readUtf8()).jsonObject
+        assertEquals("6", body["rating"]!!.jsonPrimitive.content)
+        assertNull(body["episode_number"])
     }
 
     @Test
@@ -139,6 +175,7 @@ class SerializdSinkTest {
         tmdbShow = 1
         enqueueSeason()
         ok()
+        ok()
 
         sink().handle(job(media = episode(tmdb = 1399)))
 
@@ -150,6 +187,7 @@ class SerializdSinkTest {
         enqueueSeason()
         server.enqueue(MockResponse().setResponseCode(401).setBody("""{"message":"Invalid token"}"""))
         server.enqueue(MockResponse().setBody("""{"username":"ammar","token":"new-token"}"""))
+        ok()
         ok()
 
         val result = sink().handle(job())
@@ -247,14 +285,14 @@ class SerializdSinkTest {
     @Test
     fun `season ids are cached between writes`() = runTest {
         enqueueSeason()
-        ok()
-        ok()
+        repeat(4) { ok() }
         val sink = sink()
 
         sink.handle(job(media = episode(number = 1)))
         sink.handle(job(media = episode(number = 2)))
 
-        assertEquals(3, server.requestCount)
+        // One season lookup, then a log and a diary entry per episode.
+        assertEquals(5, server.requestCount)
         assertNotNull(auth.session(1))
     }
 }

@@ -39,7 +39,7 @@ class DiaryService @Inject constructor(
 
     private val prefs = context.getSharedPreferences("interval_diary_sync", Context.MODE_PRIVATE)
 
-    /** Sends a rating to the connected site: films to Letterboxd, whole seasons to Serializd. [stars] is 0.5..5.0. */
+    /** Sends a rating to the connected site: films to Letterboxd, episodes and seasons to Serializd. [stars] is 0.5..5.0. */
     suspend fun rate(media: SinkMedia, stars: Double) {
         when (providerFor(media)) {
             TrackingProviderId.LETTERBOXD -> {
@@ -51,7 +51,11 @@ class DiaryService @Inject constructor(
                 letterboxd.runner.kick()
             }
             TrackingProviderId.SERIALIZD -> {
-                serializd.queue.enqueue(SinkOperation.RATE, media, rating = stars, profileId = serializdAuth.activeProfileId)
+                val profile = serializdAuth.activeProfileId
+                // An episode's stars go into its diary entry when that is still waiting to be sent.
+                if (!serializd.queue.attachRating(media, profile, stars)) {
+                    serializd.queue.enqueue(SinkOperation.RATE, media, rating = stars, profileId = profile)
+                }
                 serializd.runner.kick()
             }
             else -> Unit
@@ -81,8 +85,8 @@ class DiaryService @Inject constructor(
             val key = DiaryMapping.backfillKey(item)
             if (key in done) return@mapNotNull null
             val reference = DiaryMapping.reference(item)
-            // A film's rating rides in its diary entry; Serializd rates seasons, sent below.
-            val stars = if (provider == TrackingProviderId.LETTERBOXD) ratings.get().current(reference).rating?.div(2.0) else null
+            // The rating rides in the diary entry; season ratings are sent below.
+            val stars = ratings.get().current(reference).rating?.div(2.0)
             BackfillJob(provider, SinkOperation.MARK_WATCHED, reference.toSinkMedia(), key, item.watchedAt, stars)
         }
         if (!serializdAuth.state.value.isAuthenticated) return watched
@@ -160,13 +164,10 @@ internal object DiaryMapping {
 
     fun media(item: WatchedItem): SinkMedia = reference(item).toSinkMedia()
 
-    /**
-     * Where a rating goes: films to Letterboxd, a whole season to Serializd (which rates seasons).
-     * shortcut: a single episode's rating stays in Interval; Serializd's season call would overwrite the season's.
-     */
+    /** Where a rating goes: films to Letterboxd; episodes and whole seasons (episode 0) to Serializd. A show's own rating has no home. */
     fun rateTarget(media: SinkMedia, letterboxd: Boolean, serializd: Boolean): TrackingProviderId? = when {
         media.isMovie -> TrackingProviderId.LETTERBOXD.takeIf { letterboxd }
-        (media.season ?: 0) > 0 && media.episode == WHOLE_SEASON_EPISODE -> TrackingProviderId.SERIALIZD.takeIf { serializd }
+        (media.season ?: 0) > 0 && media.episode != null -> TrackingProviderId.SERIALIZD.takeIf { serializd }
         else -> null
     }
 

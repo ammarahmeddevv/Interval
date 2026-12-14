@@ -1527,6 +1527,22 @@ private fun MetaDetailsContent(
         promptedEpisode = meta.videos.firstOrNull { it.season == season && it.episode == episode }
         onEpisodeRatingPromptHandled()
     }
+    // The player's ask when it returns here: covers rewatches and stops in the credits, which the
+    // watched-state change above never sees. The dialogs below skip anything already rated.
+    val postPlayRating by com.nuvio.tv.core.tracking.RatingPromptRequests.pending.collectAsStateWithLifecycle()
+    LaunchedEffect(postPlayRating) {
+        val media = postPlayRating ?: return@LaunchedEffect
+        com.nuvio.tv.core.tracking.RatingPromptRequests.drop()
+        val sameTitle = media.catalog?.contentId == meta.id ||
+            media.copy(episode = null).stableKey == titleRatingMedia.stableKey
+        if (!sameTitle) return@LaunchedEffect
+        val episode = media.episode
+        if (episode == null) {
+            if (titleRatingState.isAvailable && titleRatingState.rating == null) showRatingDialog = true
+        } else if (promptedEpisode == null) {
+            promptedEpisode = meta.videos.firstOrNull { it.season == episode.season && it.episode == episode.number }
+        }
+    }
     var showSynopsisOverlay by rememberSaveable(meta.id) { mutableStateOf(false) }
     var showRandomEpisodeOverlay by rememberSaveable(meta.id) { mutableStateOf(false) }
     var randomEpisodePlaybackPending by rememberSaveable(meta.id) { mutableStateOf(false) }

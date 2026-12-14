@@ -1,10 +1,12 @@
 package com.nuvio.tv.data.serializd
 
+import com.nuvio.tv.core.tracking.WHOLE_SEASON_EPISODE
 import com.nuvio.tv.core.tracking.sink.SinkJob
 import com.nuvio.tv.core.tracking.sink.SinkOperation
 import com.nuvio.tv.core.tracking.sink.SinkResult
 import com.nuvio.tv.core.tracking.sink.TmdbIdResolver
 import java.io.IOException
+import java.time.Instant
 
 /** Turns one queued write into Serializd calls and classifies how it went. */
 class SerializdSink(
@@ -30,9 +32,17 @@ class SerializdSink(
 
             withSession(job.profileId, session) { token ->
                 when (job.operation) {
-                    SinkOperation.MARK_WATCHED -> client.logEpisode(token, showId, seasonId, episode)
+                    SinkOperation.MARK_WATCHED -> {
+                        // The log moves progress; the dated review is what shows in the Serializd diary.
+                        client.logEpisode(token, showId, seasonId, episode)
+                        val watchedAt = Instant.ofEpochMilli(job.watchedAtEpochMs ?: job.enqueuedAtEpochMs)
+                        client.review(token, showId, seasonId, episode, job.rating, isLog = true, backdate = watchedAt.toString())
+                    }
                     SinkOperation.UNMARK_WATCHED -> client.unlogEpisode(token, showId, seasonId, episode)
-                    SinkOperation.RATE -> client.rateSeason(token, showId, seasonId, job.rating ?: 0.0)
+                    // Episode 0 is the whole season's own rating.
+                    SinkOperation.RATE -> client.review(
+                        token, showId, seasonId, episode.takeIf { it != WHOLE_SEASON_EPISODE }, job.rating, isLog = false
+                    )
                 }
             }
             SinkResult.Success

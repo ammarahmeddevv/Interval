@@ -2219,6 +2219,7 @@ internal fun PlayerRuntimeController.resetLoadingOverlayForNewStream() {
     mpvEofSeenClear = false
     exoEndOverrunHandled = false
     hasMarkedCurrentEpisodeCompleted = false
+    hasOfferedRatingPrompt = false
     shouldEnforceAutoplayOnFirstReady = true
     userPausedManually = false
     timeoutRecoveryAttempts = 0

@@ -1034,6 +1034,25 @@ internal fun PlayerRuntimeController.saveWatchProgressInternal(
                     null
                 }
             )
+            // Asked from the bar Letterboxd and Serializd log a watch at, not the later one that marks it
+            // watched here, so a stop in the credits still gets its rating into the diary entry.
+            // Offered once the player closes, on whichever screen it returns to.
+            if (!hasOfferedRatingPrompt &&
+                normalizedProgress.progressPercentage * 100f >= com.nuvio.tv.core.tracking.sink.SINK_WATCHED_THRESHOLD_PERCENT
+            ) {
+                hasOfferedRatingPrompt = true
+                com.nuvio.tv.core.tracking.RatingPromptRequests.offer(
+                    com.nuvio.tv.core.tracking.buildTrackingMediaReference(
+                        contentType = normalizedProgress.contentType,
+                        parentMetaId = normalizedProgress.contentId,
+                        videoId = normalizedProgress.videoId,
+                        title = normalizedProgress.name,
+                        seasonNumber = normalizedProgress.season,
+                        episodeNumber = normalizedProgress.episode,
+                        episodeTitle = normalizedProgress.episodeTitle
+                    )
+                )
+            }
             if (normalizedProgress.isCompleted()) {
                 if (!hasMarkedCurrentEpisodeCompleted) {
                     hasMarkedCurrentEpisodeCompleted = true
@@ -1041,18 +1060,6 @@ internal fun PlayerRuntimeController.saveWatchProgressInternal(
                         normalizedProgress,
                         profileId = profileId,
                         broadcastTrackingHistory = false
-                    )
-                    // Offered once the player closes, on whichever screen it returns to.
-                    com.nuvio.tv.core.tracking.RatingPromptRequests.offer(
-                        com.nuvio.tv.core.tracking.buildTrackingMediaReference(
-                            contentType = normalizedProgress.contentType,
-                            parentMetaId = normalizedProgress.contentId,
-                            videoId = normalizedProgress.videoId,
-                            title = normalizedProgress.name,
-                            seasonNumber = normalizedProgress.season,
-                            episodeNumber = normalizedProgress.episode,
-                            episodeTitle = normalizedProgress.episodeTitle
-                        )
                     )
                 }
                 runCatching { tvRecommendationManager.onProgressRemoved(normalizedProgress.contentId) }

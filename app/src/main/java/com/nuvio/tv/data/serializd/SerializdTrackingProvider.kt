@@ -66,9 +66,15 @@ class SerializdTrackingScrobbler @Inject constructor(
             SinkOperation.MARK_WATCHED,
             event.media.toSinkMedia(),
             watchedAtEpochMs = System.currentTimeMillis(),
-            profileId = auth.activeProfileId
+            profileId = auth.activeProfileId,
+            // Held so the rating asked for after the episode lands in the same diary entry; a rating sends it at once.
+            holdMs = RATING_HOLD_MS
         )
         sync.runner.kick()
+    }
+
+    private companion object {
+        const val RATING_HOLD_MS = 10 * 60_000L
     }
 }
 

@@ -81,7 +81,7 @@ class TrackingRatings @Inject constructor(
     suspend fun rate(media: TrackingMediaReference, rating: Int?): Boolean = withContext(NonCancellable) {
         require(rating == null || rating in 1..MAX)
         val saved = saveRating(media, rating)
-        // Also to Letterboxd (films) or Serializd (seasons) when connected; they get stars out of five.
+        // Also to Letterboxd (films) or Serializd (episodes and seasons) when connected, in stars out of five.
         if (saved && rating != null) {
             runCatching { diary.get().rate(media.toSinkMedia(), rating / 2.0) }
         }

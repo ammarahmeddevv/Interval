@@ -935,8 +935,7 @@ open class MainActivity : ComponentActivity() {
                     LaunchedEffect(actualRoute) {
                         optimisticRoute = null
                         ambientIdleController.onInteraction()
-                        // Back on a title's page, that page asks for the rating itself (and the season's after a finale).
-                        if (actualRoute == Screen.Detail.route) RatingPromptRequests.drop()
+                        // Back on a title's page, that page takes the pending rating ask itself (and the season's after a finale).
                     }
                     val postPlayRating by RatingPromptRequests.pending.collectAsState()
                     postPlayRating?.takeIf {
