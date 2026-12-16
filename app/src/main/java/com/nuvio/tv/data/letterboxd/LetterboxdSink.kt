@@ -31,7 +31,7 @@ class LetterboxdSink(
             withSession(job.profileId, session) { current ->
                 when (job.operation) {
                     SinkOperation.MARK_WATCHED -> log(current, film, job)
-                    SinkOperation.RATE -> current.copy(cookies = client.rate(current.cookies, film, job.rating))
+                    SinkOperation.RATE -> rate(current, film, job.rating!!)
                     SinkOperation.UNMARK_WATCHED -> current // unreachable, handled above
                 }
             }
@@ -46,10 +46,29 @@ class LetterboxdSink(
     private suspend fun log(current: LetterboxdSession, film: LetterboxdFilm, job: SinkJob): LetterboxdSession {
         val date = Instant.ofEpochMilli(job.watchedAtEpochMs ?: job.enqueuedAtEpochMs)
             .atZone(zone()).toLocalDate().toString()
+        // Already in the diary that day (logged live, by hand, or by an earlier history send): don't log it twice.
+        if (film.filmId in client.diaryFilmIdsOn(current.cookies, current.username, date)) {
+            return job.rating?.let { rate(current, film, it) } ?: current
+        }
         // Logged before from this app: this one is a rewatch.
         val result = client.saveDiaryEntry(current.cookies, film, date, rating = job.rating, rewatch = film.lid in current.logEntries)
         val entries = result.entryId?.let { current.logEntries + (film.lid to it) } ?: current.logEntries
         return current.copy(cookies = result.cookies, logEntries = entries)
+    }
+
+    /** Rates the film, and the latest diary entry this app made for it so the diary shows the stars too. */
+    private suspend fun rate(current: LetterboxdSession, film: LetterboxdFilm, rating: Double): LetterboxdSession {
+        var cookies = current.cookies
+        current.logEntries[film.lid]?.let { entryId ->
+            cookies = try {
+                client.rateDiaryEntry(cookies, entryId, rating)
+            } catch (error: LetterboxdHttpException) {
+                // Entry deleted on the site (or refused): the film rating below still lands.
+                if (error.code == 401 || error.code in 500..599) throw error
+                cookies
+            }
+        }
+        return current.copy(cookies = client.rate(cookies, film, rating))
     }
 
     private suspend fun findFilm(tmdb: Long?, imdb: String?, key: String): LetterboxdFilm? {

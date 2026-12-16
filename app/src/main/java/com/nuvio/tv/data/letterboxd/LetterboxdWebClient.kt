@@ -150,6 +150,41 @@ class LetterboxdWebClient(
         return jar.toMap()
     }
 
+    /**
+     * Ids of the films in [username]'s diary on [date] (yyyy-MM-dd), read from the public day page
+     * `/{username}/diary/films/for/yyyy/MM/dd/`, whose rows carry `data-production-uid="film:{id}"`.
+     */
+    suspend fun diaryFilmIdsOn(cookies: Map<String, String>, username: String, date: String): Set<Long> =
+        withContext(Dispatchers.IO) {
+            val builder = request("$username/diary/films/for/${date.replace('-', '/')}/")
+            cookieHeader(cookies)?.let { builder.header("Cookie", it) }
+            http.newCall(builder.get().build()).execute().use { response ->
+                failOnBlock(response)
+                if (response.code == 404) return@use emptySet()
+                if (!response.isSuccessful) throw LetterboxdHttpException(response.code, "Letterboxd returned HTTP ${response.code}")
+                DIARY_ROW_FILM.findAll(response.body?.string().orEmpty()).mapNotNull { it.groupValues[1].toLongOrNull() }.toSet()
+            }
+        }
+
+    /**
+     * Sets the star rating (0.5..5) of a diary entry this app created, by its API id.
+     * Same call as the website's own entry editor: `PATCH /api/v0/production-log-entry/{id}`.
+     * Returns the cookies to store.
+     */
+    suspend fun rateDiaryEntry(cookies: Map<String, String>, entryId: String, rating: Double): Map<String, String> {
+        val jar = cookies.toMutableMap()
+        if (jar[CSRF_COOKIE].isNullOrEmpty()) seedCsrf(jar)
+        val builder = request("api/v0/production-log-entry/$entryId")
+            .header("Accept", "application/json")
+            .header("Origin", baseUrl.trimEnd('/'))
+            .header("X-CSRF-TOKEN", jar[CSRF_COOKIE].orEmpty())
+            .patch(buildJsonObject { put("rating", rating) }.toString().toRequestBody(JSON_UTF8))
+        cookieHeader(jar)?.let { builder.header("Cookie", it) }
+        val body = send(builder.build(), jar)
+        apiErrorMessage(body)?.let { throw LetterboxdHttpException(422, it) }
+        return jar.toMap()
+    }
+
     private suspend fun lookup(path: String): LetterboxdFilm? = withContext(Dispatchers.IO) {
         http.newCall(request(path).get().build()).execute().use { response ->
             failOnBlock(response)
@@ -246,6 +281,7 @@ class LetterboxdWebClient(
         private const val CSRF_SEED_PATH = "film/inception/"
         private val JSON_UTF8 = "application/json; charset=UTF-8".toMediaType()
         private val FILM_UID = Regex("""data-production-uid="film:(\d+)"""")
+        private val DIARY_ROW_FILM = Regex("""<tr class="diary-entry-row[^>]*?data-production-uid="film:(\d+)"""")
         private val SIGNED_OUT = Regex("""(sign(ed)?[ -]?in|log(ged)?[ -]?in)""", RegexOption.IGNORE_CASE)
     }
 }

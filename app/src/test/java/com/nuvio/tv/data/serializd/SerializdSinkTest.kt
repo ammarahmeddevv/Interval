@@ -81,8 +81,9 @@ class SerializdSinkTest {
     private fun ok() = server.enqueue(MockResponse().setBody("""{"message":"ok"}"""))
 
     @Test
-    fun `marking an episode looks up the season, logs it, then adds a dated diary entry`() = runTest {
+    fun `marking an episode looks up the season, logs it, adds a dated diary entry, then marks the show currently watching`() = runTest {
         enqueueSeason()
+        ok()
         ok()
         ok()
 
@@ -108,11 +109,27 @@ class SerializdSinkTest {
         assertEquals("2", entry["episode_number"]!!.jsonPrimitive.content)
         assertEquals("0", entry["rating"]!!.jsonPrimitive.content)
         assertEquals("1970-01-01T00:00:00Z", entry["backdate"]!!.jsonPrimitive.content)
+        val status = server.takeRequest()
+        assertEquals("/api/currently_watching", status.path)
+        assertEquals("Bearer old-token", status.getHeader("Authorization"))
+        assertEquals("1399", Json.parseToJsonElement(status.body.readUtf8()).jsonObject["show_id"]!!.jsonPrimitive.content)
+    }
+
+    @Test
+    fun `a failed currently watching call does not fail the logged episode`() = runTest {
+        enqueueSeason()
+        ok()
+        ok()
+        server.enqueue(MockResponse().setResponseCode(500).setBody("{}"))
+
+        assertEquals(SinkResult.Success, sink().handle(job()))
+        assertEquals("the diary entry is not sent again", 4, server.requestCount)
     }
 
     @Test
     fun `a rating held with the mark goes into the diary entry`() = runTest {
         enqueueSeason()
+        ok()
         ok()
         ok()
 
@@ -176,6 +193,7 @@ class SerializdSinkTest {
         enqueueSeason()
         ok()
         ok()
+        ok()
 
         sink().handle(job(media = episode(tmdb = 1399)))
 
@@ -187,6 +205,7 @@ class SerializdSinkTest {
         enqueueSeason()
         server.enqueue(MockResponse().setResponseCode(401).setBody("""{"message":"Invalid token"}"""))
         server.enqueue(MockResponse().setBody("""{"username":"ammar","token":"new-token"}"""))
+        ok()
         ok()
         ok()
 
@@ -285,14 +304,14 @@ class SerializdSinkTest {
     @Test
     fun `season ids are cached between writes`() = runTest {
         enqueueSeason()
-        repeat(4) { ok() }
+        repeat(6) { ok() }
         val sink = sink()
 
         sink.handle(job(media = episode(number = 1)))
         sink.handle(job(media = episode(number = 2)))
 
-        // One season lookup, then a log and a diary entry per episode.
-        assertEquals(5, server.requestCount)
+        // One season lookup, then a log, a diary entry and the show status per episode.
+        assertEquals(7, server.requestCount)
         assertNotNull(auth.session(1))
     }
 }

@@ -37,6 +37,9 @@ class SerializdSink(
                         client.logEpisode(token, showId, seasonId, episode)
                         val watchedAt = Instant.ofEpochMilli(job.watchedAtEpochMs ?: job.enqueuedAtEpochMs)
                         client.review(token, showId, seasonId, episode, job.rating, isLog = true, backdate = watchedAt.toString())
+                        // Logging an episode doesn't set the show's status. Best effort: a failure here must not
+                        // fail the job, or its retry would add the diary entry above a second time.
+                        try { client.markCurrentlyWatching(token, showId) } catch (_: IOException) { }
                     }
                     SinkOperation.UNMARK_WATCHED -> client.unlogEpisode(token, showId, seasonId, episode)
                     // Episode 0 is the whole season's own rating.

@@ -33,6 +33,9 @@ class LetterboxdSinkTest {
     private var saveResponses = ArrayDeque<MockResponse>()
     private var loginResponse: MockResponse = loginOk()
     private var knownFilm = true
+    /** Film ids already in the diary on 2025-10-09, as the day page lists them. */
+    private var diaryThatDay = emptyList<Long>()
+    private var patchResponse: MockResponse = MockResponse().setBody("""{"messages":[]}""")
 
     private fun loginOk() = MockResponse()
         .setBody("""{"result":"success"}""")
@@ -53,6 +56,11 @@ class LetterboxdSinkTest {
                         .setBody("""<div data-production-uid="film:34722"></div>""")
                         .addHeader("Set-Cookie", "com.xk72.webparts.csrf=seed; Path=/; HttpOnly")
                     request.path == "/user/login.do" -> loginResponse
+                    request.path == "/ammar/diary/films/for/2025/10/09/" -> MockResponse().setBody(
+                        diaryThatDay.joinToString("") { """<tr class="diary-entry-row viewing-poster-container" data-production-uid="film:$it" data-viewing-id="9"></tr>""" } +
+                            """<div data-production-uid="film:777"></div>""" // a sidebar poster, not a diary row
+                    )
+                    request.path == "/api/v0/production-log-entry/abc" -> patchResponse
                     request.path == "/s/film:34722/rate/" -> MockResponse().setBody("""{"result":true}""")
                     request.path == "/api/v0/production-log-entries" ->
                         saveResponses.removeFirstOrNull() ?: MockResponse().setBody("""{"logEntry":{"id":"abc"},"messages":[]}""")
@@ -255,5 +263,61 @@ class LetterboxdSinkTest {
 
         assertTrue("expected Drop but was $result", result is SinkResult.Drop)
         assertEquals(1, requests.count { it.path == "/user/login.do" })
+    }
+
+    @Test
+    fun `a film already in that day's diary is not logged again`() = runTest {
+        diaryThatDay = listOf(34722)
+
+        val result = sink().handle(job())
+
+        assertEquals(SinkResult.Success, result)
+        assertEquals(0, saves().size)
+        assertEquals(0, requests.count { it.path == "/s/film:34722/rate/" })
+    }
+
+    @Test
+    fun `a rating sent with an already logged film still rates it`() = runTest {
+        diaryThatDay = listOf(34722)
+
+        sink().handle(job().copy(rating = 4.0))
+
+        assertEquals(0, saves().size)
+        assertTrue(requests.single { it.path == "/s/film:34722/rate/" }.body.readUtf8().contains("rating=8"))
+    }
+
+    @Test
+    fun `other films that day and sidebar posters do not count as logged`() = runTest {
+        diaryThatDay = listOf(51621)
+
+        sink().handle(job())
+
+        assertEquals(1, saves().size)
+    }
+
+    @Test
+    fun `a later rating goes on the diary entry this app made, and on the film`() = runTest {
+        val sink = sink()
+        sink.handle(job())
+
+        val result = sink.handle(job(operation = SinkOperation.RATE).copy(rating = 3.5))
+
+        assertEquals(SinkResult.Success, result)
+        val patch = requests.single { it.path == "/api/v0/production-log-entry/abc" }
+        assertEquals("PATCH", patch.method)
+        assertEquals("""{"rating":3.5}""", patch.body.readUtf8())
+        assertTrue(requests.single { it.path == "/s/film:34722/rate/" }.body.readUtf8().contains("rating=7"))
+    }
+
+    @Test
+    fun `a diary entry deleted on the site still lets the film rating through`() = runTest {
+        val sink = sink()
+        sink.handle(job())
+        patchResponse = MockResponse().setResponseCode(404).setBody("{}")
+
+        val result = sink.handle(job(operation = SinkOperation.RATE).copy(rating = 3.0))
+
+        assertEquals(SinkResult.Success, result)
+        assertEquals(1, requests.count { it.path == "/s/film:34722/rate/" })
     }
 }

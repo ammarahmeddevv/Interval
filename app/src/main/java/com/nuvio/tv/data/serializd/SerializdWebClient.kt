@@ -65,6 +65,11 @@ class SerializdWebClient(
         post("episode_log/add", episodeBody(showId, seasonId, episode, includeNextFlag = true), token)
     }
 
+    /** Puts the show under "Currently watching", as the site's own button does (`POST currently_watching {show_id}`). */
+    suspend fun markCurrentlyWatching(token: String, showId: Long) {
+        post("currently_watching", buildJsonObject { put("show_id", showId) }, token)
+    }
+
     suspend fun unlogEpisode(token: String, showId: Long, seasonId: Long, episode: Int) {
         post("episode_log/remove", episodeBody(showId, seasonId, episode, includeNextFlag = false), token)
     }
