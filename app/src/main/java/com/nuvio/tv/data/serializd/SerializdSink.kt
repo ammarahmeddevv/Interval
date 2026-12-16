@@ -7,6 +7,7 @@ import com.nuvio.tv.core.tracking.sink.SinkResult
 import com.nuvio.tv.core.tracking.sink.TmdbIdResolver
 import java.io.IOException
 import java.time.Instant
+import java.time.ZoneOffset
 
 /** Turns one queued write into Serializd calls and classifies how it went. */
 class SerializdSink(
@@ -36,7 +37,11 @@ class SerializdSink(
                         // The log moves progress; the dated review is what shows in the Serializd diary.
                         client.logEpisode(token, showId, seasonId, episode)
                         val watchedAt = Instant.ofEpochMilli(job.watchedAtEpochMs ?: job.enqueuedAtEpochMs)
-                        client.review(token, showId, seasonId, episode, job.rating, isLog = true, backdate = watchedAt.toString())
+                        // Already in the diary that day (logged live, by hand, or by an earlier history send): don't add it twice.
+                        val loggedDays = client.diaryDaysFor(token, showId, season, episode)
+                        if (watchedAt.atZone(ZoneOffset.UTC).toLocalDate() !in loggedDays) {
+                            client.review(token, showId, seasonId, episode, job.rating, isLog = true, backdate = watchedAt.toString())
+                        }
                         // Logging an episode doesn't set the show's status. Best effort: a failure here must not
                         // fail the job, or its retry would add the diary entry above a second time.
                         try { client.markCurrentlyWatching(token, showId) } catch (_: IOException) { }

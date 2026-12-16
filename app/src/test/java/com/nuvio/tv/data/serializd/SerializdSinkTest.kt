@@ -86,6 +86,7 @@ class SerializdSinkTest {
         ok()
         ok()
         ok()
+        ok()
 
         val result = sink().handle(job())
 
@@ -102,6 +103,9 @@ class SerializdSinkTest {
         assertEquals("2", body["episode_numbers"]!!.jsonArray.single().jsonPrimitive.content)
         assertEquals("3624", body["season_id"]!!.jsonPrimitive.content)
         assertEquals("1399", body["show_id"]!!.jsonPrimitive.content)
+        val check = server.takeRequest()
+        assertEquals("/mobile/page/show/1399/season/1/episode_part_2/2", check.path)
+        assertEquals("Bearer old-token", check.getHeader("Authorization"))
         val diary = server.takeRequest()
         assertEquals("/api/show/reviews/add", diary.path)
         val entry = Json.parseToJsonElement(diary.body.readUtf8()).jsonObject
@@ -118,23 +122,55 @@ class SerializdSinkTest {
     @Test
     fun `a failed currently watching call does not fail the logged episode`() = runTest {
         enqueueSeason()
-        ok()
-        ok()
+        repeat(3) { ok() }
         server.enqueue(MockResponse().setResponseCode(500).setBody("{}"))
 
         assertEquals(SinkResult.Success, sink().handle(job()))
-        assertEquals("the diary entry is not sent again", 4, server.requestCount)
+        assertEquals("the diary entry is not sent again", 5, server.requestCount)
+    }
+
+    private fun diaryPage(vararg entries: String) = server.enqueue(
+        MockResponse().setBody("""{"episodeReviewsForLoggedInUser":[${entries.joinToString(",")}]}""")
+    )
+
+    @Test
+    fun `an episode already in that day's diary is not logged there again`() = runTest {
+        enqueueSeason()
+        ok()
+        diaryPage("""{"isLog":true,"episodeNumber":2,"backdate":"1970-01-01T18:00:00Z"}""")
+        ok()
+
+        assertEquals(SinkResult.Success, sink().handle(job()))
+        val paths = List(server.requestCount) { server.takeRequest().path }
+        assertTrue("no second diary entry: $paths", "/api/show/reviews/add" !in paths)
+        assertTrue("still marked currently watching: $paths", "/api/currently_watching" in paths)
+    }
+
+    @Test
+    fun `ratings without a log and entries on other days do not count as logged`() = runTest {
+        enqueueSeason()
+        ok()
+        diaryPage(
+            """{"isLog":false,"episodeNumber":2,"dateAdded":"1970-01-01T09:00:00Z"}""",
+            """{"isLog":true,"episodeNumber":2,"backdate":"1970-01-03T09:00:00Z"}"""
+        )
+        ok()
+        ok()
+
+        sink().handle(job())
+
+        val paths = List(server.requestCount) { server.takeRequest().path }
+        assertTrue(paths.toString(), "/api/show/reviews/add" in paths)
     }
 
     @Test
     fun `a rating held with the mark goes into the diary entry`() = runTest {
         enqueueSeason()
-        ok()
-        ok()
-        ok()
+        repeat(4) { ok() }
 
         sink().handle(job().copy(rating = 4.0))
 
+        server.takeRequest()
         server.takeRequest()
         server.takeRequest()
         val entry = Json.parseToJsonElement(server.takeRequest().body.readUtf8()).jsonObject
@@ -191,9 +227,7 @@ class SerializdSinkTest {
     fun `an explicit tmdb id wins over lookup`() = runTest {
         tmdbShow = 1
         enqueueSeason()
-        ok()
-        ok()
-        ok()
+        repeat(4) { ok() }
 
         sink().handle(job(media = episode(tmdb = 1399)))
 
@@ -205,9 +239,7 @@ class SerializdSinkTest {
         enqueueSeason()
         server.enqueue(MockResponse().setResponseCode(401).setBody("""{"message":"Invalid token"}"""))
         server.enqueue(MockResponse().setBody("""{"username":"ammar","token":"new-token"}"""))
-        ok()
-        ok()
-        ok()
+        repeat(4) { ok() }
 
         val result = sink().handle(job())
 
@@ -304,14 +336,14 @@ class SerializdSinkTest {
     @Test
     fun `season ids are cached between writes`() = runTest {
         enqueueSeason()
-        repeat(6) { ok() }
+        repeat(8) { ok() }
         val sink = sink()
 
         sink.handle(job(media = episode(number = 1)))
         sink.handle(job(media = episode(number = 2)))
 
-        // One season lookup, then a log, a diary entry and the show status per episode.
-        assertEquals(7, server.requestCount)
+        // One season lookup, then a log, a diary check, a diary entry and the show status per episode.
+        assertEquals(9, server.requestCount)
         assertNotNull(auth.session(1))
     }
 }

@@ -3,6 +3,7 @@ package com.nuvio.tv.data.serializd
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
@@ -18,6 +19,9 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import java.io.IOException
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneOffset
 import java.util.concurrent.ConcurrentHashMap
 
 /** A non-2xx answer from Serializd. [code] drives retry vs. drop vs. re-login decisions. */
@@ -68,6 +72,23 @@ class SerializdWebClient(
     /** Puts the show under "Currently watching", as the site's own button does (`POST currently_watching {show_id}`). */
     suspend fun markCurrentlyWatching(token: String, showId: Long) {
         post("currently_watching", buildJsonObject { put("show_id", showId) }, token)
+    }
+
+    /**
+     * Days (UTC) the signed-in user already has a diary entry for this episode, from the mobile page the
+     * apps use: `mobile/page/show/{show}/season/{n}/episode_part_2/{ep}` -> `episodeReviewsForLoggedInUser`.
+     */
+    suspend fun diaryDaysFor(token: String, showId: Long, season: Int, episode: Int): Set<LocalDate> {
+        val page = execute(
+            request("show/$showId/season/$season/episode_part_2/$episode", token, mobileRoot).get().build()
+        )
+        val entries = page["episodeReviewsForLoggedInUser"] as? JsonArray ?: return emptySet()
+        return entries.mapNotNull { element ->
+            val entry = element as? JsonObject ?: return@mapNotNull null
+            if (entry.boolean("isLog") != true || entry.long("episodeNumber") != episode.toLong()) return@mapNotNull null
+            (entry.string("backdate") ?: entry.string("dateAdded"))
+                ?.let { runCatching { Instant.parse(it).atZone(ZoneOffset.UTC).toLocalDate() }.getOrNull() }
+        }.toSet()
     }
 
     suspend fun unlogEpisode(token: String, showId: Long, seasonId: Long, episode: Int) {
@@ -124,8 +145,11 @@ class SerializdWebClient(
                 .build()
         )
 
-    private fun request(path: String, token: String? = null): Request.Builder = Request.Builder()
-        .url(baseUrl.trimEnd('/') + "/" + path)
+    /** The mobile page routes live beside `/api` on the same host. */
+    private val mobileRoot = baseUrl.trimEnd('/').removeSuffix("/api") + "/mobile/page"
+
+    private fun request(path: String, token: String? = null, root: String = baseUrl): Request.Builder = Request.Builder()
+        .url(root.trimEnd('/') + "/" + path)
         .header("User-Agent", userAgent)
         .header("Origin", ORIGIN)
         .header("Referer", ORIGIN)
